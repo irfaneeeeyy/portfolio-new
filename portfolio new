@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRFAN.DESIGN — Muhammed Irfan | Graphic Designer & Video Editor</title>
+
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#050505',
+            charcoal: '#0E0E0E',
+            surface: '#121212',
+            fiery: '#FF5500',
+            ember: '#FF7733',
+            muted: '#A1A1AA',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'fiery-glow': '0 0 28px -4px rgba(255, 85, 0, 0.45)',
+            'card-glow': '0 0 0 1px rgba(255, 85, 0, 0.45), 0 18px 40px -12px rgba(255, 85, 0, 0.25)',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            fadeInUp: {
+              '0%': { opacity: '0', transform: 'translateY(14px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          },
+          animation: {
+            marquee: 'marquee 42s linear infinite',
+            'fade-in-up': 'fadeInUp 0.55s ease-out forwards',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    html, body {
+      background-color: #050505;
+      color: #FFFFFF;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: #FF5500;
+      color: #FFFFFF;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050505;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1f1f23;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF5500;
+    }
+
+    /* Subtle Hero Ambient Grid */
+    .hero-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 35%, transparent 100%);
+    }
+
+    /* Marquee pause on hover & toggleable soft edge mask */
+    .marquee-mask {
+      mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+    }
+    .marquee-wrapper:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Prevent masonry card break across columns */
+    .masonry-item {
+      break-inside: avoid;
+      -webkit-column-break-inside: avoid;
+    }
+
+    /* Modal backdrop blur */
+    .modal-backdrop {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Glass navbar */
+    .glass-nav {
+      background: rgba(5, 5, 5, 0.80);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-white antialiased">
+
+  <!-- Toast Notification Container (No alert()/confirm()) -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-[150] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ==================== STICKY GLASSMORPHIC NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 w-full glass-nav border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Logo (Click 5 times quickly to unlock Site-Wide Admin Panel) -->
+      <button
+        id="brand-logo-btn"
+        type="button"
+        title="IRFAN.DESIGN"
+        class="group flex items-center gap-2.5 focus:outline-none select-none cursor-pointer"
+        aria-label="IRFAN.DESIGN Home"
+      >
+        <span class="w-8 h-8 rounded-lg bg-fiery flex items-center justify-center shadow-fiery-glow transition-transform duration-300 group-hover:scale-105">
+          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </span>
+        <span id="nav-brand-name" class="font-display font-bold text-lg sm:text-xl tracking-wider text-white">
+          IRFAN<span class="text-fiery">.DESIGN</span>
+        </span>
+      </button>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-xs font-medium uppercase tracking-[0.16em] text-muted">
+        <a href="#works" class="hover:text-white transition-colors duration-200">Works</a>
+        <a href="#about" class="hover:text-white transition-colors duration-200">About</a>
+        <a href="#services" class="hover:text-white transition-colors duration-200">Services</a>
+        <a href="#contact" class="hover:text-white transition-colors duration-200">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA + Mobile Hamburger -->
+      <div class="flex items-center gap-3">
+        <a
+          href="#contact"
+          class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-fiery hover:bg-ember text-white text-xs font-semibold uppercase tracking-[0.14em] transition-all duration-200 shadow-fiery-glow hover:-translate-y-0.5"
+        >
+          <span id="nav-cta-label">Get in Touch</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden p-2.5 rounded-xl bg-charcoal border border-white/10 text-white hover:border-fiery/50 transition-colors"
+          aria-label="Toggle Menu"
+        >
+          <i data-lucide="menu" class="w-5 h-5" id="menu-icon-open"></i>
+          <i data-lucide="x" class="w-5 h-5 hidden" id="menu-icon-close"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#080808]">
+      <div class="px-4 py-5 flex flex-col gap-3">
+        <a href="#works" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium uppercase tracking-widest text-muted hover:text-white hover:bg-white/5 transition-colors">Works</a>
+        <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium uppercase tracking-widest text-muted hover:text-white hover:bg-white/5 transition-colors">About</a>
+        <a href="#services" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium uppercase tracking-widest text-muted hover:text-white hover:bg-white/5 transition-colors">Services</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-xl text-sm font-medium uppercase tracking-widest text-muted hover:text-white hover:bg-white/5 transition-colors">Contact</a>
+        <a
+          href="#contact"
+          class="mobile-nav-link mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-fiery text-white text-xs font-semibold uppercase tracking-[0.14em] shadow-fiery-glow"
+        >
+          <span id="mobile-cta-label">Get in Touch</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative overflow-hidden pt-20 pb-20 sm:pt-28 sm:pb-28 lg:pt-32 lg:pb-32">
+      <!-- Ambient Grid & Radial Fiery Orange Glow -->
+      <div class="absolute inset-0 hero-grid pointer-events-none"></div>
+      <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[340px] bg-fiery/15 blur-[130px] rounded-full pointer-events-none"></div>
+
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <!-- Pulsing Fiery Orange Status Badge -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-charcoal border border-fiery/35 mb-8 animate-fade-in-up">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-ember opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-fiery"></span>
+          </span>
+          <span id="hero-status-badge" class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-ember">
+            AVAILABLE FOR FREELANCE &amp; CREATIVE PROJECTS
+          </span>
+        </div>
+
+        <!-- Bold Multi-line Headline (Admin-editable) -->
+        <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight leading-[1.06] text-white mb-6">
+          <span id="hero-line-1" class="block">Crafting Bold Visuals</span>
+          <span id="hero-line-2" class="block bg-gradient-to-r from-white via-ember to-fiery bg-clip-text text-transparent">&amp; Dynamic Edits</span>
+          <span id="hero-line-3" class="block">That Command Attention.</span>
+        </h1>
+
+        <!-- Short Bio -->
+        <p id="hero-bio" class="max-w-2xl mx-auto text-base sm:text-lg text-muted leading-relaxed mb-10">
+          I'm Muhammed Irfan, a Graphic Designer &amp; Video Editor crafting bold social media posters, brand identities, and high-retention reel edits for ambitious brands and creators.
+        </p>
+
+        <!-- Dual CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a
+            href="#works"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-fiery hover:bg-ember text-white text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-200 shadow-fiery-glow hover:-translate-y-0.5"
+          >
+            <span id="hero-cta-primary">View Selected Works</span>
+            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+          </a>
+          <a
+            href="#contact"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-charcoal hover:bg-white/10 text-white border border-white/15 hover:border-white/30 text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-200"
+          >
+            <span id="hero-cta-secondary">Get in Touch</span>
+            <i data-lucide="mail" class="w-4 h-4 text-ember"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== COMPACT SLOW INFINITE MARQUEE TICKER ==================== -->
+    <div id="marquee-wrapper" class="marquee-wrapper marquee-mask w-full py-2.5 bg-[#090909] border-y border-white/10 overflow-hidden select-none">
+      <div id="marquee-track" class="marquee-track flex w-max animate-marquee items-center">
+        <!-- Dynamically populated by JS -->
+      </div>
+    </div>
+
+    <!-- ==================== SELECTED WORKS / MASONRY SHOWCASE ==================== -->
+    <section id="works" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-fiery mb-3">Portfolio Showcase</p>
+          <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-tight text-white">
+            Selected Works
+          </h2>
+        </div>
+
+        <!-- Dynamic Category Filter Pills -->
+        <div id="filter-pills" class="flex flex-wrap items-center gap-2">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+
+      <!-- Responsive Staggered Masonry / Bento Grid -->
+      <div id="projects-grid" class="columns-1 sm:columns-2 lg:columns-4 gap-4 space-y-4">
+        <!-- Dynamically populated by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="projects-empty" class="hidden text-center py-20 rounded-2xl bg-charcoal border border-white/10">
+        <i data-lucide="layers" class="w-10 h-10 text-muted mx-auto mb-3"></i>
+        <h3 class="font-display font-semibold text-lg text-white mb-1">No works found</h3>
+        <p class="text-sm text-muted">Try selecting another category filter or add a new project in the Admin Panel.</p>
+      </div>
+    </section>
+
+    <!-- ==================== DEDICATED PROFILE & ABOUT SECTION ==================== -->
+    <section id="about" class="py-20 sm:py-28 border-t border-white/10 bg-[#070707]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <!-- Left: Framed Portrait / Avatar Slot with Orange Corner Accents -->
+          <div class="lg:col-span-5">
+            <div class="relative p-2.5">
+              <!-- Subtle Fiery Orange Corner Accents -->
+              <span class="pointer-events-none absolute top-0 left-0 w-10 h-10 border-t-2 border-l-2 border-fiery rounded-tl-xl"></span>
+              <span class="pointer-events-none absolute top-0 right-0 w-10 h-10 border-t-2 border-r-2 border-fiery/40 rounded-tr-xl"></span>
+              <span class="pointer-events-none absolute bottom-0 left-0 w-10 h-10 border-b-2 border-l-2 border-fiery/40 rounded-bl-xl"></span>
+              <span class="pointer-events-none absolute bottom-0 right-0 w-10 h-10 border-b-2 border-r-2 border-fiery rounded-br-xl"></span>
+
+              <div class="relative rounded-2xl overflow-hidden bg-charcoal border border-white/10 aspect-[4/5]">
+                <img
+                  id="about-photo"
+                  src=""
+                  alt="Muhammed Irfan Portrait"
+                  class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/15 to-transparent"></div>
+                <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <p id="about-card-name" class="font-display font-bold text-lg text-white truncate">MUHAMMED IRFAN</p>
+                    <p id="about-card-brand" class="text-xs uppercase tracking-[0.16em] text-ember truncate">IRFAN.DESIGN</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-fiery/20 border border-fiery/40 text-[10px] font-semibold uppercase tracking-wider text-ember shrink-0">
+                    Creator
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Profile Details, Stats, Toolkit & Quick Actions -->
+          <div class="lg:col-span-7">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <span id="about-brand-label" class="text-xs font-semibold uppercase tracking-[0.2em] text-fiery">IRFAN.DESIGN</span>
+              <span class="text-white/20">•</span>
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-charcoal border border-fiery/35 text-[10px] font-semibold uppercase tracking-[0.14em] text-ember">
+                <span class="w-1.5 h-1.5 rounded-full bg-fiery animate-pulse"></span>
+                <span id="about-availability">Available</span>
+              </span>
+            </div>
+
+            <h2 id="about-display-name" class="font-display font-bold text-3xl sm:text-5xl tracking-tight text-white uppercase mb-5">
+              MUHAMMED IRFAN
+            </h2>
+
+            <p id="about-bio" class="text-muted text-base sm:text-lg leading-relaxed mb-8">
+              Graphic Designer &amp; Video Editor based in Kerala, India. I help ambitious brands, startups, and creators stand out with high-impact poster campaigns, bold brand identities, and beat-synced short-form reels crafted with precision.
+            </p>
+
+            <!-- 3 Key Highlight Stat Cards (Admin-editable) -->
+            <div id="about-stats-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
+              <!-- Populated dynamically -->
+            </div>
+
+            <!-- Creative Toolkit Badge Grid -->
+            <div class="mb-8">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-fiery mb-3">Creative Toolkit</p>
+              <div id="about-toolkit-grid" class="flex flex-wrap gap-2">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Quick Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                id="about-whatsapp-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-fiery hover:bg-ember text-white text-xs font-semibold uppercase tracking-[0.14em] transition-all shadow-fiery-glow"
+              >
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                <span>WhatsApp</span>
+              </a>
+              <a
+                id="about-email-link"
+                href="#"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-charcoal hover:bg-white/10 border border-white/15 text-white text-xs font-semibold uppercase tracking-[0.14em] transition-all"
+              >
+                <i data-lucide="mail" class="w-3.5 h-3.5 text-ember"></i>
+                <span>Email</span>
+              </a>
+              <a
+                id="about-instagram-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-charcoal hover:bg-white/10 border border-white/15 text-white text-xs font-semibold uppercase tracking-[0.14em] transition-all"
+              >
+                <i data-lucide="instagram" class="w-3.5 h-3.5 text-ember"></i>
+                <span id="about-instagram-text">@raw.cutting</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICES SECTION ==================== -->
+    <section id="services" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-14">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-fiery mb-3">What I Do</p>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl tracking-tight text-white">
+          Creative Services
+        </h2>
+        <p class="text-muted text-base mt-4">
+          End-to-end visual production tailored for social-first brands, automotive creators, and growing businesses.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="group p-6 rounded-2xl bg-charcoal border border-white/10 hover:border-fiery/50 transition-all duration-300 hover:-translate-y-1">
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-display font-bold text-3xl text-fiery">01</span>
+            <span class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-muted group-hover:text-ember transition-colors">
+              <i data-lucide="image" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <h3 class="font-display font-bold text-xl uppercase tracking-wide text-white mb-2">Poster &amp; Social Design</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Bold social media posters, product launch creatives, and event flyers engineered for instant visual hierarchy.
+          </p>
+        </div>
+
+        <div class="group p-6 rounded-2xl bg-charcoal border border-white/10 hover:border-fiery/50 transition-all duration-300 hover:-translate-y-1">
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-display font-bold text-3xl text-fiery">02</span>
+            <span class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-muted group-hover:text-ember transition-colors">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <h3 class="font-display font-bold text-xl uppercase tracking-wide text-white mb-2">Brand Identity</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Distinctive logos, typography pairings, brand guidelines, and cohesive packaging aesthetics.
+          </p>
+        </div>
+
+        <div class="group p-6 rounded-2xl bg-charcoal border border-white/10 hover:border-fiery/50 transition-all duration-300 hover:-translate-y-1">
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-display font-bold text-3xl text-fiery">03</span>
+            <span class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-muted group-hover:text-ember transition-colors">
+              <i data-lucide="clapperboard" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <h3 class="font-display font-bold text-xl uppercase tracking-wide text-white mb-2">Short-Form Reel Editing</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            High-retention Instagram Reels and YouTube Shorts with speed ramps, SFX, seamless transitions, and beat sync.
+          </p>
+        </div>
+
+        <div class="group p-6 rounded-2xl bg-charcoal border border-white/10 hover:border-fiery/50 transition-all duration-300 hover:-translate-y-1">
+          <div class="flex items-center justify-between mb-6">
+            <span class="font-display font-bold text-3xl text-fiery">04</span>
+            <span class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-muted group-hover:text-ember transition-colors">
+              <i data-lucide="wand-2" class="w-4 h-4"></i>
+            </span>
+          </div>
+          <h3 class="font-display font-bold text-xl uppercase tracking-wide text-white mb-2">Photo Manipulation &amp; Grading</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Cinematic compositing, dramatic lighting blends, and color grading for campaigns and key visuals.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="py-20 sm:py-28 border-t border-white/10 bg-[#070707] relative overflow-hidden">
+      <div class="absolute bottom-0 right-0 w-[420px] h-[300px] bg-fiery/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+      <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-fiery mb-4">Let's Collaborate</p>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-white mb-6">
+          Ready to stand out?<br />
+          <span class="text-ember">Let's create something bold.</span>
+        </h2>
+        <p class="max-w-xl mx-auto text-muted text-base sm:text-lg mb-10">
+          Available for freelance poster campaigns, brand identity packages, and high-impact reel editing worldwide.
+        </p>
+
+        <!-- Primary Contact Actions -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+          <a
+            id="contact-whatsapp-btn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-fiery hover:bg-ember text-white text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-200 shadow-fiery-glow hover:-translate-y-0.5"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Chat on WhatsApp</span>
+          </a>
+
+          <a
+            id="contact-email-btn"
+            href="mailto:hello@irfan.design"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-charcoal hover:bg-white/10 text-white border border-white/15 hover:border-fiery/60 text-xs font-semibold uppercase tracking-[0.16em] transition-all duration-200"
+          >
+            <i data-lucide="mail" class="w-4 h-4 text-ember"></i>
+            <span id="contact-email-text">hello@irfan.design</span>
+          </a>
+        </div>
+
+        <!-- Copy Email Quick Pill -->
+        <div class="mb-12">
+          <button
+            id="copy-email-btn"
+            type="button"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-obsidian border border-white/10 hover:border-white/25 text-xs text-muted hover:text-white transition-colors cursor-pointer"
+          >
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Copy email address</span>
+          </button>
+        </div>
+
+        <!-- Social & Portfolio Links -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a
+            id="contact-instagram-btn"
+            href="https://instagram.com/raw.cutting"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-charcoal border border-white/10 hover:border-fiery/50 text-xs font-medium uppercase tracking-[0.14em] text-muted hover:text-white transition-all"
+          >
+            <i data-lucide="instagram" class="w-4 h-4 text-ember"></i>
+            <span id="contact-instagram-text">@raw.cutting</span>
+          </a>
+          <a
+            id="contact-behance-btn"
+            href="https://behance.net"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-charcoal border border-white/10 hover:border-fiery/50 text-xs font-medium uppercase tracking-[0.14em] text-muted hover:text-white transition-all"
+          >
+            <i data-lucide="globe" class="w-4 h-4 text-ember"></i>
+            <span>Behance</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-white/10 bg-obsidian py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+        <span id="footer-brand" class="font-display font-bold tracking-wider text-white">IRFAN<span class="text-fiery">.DESIGN</span></span>
+        <span>•</span>
+        <span id="footer-copyright">© 2026 Muhammed Irfan. All rights reserved.</span>
+      </div>
+      <div class="flex items-center gap-4 text-[11px] uppercase tracking-wider">
+        <a id="footer-ig-link" href="https://instagram.com/raw.cutting" target="_blank" rel="noopener noreferrer" class="hover:text-ember transition-colors">Instagram</a>
+        <a id="footer-be-link" href="https://behance.net" target="_blank" rel="noopener noreferrer" class="hover:text-ember transition-colors">Behance</a>
+        <button id="footer-admin-hint" type="button" class="text-white/25 hover:text-ember transition-colors cursor-pointer" title="Open Admin Panel">Admin</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== DARK-MODE LIGHTBOX MODAL ==================== -->
+  <div
+    id="lightbox-modal"
+    class="fixed inset-0 z-[90] hidden items-center justify-center p-3 sm:p-6 bg-black/85 modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="relative w-full max-w-5xl max-h-[92vh] bg-charcoal border border-white/15 rounded-2xl overflow-hidden shadow-2xl flex flex-col">
+      <!-- Top Control Bar -->
+      <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-white/10 bg-obsidian/70">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="modal-category-badge" class="px-2.5 py-1 rounded-full bg-fiery/15 border border-fiery/40 text-[10px] font-semibold uppercase tracking-[0.16em] text-ember shrink-0">
+            Category
+          </span>
+          <span id="modal-media-badge" class="px-2.5 py-1 rounded-full bg-white/5 border border-white/15 text-[10px] font-semibold uppercase tracking-[0.14em] text-white shrink-0">
+            Image
+          </span>
+          <span id="modal-counter" class="text-xs text-muted font-mono">01 / 08</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="modal-prev-btn"
+            type="button"
+            class="p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white transition-colors"
+            title="Previous (←)"
+            aria-label="Previous"
+          >
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+          <button
+            id="modal-next-btn"
+            type="button"
+            class="p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white transition-colors"
+            title="Next (→)"
+            aria-label="Next"
+          >
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
+          <button
+            id="modal-close-btn"
+            type="button"
+            class="ml-1 p-2 rounded-lg bg-white/5 hover:bg-fiery border border-white/10 text-white transition-colors"
+            title="Close (Esc)"
+            aria-label="Close"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Content Body -->
+      <div class="overflow-y-auto flex-1">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Full-Res Preview Image -->
+          <div class="lg:col-span-8 bg-obsidian flex items-center justify-center p-4 sm:p-6 border-b lg:border-b-0 lg:border-r border-white/10">
+            <div class="w-full rounded-xl overflow-hidden border border-white/10 bg-[#0A0A0A] relative">
+              <img
+                id="modal-image"
+                src=""
+                alt=""
+                class="w-full h-auto max-h-[68vh] object-contain mx-auto"
+              />
+            </div>
+          </div>
+
+          <!-- Artwork Details -->
+          <div class="lg:col-span-4 p-5 sm:p-7 flex flex-col justify-between gap-6">
+            <div>
+              <h3 id="modal-title" class="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight mb-4">
+                Artwork Title
+              </h3>
+              <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-fiery mb-2">Project Brief</p>
+              <p id="modal-description" class="text-sm text-muted leading-relaxed"></p>
+            </div>
+
+            <div class="pt-4 border-t border-white/10 text-xs text-muted flex items-center justify-between">
+              <span>Use ← / → keys to navigate</span>
+              <span class="text-ember font-medium">IRFAN.DESIGN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SITE-WIDE 4-TAB ADMIN PANEL MODAL ==================== -->
+  <div
+    id="admin-modal"
+    class="fixed inset-0 z-[100] hidden items-center justify-center p-2 sm:p-5 bg-black/90 modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="admin-title"
+  >
+    <div class="relative w-full max-w-6xl max-h-[94vh] bg-[#0B0B0C] border border-fiery/35 rounded-2xl overflow-hidden shadow-2xl flex flex-col">
+      <!-- Admin Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-white/10 bg-obsidian">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-fiery/20 border border-fiery/40 flex items-center justify-center text-ember">
+            <i data-lucide="sliders" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h2 id="admin-title" class="font-display font-bold text-lg text-white leading-tight">
+              Site-Wide Admin Panel
+            </h2>
+            <p class="text-[11px] uppercase tracking-[0.14em] text-muted">
+              Full Live Control • Persisted in LocalStorage
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="admin-reset-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/5 hover:bg-red-500/20 border border-white/10 hover:border-red-500/40 text-xs font-medium text-muted hover:text-red-300 transition-colors cursor-pointer"
+          >
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span id="admin-reset-label">Reset to Defaults</span>
+          </button>
+          <button
+            id="admin-save-all-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-fiery hover:bg-ember text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-fiery-glow cursor-pointer"
+          >
+            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+            <span>Save Changes</span>
+          </button>
+          <button
+            id="admin-close-btn"
+            type="button"
+            class="p-2 rounded-lg bg-white/5 hover:bg-fiery border border-white/10 text-white transition-colors cursor-pointer"
+            aria-label="Close Admin Panel"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Admin Tab Navigation -->
+      <div class="flex items-center gap-1 px-4 sm:px-6 pt-3 border-b border-white/10 bg-[#080808] overflow-x-auto">
+        <button type="button" data-admin-tab="profile" class="admin-tab-btn px-4 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-t-lg border-b-2 transition-colors whitespace-nowrap cursor-pointer">
+          1. Profile &amp; Hero
+        </button>
+        <button type="button" data-admin-tab="marquee" class="admin-tab-btn px-4 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-t-lg border-b-2 transition-colors whitespace-nowrap cursor-pointer">
+          2. Marquee &amp; Categories
+        </button>
+        <button type="button" data-admin-tab="works" class="admin-tab-btn px-4 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-t-lg border-b-2 transition-colors whitespace-nowrap cursor-pointer">
+          3. Works &amp; Media
+        </button>
+        <button type="button" data-admin-tab="toolkit" class="admin-tab-btn px-4 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-t-lg border-b-2 transition-colors whitespace-nowrap cursor-pointer">
+          4. Toolkit &amp; Contact
+        </button>
+      </div>
+
+      <!-- Admin Scrollable Body -->
+      <div class="overflow-y-auto flex-1 p-5 sm:p-6">
+
+        <!-- TAB 1: PROFILE & HERO -->
+        <div id="tab-profile" class="admin-tab-pane space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Hero Controls -->
+            <div class="bg-charcoal border border-white/10 rounded-xl p-5 space-y-4">
+              <h3 class="font-display font-bold text-sm uppercase tracking-wider text-ember">Hero Section</h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Brand Name</label>
+                  <input id="cfg-brand-name" type="text" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Availability Badge</label>
+                  <input id="cfg-availability" type="text" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-sm text-white" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Headline Line 1</label>
+                <input id="cfg-hero-line1" type="text" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Headline Line 2 (Accent Gradient)</label>
+                <input id="cfg-hero-line2" type="text" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Headline Line 3</label>
+                <input id="cfg-hero-line3" type="text" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-sm text-white" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Hero Sub-Bio</label>
+                <textarea id="cfg-hero-bio" rows="3" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-sm text-white resize-none"></textarea>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Primary CTA Label</label>
+                  <input id="cfg-cta-primary" type="text" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Secondary CTA Label</label>
+                  <input id="cfg-cta-secondary" type="text" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-sm text-white" />
+                </div>
+              </div>
+            </div>
+
+            <!-- About & Profile Controls -->
+            <div class="bg-charcoal border border-white/10 rounded-xl p-5 space-y-4">
+              <h3 class="font-display font-bold text-sm uppercase tracking-wider text-ember">Profile &amp; About Section</h3>
+
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Display Name</label>
+                <input id="cfg-display-name" type="text" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-sm text-white" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Profile Photo URL</label>
+                <input id="cfg-profile-photo-url" type="url" placeholder="https://..." class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-sm text-white" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Or Upload Profile Photo</label>
+                <input id="cfg-profile-photo-file" type="file" accept="image/*" class="w-full text-xs text-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-fiery/20 file:text-ember hover:file:bg-fiery/30 cursor-pointer" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">About Bio</label>
+                <textarea id="cfg-about-bio" rows="3" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-sm text-white resize-none"></textarea>
+              </div>
+
+              <div class="pt-2 border-t border-white/10 space-y-2.5">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">3 Key Highlight Stats</p>
+                <div id="admin-stats-inputs" class="space-y-2">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: MARQUEE & CATEGORIES -->
+        <div id="tab-marquee" class="admin-tab-pane hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Marquee Config -->
+            <div class="bg-charcoal border border-white/10 rounded-xl p-5 space-y-4">
+              <h3 class="font-display font-bold text-sm uppercase tracking-wider text-ember">Marquee Ticker Settings</h3>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-[11px] font-semibold uppercase tracking-wider text-muted">Animation Speed (Seconds)</label>
+                  <span id="cfg-marquee-speed-val" class="text-xs font-mono text-ember">42s</span>
+                </div>
+                <input id="cfg-marquee-speed" type="range" min="15" max="90" value="42" class="w-full accent-[#FF5500]" />
+              </div>
+
+              <label class="flex items-center gap-3 p-3 rounded-lg bg-obsidian border border-white/10 cursor-pointer">
+                <input id="cfg-marquee-fade" type="checkbox" class="w-4 h-4 accent-[#FF5500]" />
+                <span class="text-xs font-medium text-white">Enable soft left/right edge fade masks</span>
+              </label>
+
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-2">Marquee Items</label>
+                <div class="flex gap-2 mb-3">
+                  <input id="new-marquee-item" type="text" placeholder="e.g., COLOR GRADING" class="flex-1 px-3 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-xs text-white" />
+                  <button id="add-marquee-item-btn" type="button" class="px-4 py-2 rounded-lg bg-fiery hover:bg-ember text-white text-xs font-semibold uppercase cursor-pointer">Add</button>
+                </div>
+                <div id="admin-marquee-list" class="space-y-2 max-h-60 overflow-y-auto"></div>
+              </div>
+            </div>
+
+            <!-- Categories Config -->
+            <div class="bg-charcoal border border-white/10 rounded-xl p-5 space-y-4">
+              <h3 class="font-display font-bold text-sm uppercase tracking-wider text-ember">Selected Works Categories</h3>
+              <p class="text-xs text-muted">Add or remove filter categories. Changes sync automatically with filter pills and project dropdowns.</p>
+
+              <div class="flex gap-2">
+                <input id="new-category-input" type="text" placeholder="e.g., Typography" class="flex-1 px-3 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-xs text-white" />
+                <button id="add-category-btn" type="button" class="px-4 py-2 rounded-lg bg-fiery hover:bg-ember text-white text-xs font-semibold uppercase cursor-pointer">Add</button>
+              </div>
+
+              <div id="admin-categories-list" class="space-y-2 max-h-72 overflow-y-auto"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: WORKS & MEDIA -->
+        <div id="tab-works" class="admin-tab-pane hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Add / Edit Form -->
+            <div class="lg:col-span-5 bg-charcoal border border-white/10 rounded-xl p-5 h-fit">
+              <div class="flex items-center justify-between mb-4">
+                <h3 id="admin-form-heading" class="font-display font-bold text-sm uppercase tracking-wider text-ember">
+                  Add New Work
+                </h3>
+                <button id="admin-cancel-edit-btn" type="button" class="hidden text-xs text-ember hover:underline cursor-pointer">
+                  Cancel Edit
+                </button>
+              </div>
+
+              <form id="admin-work-form" class="space-y-3.5">
+                <input type="hidden" id="edit-project-id" />
+
+                <div>
+                  <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Title *</label>
+                  <input id="field-title" type="text" required placeholder="e.g., ShopZone India Campaign" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-sm text-white" />
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Category *</label>
+                    <select id="field-category" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-xs text-white"></select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Media Type</label>
+                    <select id="field-media-type" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-xs text-white">
+                      <option value="Image">Image</option>
+                      <option value="Reel">Reel</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Aspect Ratio</label>
+                  <select id="field-aspect" class="w-full px-3 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-xs text-white">
+                    <option value="aspect-[4/5]">Portrait (4:5)</option>
+                    <option value="aspect-[3/4]">Tall (3:4)</option>
+                    <option value="aspect-square">Square (1:1)</option>
+                    <option value="aspect-[4/3]">Landscape (4:3)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Thumbnail URL</label>
+                  <input id="field-image-url" type="url" placeholder="https://images.unsplash.com/..." class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-sm text-white" />
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Or Upload Local Image</label>
+                  <input id="field-image-file" type="file" accept="image/*" class="w-full text-xs text-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-fiery/20 file:text-ember hover:file:bg-fiery/30 cursor-pointer" />
+                  <div id="upload-preview-wrap" class="hidden mt-2 relative rounded-lg overflow-hidden border border-white/10 h-24 bg-obsidian">
+                    <img id="upload-preview-img" src="" alt="Preview" class="w-full h-full object-cover" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Description *</label>
+                  <textarea id="field-description" rows="3" required placeholder="Project concept, tools used, or edit style..." class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-sm text-white resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-fiery hover:bg-ember text-white text-xs font-semibold uppercase tracking-[0.14em] transition-all shadow-fiery-glow cursor-pointer">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span id="admin-submit-label">Add Work</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Reorderable Works List -->
+            <div class="lg:col-span-7">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display font-bold text-sm uppercase tracking-wider text-white">
+                  Published Works (<span id="admin-project-count">0</span>)
+                </h3>
+                <span class="text-[11px] text-muted">Use arrows to reorder</span>
+              </div>
+              <div id="admin-projects-list" class="space-y-2.5 max-h-[60vh] overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 4: TOOLKIT & CONTACT -->
+        <div id="tab-toolkit" class="admin-tab-pane hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Toolkit Badges -->
+            <div class="bg-charcoal border border-white/10 rounded-xl p-5 space-y-4">
+              <h3 class="font-display font-bold text-sm uppercase tracking-wider text-ember">Creative Toolkit Badges</h3>
+              <div class="flex gap-2">
+                <input id="new-tool-code" type="text" maxlength="3" placeholder="Code (e.g. Lr)" class="w-24 px-3 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-xs text-white" />
+                <input id="new-tool-name" type="text" placeholder="Tool name (e.g. Lightroom)" class="flex-1 px-3 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-xs text-white" />
+                <button id="add-tool-btn" type="button" class="px-4 py-2 rounded-lg bg-fiery hover:bg-ember text-white text-xs font-semibold uppercase cursor-pointer">Add</button>
+              </div>
+              <div id="admin-toolkit-list" class="space-y-2 max-h-64 overflow-y-auto"></div>
+            </div>
+
+            <!-- Contact & Footer -->
+            <div class="bg-charcoal border border-white/10 rounded-xl p-5 space-y-3.5">
+              <h3 class="font-display font-bold text-sm uppercase tracking-wider text-ember">Contact &amp; Footer</h3>
+
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">WhatsApp Number (digits with country code)</label>
+                <input id="cfg-whatsapp" type="text" placeholder="919876543210" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-sm text-white" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Email Address</label>
+                <input id="cfg-email" type="email" placeholder="hello@irfan.design" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-sm text-white" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Instagram Handle</label>
+                  <input id="cfg-ig-handle" type="text" placeholder="@raw.cutting" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Instagram URL</label>
+                  <input id="cfg-ig-url" type="url" placeholder="https://instagram.com/raw.cutting" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-sm text-white" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Behance URL</label>
+                <input id="cfg-behance-url" type="url" placeholder="https://behance.net" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-sm text-white" />
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Footer Copyright Text</label>
+                <input id="cfg-footer-copyright" type="text" class="w-full px-3.5 py-2 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-sm text-white" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'irfan_design_site_state_v2';
+
+      // Safe inline SVG fallback placeholder generator
+      function makeSvgFallback(label, sublabel = 'IRFAN.DESIGN') {
+        const safe = String(label || 'IRFAN.DESIGN').replace(/[<>&"']/g, '').slice(0, 26);
+        const safeSub = String(sublabel || '').replace(/[<>&"']/g, '').slice(0, 22);
+        return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+            <rect fill="#0E0E0E" width="800" height="1000"/>
+            <rect x="44" y="44" width="712" height="912" rx="28" fill="none" stroke="#FF5500" stroke-opacity="0.35" stroke-width="3"/>
+            <text fill="#FF7733" font-family="sans-serif" font-size="30" font-weight="bold" x="50%" y="48%" text-anchor="middle">${safe}</text>
+            <text fill="#A1A1AA" font-family="sans-serif" font-size="18" x="50%" y="53%" text-anchor="middle">${safeSub}</text>
+          </svg>`
+        )}`;
+      }
+
+      // Default Site-Wide State
+      const DEFAULT_STATE = {
+        profile: {
+          brandName: 'IRFAN.DESIGN',
+          availabilityBadge: 'AVAILABLE FOR FREELANCE & CREATIVE PROJECTS',
+          heroLine1: 'Crafting Bold Visuals',
+          heroLine2: '& Dynamic Edits',
+          heroLine3: 'That Command Attention.',
+          heroBio: "I'm Muhammed Irfan, a Graphic Designer & Video Editor crafting bold social media posters, brand identities, and high-retention reel edits for ambitious brands and creators.",
+          ctaPrimary: 'View Selected Works',
+          ctaSecondary: 'Get in Touch',
+          displayName: 'MUHAMMED IRFAN',
+          profilePhoto: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=80',
+          aboutBio: 'Graphic Designer & Video Editor based in Kerala, India. I help ambitious brands, startups, and creators stand out with high-impact poster campaigns, bold brand identities, and beat-synced short-form reels crafted with precision.',
+          stats: [
+            { value: '50+', label: 'Projects Delivered' },
+            { value: '24–48h', label: 'Avg. Turnaround' },
+            { value: 'Posters & Reels', label: 'Specialties' }
+          ]
+        },
+        marquee: {
+          items: ['POSTER DESIGN', 'BRAND IDENTITY', 'REEL EDITING', 'MOTION GRAPHICS', 'PHOTO MANIPULATION'],
+          speed: 42,
+          edgeFade: true
+        },
+        categories: ['Poster Design', 'Brand Identity', 'Reels & Video', 'Photo Manipulation'],
+        toolkit: [
+          { code: 'Ps', name: 'Photoshop' },
+          { code: 'Ai', name: 'Illustrator' },
+          { code: 'Pr', name: 'Premiere Pro' },
+          { code: 'Ae', name: 'After Effects' },
+          { code: 'CC', name: 'CapCut' }
+        ],
+        contact: {
+          whatsapp: '919876543210',
+          email: 'hello@irfan.design',
+          instagramHandle: '@raw.cutting',
+          instagramUrl: 'https://instagram.com/raw.cutting',
+          behanceUrl: 'https://behance.net',
+          copyright: '© 2026 Muhammed Irfan. All rights reserved.'
+        },
+        projects: [
+          {
+            id: 'wk-1',
+            title: 'ShopZone India Brand Monogram',
+            category: 'Brand Identity',
+            mediaType: 'Image',
+            aspectRatio: 'aspect-square',
+            image: 'https://images.unsplash.com/photo-1634942537034-2531766767d1?auto=format&fit=crop&w=900&q=80',
+            description: 'Complete brand identity refresh and monogram system for ShopZone India, paired with bold social media launch guidelines.'
+          },
+          {
+            id: 'wk-2',
+            title: 'Royal Enfield Hunter 350 Cinematic Reel',
+            category: 'Reels & Video',
+            mediaType: 'Reel',
+            aspectRatio: 'aspect-[3/4]',
+            image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=80',
+            description: 'High-energy automotive reel edit featuring precision speed ramps, custom exhaust SFX design, and teal-orange color grading.'
+          },
+          {
+            id: 'wk-3',
+            title: 'Raw.Cutting Identity',
+            category: 'Brand Identity',
+            mediaType: 'Image',
+            aspectRatio: 'aspect-[4/5]',
+            image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=900&q=80',
+            description: 'Industrial visual identity and typography package crafted for @raw.cutting, blending sharp geometry with fiery orange accents.'
+          },
+          {
+            id: 'wk-4',
+            title: 'Navigator Moto Reel',
+            category: 'Reels & Video',
+            mediaType: 'Reel',
+            aspectRatio: 'aspect-[4/3]',
+            image: 'https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1000&q=80',
+            description: 'Dynamic touring reel edit combining drone reveals, kinetic title overlays, and beat-synced transitions for maximum retention.'
+          },
+          {
+            id: 'wk-5',
+            title: 'Interlocking Blocks Construction Poster',
+            category: 'Poster Design',
+            mediaType: 'Image',
+            aspectRatio: 'aspect-[4/5]',
+            image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80',
+            description: 'High-impact architectural campaign poster designed with strong contrast, bold grid alignment, and clear call-to-action hierarchy.'
+          },
+          {
+            id: 'wk-6',
+            title: 'Typography Extension Poster',
+            category: 'Poster Design',
+            mediaType: 'Image',
+            aspectRatio: 'aspect-[3/4]',
+            image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=900&q=80',
+            description: 'Experimental kinetic typography poster series built with stretched sans-serif display forms and glowing ember highlights.'
+          },
+          {
+            id: 'wk-7',
+            title: 'Dark Mode Social Carousel',
+            category: 'Poster Design',
+            mediaType: 'Image',
+            aspectRatio: 'aspect-square',
+            image: 'https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=80',
+            description: 'Multi-slide Instagram carousel template crafted for high saves and shares using matte charcoal surfaces and crisp spacing.'
+          },
+          {
+            id: 'wk-8',
+            title: 'Midnight Street Color Grade',
+            category: 'Photo Manipulation',
+            mediaType: 'Image',
+            aspectRatio: 'aspect-[4/3]',
+            image: 'https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1000&q=80',
+            description: 'Cinematic composite blending neon street reflections, atmospheric fog layers, and dramatic orange rim lighting in Photoshop.'
+          }
+        ]
+      };
+
+      // Deep clone helper
+      function clone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      // Load / Save State
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.profile && Array.isArray(parsed.projects)) {
+              return parsed;
+            }
+          }
+        } catch (err) {
+          console.error('LocalStorage load failed:', err);
+        }
+        return clone(DEFAULT_STATE);
+      }
+
+      function saveState(silent = false) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          if (!silent) showToast('Changes saved & synced live!');
+        } catch (err) {
+          showToast('Storage limit reached. Try using image URLs instead of large local uploads.', 'error');
+        }
+      }
+
+      let state = loadState();
+      let activeCategory = 'All';
+      let currentModalIndex = 0;
+      let filteredCache = [];
+      let uploadedProjectImage = '';
+      let logoClickCount = 0;
+      let logoClickTimer = null;
+      let confirmResetPending = false;
+      let confirmResetTimer = null;
+
+      // Toast Notification
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const bgClass = type === 'error'
+          ? 'bg-red-950/95 border-red-500/45 text-red-100'
+          : 'bg-charcoal/95 border-fiery/50 text-white';
+
+        toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border ${bgClass} text-xs font-medium shadow-xl backdrop-blur-md transition-all duration-300 translate-y-2 opacity-0`;
+        toast.innerHTML = `<span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-red-400' : 'bg-fiery'}"></span><span>${escapeHtml(message)}</span>`;
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+        setTimeout(() => {
+          toast.classList.add('translate-y-2', 'opacity-0');
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatBrandHtml(name) {
+        const clean = String(name || 'IRFAN.DESIGN');
+        const dotIdx = clean.indexOf('.');
+        if (dotIdx !== -1) {
+          return `${escapeHtml(clean.slice(0, dotIdx))}<span class="text-fiery">${escapeHtml(clean.slice(dotIdx))}</span>`;
+        }
+        return escapeHtml(clean);
+      }
+
+      // ==================== RENDER SITE-WIDE UI ====================
+      function renderAll() {
+        const p = state.profile;
+        const c = state.contact;
+
+        // Navbar & Hero
+        document.getElementById('nav-brand-name').innerHTML = formatBrandHtml(p.brandName);
+        document.getElementById('footer-brand').innerHTML = formatBrandHtml(p.brandName);
+        document.getElementById('hero-status-badge').textContent = p.availabilityBadge;
+        document.getElementById('hero-line-1').textContent = p.heroLine1;
+        document.getElementById('hero-line-2').textContent = p.heroLine2;
+        document.getElementById('hero-line-3').textContent = p.heroLine3;
+        document.getElementById('hero-bio').textContent = p.heroBio;
+        document.getElementById('hero-cta-primary').textContent = p.ctaPrimary;
+        document.getElementById('hero-cta-secondary').textContent = p.ctaSecondary;
+        document.getElementById('nav-cta-label').textContent = p.ctaSecondary;
+        document.getElementById('mobile-cta-label').textContent = p.ctaSecondary;
+
+        // About & Profile
+        const aboutPhoto = document.getElementById('about-photo');
+        const photoFallback = makeSvgFallback(p.displayName, p.brandName);
+        aboutPhoto.onerror = () => { aboutPhoto.onerror = null; aboutPhoto.src = photoFallback; };
+        aboutPhoto.src = p.profilePhoto || photoFallback;
+        document.getElementById('about-card-name').textContent = p.displayName;
+        document.getElementById('about-card-brand').textContent = p.brandName;
+        document.getElementById('about-brand-label').textContent = p.brandName;
+        document.getElementById('about-display-name').textContent = p.displayName;
+        document.getElementById('about-availability').textContent = p.availabilityBadge;
+        document.getElementById('about-bio').textContent = p.aboutBio;
+
+        // Stats
+        document.getElementById('about-stats-grid').innerHTML = (p.stats || []).slice(0, 3).map(st => `
+          <div class="p-4 rounded-xl bg-charcoal border border-white/10">
+            <div class="font-display font-bold text-lg sm:text-xl text-white">${escapeHtml(st.value)}</div>
+            <div class="text-[11px] uppercase tracking-[0.14em] text-muted mt-1">${escapeHtml(st.label)}</div>
+          </div>
+        `).join('');
+
+        // Toolkit
+        document.getElementById('about-toolkit-grid').innerHTML = (state.toolkit || []).map(t => `
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-charcoal border border-white/10 hover:border-fiery/40 transition-colors">
+            <span class="w-6 h-6 rounded-md bg-fiery/15 text-ember flex items-center justify-center text-[10px] font-display font-bold">${escapeHtml(t.code)}</span>
+            <span class="text-xs font-medium text-white">${escapeHtml(t.name)}</span>
+          </div>
+        `).join('');
+
+        // Contact & Footer links
+        const waDigits = String(c.whatsapp || '').replace(/[^\d]/g, '');
+        const waHref = `https://wa.me/${waDigits}?text=${encodeURIComponent("Hi Irfan, I'd love to discuss a creative project!")}`;
+        document.getElementById('about-whatsapp-link').href = waHref;
+        document.getElementById('contact-whatsapp-btn').href = waHref;
+        document.getElementById('about-email-link').href = `mailto:${c.email}`;
+        document.getElementById('contact-email-btn').href = `mailto:${c.email}`;
+        document.getElementById('contact-email-text').textContent = c.email;
+        document.getElementById('about-instagram-link').href = c.instagramUrl;
+        document.getElementById('contact-instagram-btn').href = c.instagramUrl;
+        document.getElementById('about-instagram-text').textContent = c.instagramHandle;
+        document.getElementById('contact-instagram-text').textContent = c.instagramHandle;
+        document.getElementById('contact-behance-btn').href = c.behanceUrl;
+        document.getElementById('footer-ig-link').href = c.instagramUrl;
+        document.getElementById('footer-be-link').href = c.behanceUrl;
+        document.getElementById('footer-copyright').textContent = c.copyright;
+
+        renderMarquee();
+        renderFilterPills();
+        renderProjectsGrid();
+        if (window.lucide) lucide.createIcons();
+      }
+
+      // Render Marquee Ticker
+      function renderMarquee() {
+        const wrapper = document.getElementById('marquee-wrapper');
+        const track = document.getElementById('marquee-track');
+        const items = state.marquee.items && state.marquee.items.length
+          ? state.marquee.items
+          : ['POSTER DESIGN', 'BRAND IDENTITY', 'REEL EDITING'];
+
+        wrapper.classList.toggle('marquee-mask', !!state.marquee.edgeFade);
+        track.style.animationDuration = `${state.marquee.speed || 42}s`;
+
+        const chunk = [...items, ...items].map(item =>
+          `<span>${escapeHtml(item)}</span><span class="text-fiery text-base">•</span>`
+        ).join('');
+
+        track.innerHTML = `
+          <div class="flex items-center shrink-0 gap-8 pr-8 text-xs font-display font-semibold uppercase tracking-[0.22em] text-white/80">${chunk}</div>
+          <div class="flex items-center shrink-0 gap-8 pr-8 text-xs font-display font-semibold uppercase tracking-[0.22em] text-white/80" aria-hidden="true">${chunk}</div>
+        `;
+      }
+
+      // Render Filter Pills
+      function renderFilterPills() {
+        const filterPillsEl = document.getElementById('filter-pills');
+        const cats = ['All', ...(state.categories || [])];
+        if (!cats.includes(activeCategory)) activeCategory = 'All';
+
+        filterPillsEl.innerHTML = cats.map(cat => {
+          const isActive = cat === activeCategory;
+          const cls = isActive
+            ? 'bg-fiery text-white border-fiery shadow-fiery-glow'
+            : 'bg-charcoal text-muted border-white/10 hover:text-white hover:border-white/25';
+          return `<button type="button" data-category="${escapeHtml(cat)}" class="px-4 py-2 rounded-full border text-xs font-semibold uppercase tracking-[0.12em] transition-all duration-200 cursor-pointer ${cls}">${escapeHtml(cat)}</button>`;
+        }).join('');
+
+        filterPillsEl.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.getAttribute('data-category');
+            renderFilterPills();
+            renderProjectsGrid();
+          });
+        });
+      }
+
+      // Render Masonry Grid
+      function renderProjectsGrid() {
+        const gridEl = document.getElementById('projects-grid');
+        const emptyEl = document.getElementById('projects-empty');
+
+        filteredCache = activeCategory === 'All'
+          ? state.projects
+          : state.projects.filter(p => p.category === activeCategory);
+
+        if (filteredCache.length === 0) {
+          gridEl.classList.add('hidden');
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        gridEl.classList.remove('hidden');
+
+        gridEl.innerHTML = filteredCache.map((project, idx) => {
+          const aspect = project.aspectRatio || 'aspect-[4/5]';
+          const fallback = makeSvgFallback(project.title);
+          const isReel = project.mediaType === 'Reel';
+          return `
+            <article
+              data-index="${idx}"
+              class="masonry-item mb-4 break-inside-avoid group relative rounded-2xl overflow-hidden bg-charcoal border border-white/10 hover:border-fiery/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-card-glow cursor-pointer"
+            >
+              <div class="relative w-full ${aspect} overflow-hidden bg-[#101012]">
+                <img
+                  src="${escapeHtml(project.image || fallback)}"
+                  alt="${escapeHtml(project.title)}"
+                  loading="lazy"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  onerror="this.onerror=null;this.src='${fallback}';"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"></div>
+
+                <!-- Media Type Badge (Top Right) -->
+                <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-[10px] font-semibold uppercase tracking-wider text-white">
+                  ${isReel
+                    ? '<svg class="w-3 h-3 text-fiery fill-fiery" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg><span>Reel</span>'
+                    : '<span>Image</span>'}
+                </span>
+
+                <!-- Card Footer Content -->
+                <div class="absolute bottom-0 left-0 right-0 p-4 sm:p-5 flex items-end justify-between gap-3">
+                  <div class="min-w-0">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[10px] font-semibold uppercase tracking-[0.14em] text-ember mb-2">
+                      ${escapeHtml(project.category)}
+                    </span>
+                    <h3 class="font-display font-bold text-base sm:text-lg text-white leading-snug truncate">
+                      ${escapeHtml(project.title)}
+                    </h3>
+                  </div>
+
+                  <span class="shrink-0 w-9 h-9 rounded-full bg-fiery text-white flex items-center justify-center shadow-fiery-glow transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <line x1="7" y1="17" x2="17" y2="7"></line>
+                      <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        gridEl.querySelectorAll('article').forEach(card => {
+          card.addEventListener('click', () => openLightbox(parseInt(card.getAttribute('data-index'), 10)));
+        });
+      }
+
+      // ==================== LIGHTBOX ====================
+      const lightboxModal = document.getElementById('lightbox-modal');
+      function openLightbox(index) {
+        if (!filteredCache.length) return;
+        currentModalIndex = (index + filteredCache.length) % filteredCache.length;
+        updateLightbox();
+        lightboxModal.classList.remove('hidden');
+        lightboxModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeLightbox() {
+        lightboxModal.classList.add('hidden');
+        lightboxModal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+      function updateLightbox() {
+        const p = filteredCache[currentModalIndex];
+        if (!p) return;
+        const fallback = makeSvgFallback(p.title);
+        const img = document.getElementById('modal-image');
+        img.onerror = () => { img.onerror = null; img.src = fallback; };
+        img.src = p.image || fallback;
+        img.alt = p.title;
+        document.getElementById('modal-title').textContent = p.title;
+        document.getElementById('modal-category-badge').textContent = p.category;
+        document.getElementById('modal-media-badge').textContent = p.mediaType || 'Image';
+        document.getElementById('modal-counter').textContent = `${String(currentModalIndex + 1).padStart(2, '0')} / ${String(filteredCache.length).padStart(2, '0')}`;
+        document.getElementById('modal-description').textContent = p.description || '';
+      }
+
+      document.getElementById('modal-prev-btn').addEventListener('click', () => {
+        currentModalIndex = (currentModalIndex - 1 + filteredCache.length) % filteredCache.length;
+        updateLightbox();
+      });
+      document.getElementById('modal-next-btn').addEventListener('click', () => {
+        currentModalIndex = (currentModalIndex + 1) % filteredCache.length;
+        updateLightbox();
+      });
+      document.getElementById('modal-close-btn').addEventListener('click', closeLightbox);
+      lightboxModal.addEventListener('click', e => { if (e.target === lightboxModal) closeLightbox(); });
+
+      // ==================== SITE-WIDE 4-TAB ADMIN PANEL ====================
+      const adminModal = document.getElementById('admin-modal');
+      let activeAdminTab = 'profile';
+
+      function openAdminPanel() {
+        populateAdminInputs();
+        switchAdminTab(activeAdminTab);
+        adminModal.classList.remove('hidden');
+        adminModal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function closeAdminPanel() {
+        adminModal.classList.add('hidden');
+        adminModal.classList.remove('flex');
+        document.body.style.overflow = '';
+        if (location.hash === '#admin') {
+          history.replaceState(null, '', location.pathname + location.search);
+        }
+      }
+
+      function switchAdminTab(tabName) {
+        activeAdminTab = tabName;
+        document.querySelectorAll('.admin-tab-pane').forEach(el => el.classList.add('hidden'));
+        document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+        document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+          const isCurrent = btn.getAttribute('data-admin-tab') === tabName;
+          btn.classList.toggle('border-fiery', isCurrent);
+          btn.classList.toggle('text-white', isCurrent);
+          btn.classList.toggle('bg-white/5', isCurrent);
+          btn.classList.toggle('border-transparent', !isCurrent);
+          btn.classList.toggle('text-muted', !isCurrent);
+        });
+      }
+
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchAdminTab(btn.getAttribute('data-admin-tab')));
+      });
+
+      function populateAdminInputs() {
+        const p = state.profile;
+        const c = state.contact;
+
+        document.getElementById('cfg-brand-name').value = p.brandName;
+        document.getElementById('cfg-availability').value = p.availabilityBadge;
+        document.getElementById('cfg-hero-line1').value = p.heroLine1;
+        document.getElementById('cfg-hero-line2').value = p.heroLine2;
+        document.getElementById('cfg-hero-line3').value = p.heroLine3;
+        document.getElementById('cfg-hero-bio').value = p.heroBio;
+        document.getElementById('cfg-cta-primary').value = p.ctaPrimary;
+        document.getElementById('cfg-cta-secondary').value = p.ctaSecondary;
+        document.getElementById('cfg-display-name').value = p.displayName;
+        document.getElementById('cfg-profile-photo-url').value = p.profilePhoto && p.profilePhoto.startsWith('http') ? p.profilePhoto : '';
+        document.getElementById('cfg-about-bio').value = p.aboutBio;
+
+        // Stats inputs
+        const statsWrap = document.getElementById('admin-stats-inputs');
+        statsWrap.innerHTML = (p.stats || []).slice(0, 3).map((st, i) => `
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" data-stat-val="${i}" value="${escapeHtml(st.value)}" placeholder="Value" class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-xs text-white" />
+            <input type="text" data-stat-lbl="${i}" value="${escapeHtml(st.label)}" placeholder="Label" class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/15 focus:border-fiery focus:outline-none text-xs text-white" />
+          </div>
+        `).join('');
+
+        // Marquee
+        document.getElementById('cfg-marquee-speed').value = state.marquee.speed || 42;
+        document.getElementById('cfg-marquee-speed-val').textContent = `${state.marquee.speed || 42}s`;
+        document.getElementById('cfg-marquee-fade').checked = !!state.marquee.edgeFade;
+        renderAdminMarqueeList();
+        renderAdminCategoriesList();
+        renderAdminCategoryDropdown();
+        renderAdminProjectsList();
+        renderAdminToolkitList();
+
+        // Contact
+        document.getElementById('cfg-whatsapp').value = c.whatsapp;
+        document.getElementById('cfg-email').value = c.email;
+        document.getElementById('cfg-ig-handle').value = c.instagramHandle;
+        document.getElementById('cfg-ig-url').value = c.instagramUrl;
+        document.getElementById('cfg-behance-url').value = c.behanceUrl;
+        document.getElementById('cfg-footer-copyright').value = c.copyright;
+      }
+
+      // Live marquee slider readout
+      document.getElementById('cfg-marquee-speed').addEventListener('input', e => {
+        document.getElementById('cfg-marquee-speed-val').textContent = `${e.target.value}s`;
+      });
+
+      // Profile Photo Local Upload
+      document.getElementById('cfg-profile-photo-file').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          state.profile.profilePhoto = ev.target.result;
+          renderAll();
+          saveState(true);
+          showToast('Profile photo uploaded!');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Admin Marquee List
+      function renderAdminMarqueeList() {
+        const list = document.getElementById('admin-marquee-list');
+        list.innerHTML = state.marquee.items.map((item, idx) => `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-obsidian border border-white/10">
+            <span class="text-xs font-medium text-white truncate">${escapeHtml(item)}</span>
+            <button type="button" data-del-marquee="${idx}" class="text-muted hover:text-red-400 cursor-pointer" title="Remove">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `).join('');
+        list.querySelectorAll('[data-del-marquee]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.marquee.items.splice(parseInt(btn.getAttribute('data-del-marquee'), 10), 1);
+            renderAdminMarqueeList();
+            renderMarquee();
+          });
+        });
+        if (window.lucide) lucide.createIcons();
+      }
+      document.getElementById('add-marquee-item-btn').addEventListener('click', () => {
+        const input = document.getElementById('new-marquee-item');
+        const val = input.value.trim().toUpperCase();
+        if (!val) return;
+        state.marquee.items.push(val);
+        input.value = '';
+        renderAdminMarqueeList();
+        renderMarquee();
+      });
+
+      // Admin Categories List
+      function renderAdminCategoriesList() {
+        const list = document.getElementById('admin-categories-list');
+        list.innerHTML = state.categories.map((cat, idx) => `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-obsidian border border-white/10">
+            <span class="text-xs font-medium text-white truncate">${escapeHtml(cat)}</span>
+            <button type="button" data-del-cat="${idx}" class="text-muted hover:text-red-400 cursor-pointer" title="Remove">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `).join('');
+        list.querySelectorAll('[data-del-cat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.categories.splice(parseInt(btn.getAttribute('data-del-cat'), 10), 1);
+            renderAdminCategoriesList();
+            renderAdminCategoryDropdown();
+            renderFilterPills();
+          });
+        });
+        if (window.lucide) lucide.createIcons();
+      }
+      function renderAdminCategoryDropdown() {
+        const sel = document.getElementById('field-category');
+        sel.innerHTML = state.categories.map(cat => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('');
+      }
+      document.getElementById('add-category-btn').addEventListener('click', () => {
+        const input = document.getElementById('new-category-input');
+        const val = input.value.trim();
+        if (!val || state.categories.includes(val)) return;
+        state.categories.push(val);
+        input.value = '';
+        renderAdminCategoriesList();
+        renderAdminCategoryDropdown();
+        renderFilterPills();
+      });
+
+      // Admin Toolkit List
+      function renderAdminToolkitList() {
+        const list = document.getElementById('admin-toolkit-list');
+        list.innerHTML = state.toolkit.map((t, idx) => `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-obsidian border border-white/10">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded bg-fiery/15 text-ember text-[10px] font-bold flex items-center justify-center">${escapeHtml(t.code)}</span>
+              <span class="text-xs font-medium text-white">${escapeHtml(t.name)}</span>
+            </div>
+            <button type="button" data-del-tool="${idx}" class="text-muted hover:text-red-400 cursor-pointer" title="Remove">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        `).join('');
+        list.querySelectorAll('[data-del-tool]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.toolkit.splice(parseInt(btn.getAttribute('data-del-tool'), 10), 1);
+            renderAdminToolkitList();
+            renderAll();
+          });
+        });
+        if (window.lucide) lucide.createIcons();
+      }
+      document.getElementById('add-tool-btn').addEventListener('click', () => {
+        const codeEl = document.getElementById('new-tool-code');
+        const nameEl = document.getElementById('new-tool-name');
+        const code = codeEl.value.trim() || '•';
+        const name = nameEl.value.trim();
+        if (!name) return;
+        state.toolkit.push({ code, name });
+        codeEl.value = '';
+        nameEl.value = '';
+        renderAdminToolkitList();
+        renderAll();
+      });
+
+      // Admin Works & Media List (with Up/Down reorder)
+      function renderAdminProjectsList() {
+        document.getElementById('admin-project-count').textContent = String(state.projects.length);
+        const list = document.getElementById('admin-projects-list');
+        list.innerHTML = state.projects.map((p, idx) => {
+          const fallback = makeSvgFallback('WORK');
+          return `
+            <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-charcoal border border-white/10">
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="${escapeHtml(p.image || fallback)}" alt="" class="w-12 h-12 rounded-lg object-cover bg-obsidian border border-white/10 shrink-0" onerror="this.onerror=null;this.src='${fallback}';" />
+                <div class="min-w-0">
+                  <p class="font-display font-semibold text-sm text-white truncate">${escapeHtml(p.title)}</p>
+                  <p class="text-[11px] uppercase tracking-wider text-ember">${escapeHtml(p.category)} • ${escapeHtml(p.mediaType || 'Image')}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-move-up="${idx}" ${idx === 0 ? 'disabled' : ''} class="p-1.5 rounded bg-white/5 hover:bg-white/15 disabled:opacity-25 text-muted hover:text-white cursor-pointer" title="Move Up">
+                  <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" data-move-down="${idx}" ${idx === state.projects.length - 1 ? 'disabled' : ''} class="p-1.5 rounded bg-white/5 hover:bg-white/15 disabled:opacity-25 text-muted hover:text-white cursor-pointer" title="Move Down">
+                  <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" data-edit-id="${escapeHtml(p.id)}" class="p-1.5 rounded bg-white/5 hover:bg-fiery/20 text-muted hover:text-ember cursor-pointer" title="Edit">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" data-delete-id="${escapeHtml(p.id)}" class="p-1.5 rounded bg-white/5 hover:bg-red-500/20 text-muted hover:text-red-400 cursor-pointer" title="Delete">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll('[data-move-up]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const i = parseInt(btn.getAttribute('data-move-up'), 10);
+            if (i <= 0) return;
+            [state.projects[i - 1], state.projects[i]] = [state.projects[i], state.projects[i - 1]];
+            saveState(true);
+            renderAdminProjectsList();
+            renderProjectsGrid();
+          });
+        });
+        list.querySelectorAll('[data-move-down]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const i = parseInt(btn.getAttribute('data-move-down'), 10);
+            if (i >= state.projects.length - 1) return;
+            [state.projects[i], state.projects[i + 1]] = [state.projects[i + 1], state.projects[i]];
+            saveState(true);
+            renderAdminProjectsList();
+            renderProjectsGrid();
+          });
+        });
+        list.querySelectorAll('[data-edit-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = state.projects.find(x => x.id === btn.getAttribute('data-edit-id'));
+            if (!target) return;
+            document.getElementById('edit-project-id').value = target.id;
+            document.getElementById('field-title').value = target.title;
+            document.getElementById('field-category').value = target.category;
+            document.getElementById('field-media-type').value = target.mediaType || 'Image';
+            document.getElementById('field-aspect').value = target.aspectRatio || 'aspect-[4/5]';
+            document.getElementById('field-image-url').value = target.image && target.image.startsWith('http') ? target.image : '';
+            uploadedProjectImage = target.image && target.image.startsWith('data:') ? target.image : '';
+            const wrap = document.getElementById('upload-preview-wrap');
+            if (uploadedProjectImage) {
+              document.getElementById('upload-preview-img').src = uploadedProjectImage;
+              wrap.classList.remove('hidden');
+            } else {
+              wrap.classList.add('hidden');
+            }
+            document.getElementById('field-description').value = target.description || '';
+            document.getElementById('admin-form-heading').textContent = 'Edit Work';
+            document.getElementById('admin-submit-label').textContent = 'Save Work';
+            document.getElementById('admin-cancel-edit-btn').classList.remove('hidden');
+          });
+        });
+        list.querySelectorAll('[data-delete-id]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-delete-id');
+            state.projects = state.projects.filter(x => x.id !== id);
+            saveState(true);
+            renderAdminProjectsList();
+            renderProjectsGrid();
+            showToast('Work removed.');
+          });
+        });
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function resetWorkForm() {
+        document.getElementById('admin-work-form').reset();
+        document.getElementById('edit-project-id').value = '';
+        uploadedProjectImage = '';
+        document.getElementById('upload-preview-wrap').classList.add('hidden');
+        document.getElementById('admin-form-heading').textContent = 'Add New Work';
+        document.getElementById('admin-submit-label').textContent = 'Add Work';
+        document.getElementById('admin-cancel-edit-btn').classList.add('hidden');
+      }
+      document.getElementById('admin-cancel-edit-btn').addEventListener('click', resetWorkForm);
+
+      document.getElementById('field-image-file').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          uploadedProjectImage = ev.target.result;
+          document.getElementById('upload-preview-img').src = uploadedProjectImage;
+          document.getElementById('upload-preview-wrap').classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('admin-work-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const title = document.getElementById('field-title').value.trim();
+        if (!title) return;
+        const id = document.getElementById('edit-project-id').value;
+        const image = uploadedProjectImage || document.getElementById('field-image-url').value.trim() || makeSvgFallback(title);
+        const payload = {
+          id: id || `wk-${Date.now()}`,
+          title,
+          category: document.getElementById('field-category').value,
+          mediaType: document.getElementById('field-media-type').value,
+          aspectRatio: document.getElementById('field-aspect').value,
+          image,
+          description: document.getElementById('field-description').value.trim()
+        };
+        if (id) {
+          const i = state.projects.findIndex(x => x.id === id);
+          if (i !== -1) state.projects[i] = payload;
+          showToast('Work updated!');
+        } else {
+          state.projects.unshift(payload);
+          showToast('New work added!');
+        }
+        saveState(true);
+        renderAdminProjectsList();
+        renderProjectsGrid();
+        resetWorkForm();
+      });
+
+      // Save All Changes Button
+      document.getElementById('admin-save-all-btn').addEventListener('click', () => {
+        const p = state.profile;
+        p.brandName = document.getElementById('cfg-brand-name').value.trim() || 'IRFAN.DESIGN';
+        p.availabilityBadge = document.getElementById('cfg-availability').value.trim();
+        p.heroLine1 = document.getElementById('cfg-hero-line1').value.trim();
+        p.heroLine2 = document.getElementById('cfg-hero-line2').value.trim();
+        p.heroLine3 = document.getElementById('cfg-hero-line3').value.trim();
+        p.heroBio = document.getElementById('cfg-hero-bio').value.trim();
+        p.ctaPrimary = document.getElementById('cfg-cta-primary').value.trim() || 'View Selected Works';
+        p.ctaSecondary = document.getElementById('cfg-cta-secondary').value.trim() || 'Get in Touch';
+        p.displayName = document.getElementById('cfg-display-name').value.trim() || 'MUHAMMED IRFAN';
+        const urlInput = document.getElementById('cfg-profile-photo-url').value.trim();
+        if (urlInput) p.profilePhoto = urlInput;
+        p.aboutBio = document.getElementById('cfg-about-bio').value.trim();
+
+        p.stats = [0, 1, 2].map(i => ({
+          value: document.querySelector(`[data-stat-val="${i}"]`).value.trim(),
+          label: document.querySelector(`[data-stat-lbl="${i}"]`).value.trim()
+        }));
+
+        state.marquee.speed = parseInt(document.getElementById('cfg-marquee-speed').value, 10) || 42;
+        state.marquee.edgeFade = document.getElementById('cfg-marquee-fade').checked;
+
+        state.contact.whatsapp = document.getElementById('cfg-whatsapp').value.trim();
+        state.contact.email = document.getElementById('cfg-email').value.trim();
+        state.contact.instagramHandle = document.getElementById('cfg-ig-handle').value.trim();
+        state.contact.instagramUrl = document.getElementById('cfg-ig-url').value.trim();
+        state.contact.behanceUrl = document.getElementById('cfg-behance-url').value.trim();
+        state.contact.copyright = document.getElementById('cfg-footer-copyright').value.trim();
+
+        saveState(false);
+        renderAll();
+      });
+
+      // Two-step Reset to Defaults (No confirm())
+      document.getElementById('admin-reset-btn').addEventListener('click', () => {
+        const lbl = document.getElementById('admin-reset-label');
+        if (!confirmResetPending) {
+          confirmResetPending = true;
+          lbl.textContent = 'Click again to confirm';
+          clearTimeout(confirmResetTimer);
+          confirmResetTimer = setTimeout(() => {
+            confirmResetPending = false;
+            lbl.textContent = 'Reset to Defaults';
+          }, 3500);
+          return;
+        }
+        confirmResetPending = false;
+        lbl.textContent = 'Reset to Defaults';
+        state = clone(DEFAULT_STATE);
+        saveState(true);
+        populateAdminInputs();
+        renderAll();
+        showToast('Site reset to defaults.');
+      });
+
+      document.getElementById('admin-close-btn').addEventListener('click', closeAdminPanel);
+      adminModal.addEventListener('click', e => { if (e.target === adminModal) closeAdminPanel(); });
+      document.getElementById('footer-admin-hint').addEventListener('click', openAdminPanel);
+
+      // Unlock triggers: 5 clicks on logo, Ctrl/Cmd+Shift+A, #admin hash
+      document.getElementById('brand-logo-btn').addEventListener('click', () => {
+        logoClickCount++;
+        clearTimeout(logoClickTimer);
+        logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 1600);
+        if (logoClickCount >= 5) {
+          logoClickCount = 0;
+          openAdminPanel();
+          showToast('Site-Wide Admin Panel unlocked.');
+        }
+      });
+
+      document.addEventListener('keydown', e => {
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'A' || e.key === 'a')) {
+          e.preventDefault();
+          if (adminModal.classList.contains('hidden')) {
+            openAdminPanel();
+            showToast('Site-Wide Admin Panel unlocked.');
+          } else {
+            closeAdminPanel();
+          }
+          return;
+        }
+        if (!lightboxModal.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowRight') { currentModalIndex = (currentModalIndex + 1) % filteredCache.length; updateLightbox(); }
+          if (e.key === 'ArrowLeft') { currentModalIndex = (currentModalIndex - 1 + filteredCache.length) % filteredCache.length; updateLightbox(); }
+        } else if (!adminModal.classList.contains('hidden') && e.key === 'Escape') {
+          closeAdminPanel();
+        }
+      });
+
+      if (location.hash === '#admin') openAdminPanel();
+      window.addEventListener('hashchange', () => {
+        if (location.hash === '#admin') openAdminPanel();
+      });
+
+      // Mobile Menu Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIconOpen = document.getElementById('menu-icon-open');
+      const menuIconClose = document.getElementById('menu-icon-close');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        menuIconOpen.classList.toggle('hidden', !isHidden);
+        menuIconClose.classList.toggle('hidden', isHidden);
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuIconOpen.classList.remove('hidden');
+          menuIconClose.classList.add('hidden');
+        });
+      });
+
+      // Copy Email (execCommand fallback for iframe safety)
+      document.getElementById('copy-email-btn').addEventListener('click', () => {
+        const email = state.contact.email || 'hello@irfan.design';
+        const textarea = document.createElement('textarea');
+        textarea.value = email;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast(`Email copied: ${email}`);
+        } catch (err) {
+          showToast(`Email: ${email}`, 'error');
+        }
+        document.body.removeChild(textarea);
+      });
+
+      // Initial render
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
