@@ -141,7 +141,7 @@
         <!-- Layered Backdrop Word + Portrait + Overlays -->
         <div class="relative">
           <!-- Giant Backdrop Word -->
-          <div class="pointer-events-none select-none text-center">
+          <div class="pointer-events-none relative z-0 select-none text-center">
             <h1
               aria-hidden="true"
               class="font-display text-[17vw] font-bold uppercase leading-[0.82] tracking-tighter text-[#FF5500] opacity-95 sm:text-[15vw] lg:text-[14rem]"
@@ -151,7 +151,7 @@
             <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#050505] via-[#050505]/70 to-transparent"></div>
           </div>
 
-          <div class="relative z-10 -mt-12 grid grid-cols-1 items-end gap-8 sm:-mt-20 lg:-mt-32 lg:grid-cols-12">
+          <div class="relative z-10 -mt-16 grid grid-cols-1 items-end gap-8 sm:-mt-28 lg:-mt-44 lg:grid-cols-12">
             <!-- Left Overlay (Identity & Bio) -->
             <div class="order-2 space-y-4 lg:order-1 lg:col-span-4 lg:pb-6">
               <p class="font-script text-2xl italic text-[#A1A1AA]">Hello, I'm</p>
@@ -184,12 +184,12 @@
               </p>
             </div>
 
-            <!-- Center Portrait -->
+            <!-- Center Portrait (Borderless Layered Cutout) -->
             <div class="order-1 flex justify-center lg:order-2 lg:col-span-4">
-              <div class="relative aspect-[4/5] w-64 overflow-hidden rounded-3xl border border-white/15 bg-[#0E0E0E] shadow-2xl sm:w-72 lg:w-80">
+              <div class="relative z-10 flex h-[22rem] w-full max-w-sm items-end justify-center sm:h-[26rem] lg:h-[32rem]">
                 <div
                   id="hero-portrait-placeholder"
-                  class="hidden h-full w-full items-center justify-center bg-[#0E0E0E]"
+                  class="hidden h-full w-full items-center justify-center"
                 >
                   <span class="font-display text-lg font-bold tracking-wider text-[#FF5500]">IRFAN.DESIGN</span>
                 </div>
@@ -197,11 +197,12 @@
                   id="hero-portrait-img"
                   src="image_4dd19d.jpg"
                   alt="Muhammed Irfan Portrait"
-                  class="h-full w-full object-cover object-top"
+                  class="relative z-10 h-full w-full object-contain object-bottom"
                 />
-                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505]/70 via-transparent to-transparent"></div>
-                <span class="pointer-events-none absolute bottom-3 left-3 h-3 w-3 border-b-2 border-l-2 border-[#FF5500]"></span>
-                <span class="pointer-events-none absolute right-3 top-3 h-3 w-3 border-r-2 border-t-2 border-[#FF5500]"></span>
+                <div
+                  class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-28"
+                  style="background: linear-gradient(to top, #050505 0%, transparent 25%);"
+                ></div>
               </div>
             </div>
 
@@ -245,15 +246,15 @@
         <div class="lg:col-span-5">
           <div class="relative mx-auto aspect-[4/5] max-w-sm overflow-hidden rounded-3xl border border-white/10 bg-[#0E0E0E] p-2">
             <div
-              id="profile-photo-placeholder"
+              id="about-photo-placeholder"
               class="hidden h-full w-full items-center justify-center rounded-2xl bg-[#050505]"
             >
               <span class="font-display text-lg font-bold tracking-wider text-[#FF5500]">IRFAN.DESIGN</span>
             </div>
             <img
-              id="profile-photo-img"
+              id="about-photo-img"
               src="image_4dd19d.jpg"
-              alt="Muhammed Irfan Profile"
+              alt="Muhammed Irfan About"
               class="h-full w-full rounded-2xl object-cover object-top"
             />
           </div>
@@ -547,6 +548,7 @@
           heroRole: 'GRAPHIC DESIGNER & VIDEO EDITOR',
           heroCallout: 'Turning visuals into high-impact stories.',
           profilePhoto: 'image_4dd19d.jpg',
+          aboutPhoto: 'image_4dd19d.jpg',
           heroBio:
             'Crafting bold visuals, social media posters, brand identities, and dynamic video edits built to stop the scroll.',
           displayName: 'MUHAMMED IRFAN',
@@ -772,13 +774,13 @@
 
         setImgWithFallback(
           document.getElementById('hero-portrait-img'),
-          p.profilePhoto || DEFAULT_STATE.profile.profilePhoto,
+          p.profilePhoto || '',
           document.getElementById('hero-portrait-placeholder')
         );
         setImgWithFallback(
-          document.getElementById('profile-photo-img'),
-          p.profilePhoto || DEFAULT_STATE.profile.profilePhoto,
-          document.getElementById('profile-photo-placeholder')
+          document.getElementById('about-photo-img'),
+          p.aboutPhoto || '',
+          document.getElementById('about-photo-placeholder')
         );
 
         const stats = Array.isArray(p.stats) ? p.stats : DEFAULT_STATE.profile.stats;
@@ -1101,7 +1103,8 @@
 
         if (activeAdminTab === 'profile') {
           const p = state.profile;
-          const currentPhoto = String(p.profilePhoto || '').trim();
+          const currentHeroPhoto = String(p.profilePhoto || '').trim();
+          const currentAboutPhoto = String(p.aboutPhoto || '').trim();
           body.innerHTML = `
             <form id="admin-profile-form" class="space-y-4">
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -1112,30 +1115,62 @@
                 ${field('Role Label', 'heroRole', p.heroRole)}
               </div>
 
-              <div class="rounded-2xl border border-white/10 bg-[#050505] p-4">
-                <span class="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]">Profile & Hero Portrait</span>
-                <div class="flex flex-wrap items-center gap-4">
-                  <div class="flex h-20 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0E0E0E]">
-                    <img
-                      id="admin-profile-preview"
-                      src="${escapeHtml(currentPhoto || FALLBACK_SVG)}"
-                      alt="Profile Preview"
-                      class="h-full w-full object-cover object-top"
-                      onerror="this.onerror=null;this.src='${FALLBACK_SVG}'"
-                    />
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <!-- 1. Hero / Profile Photo Upload -->
+                <div class="rounded-2xl border border-white/10 bg-[#050505] p-4">
+                  <span class="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]">Hero / Profile Photo</span>
+                  <div class="flex flex-wrap items-center gap-4">
+                    <div class="flex h-20 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0E0E0E]">
+                      <img
+                        id="admin-hero-preview"
+                        src="${escapeHtml(currentHeroPhoto || FALLBACK_SVG)}"
+                        alt="Hero Portrait Preview"
+                        class="h-full w-full object-cover object-top"
+                        onerror="this.onerror=null;this.src='${FALLBACK_SVG}'"
+                      />
+                    </div>
+                    <div class="flex flex-col gap-2">
+                      <label class="cursor-pointer rounded-xl bg-[#FF5500] px-4 py-2 text-center text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#ff661a]">
+                        Upload Hero Photo
+                        <input id="admin-hero-file-input" type="file" accept="image/*" class="hidden" />
+                      </label>
+                      <button
+                        id="admin-hero-remove-btn"
+                        type="button"
+                        class="rounded-xl border border-white/15 bg-[#0E0E0E] px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] transition hover:border-red-500 hover:text-red-400"
+                      >
+                        Remove
+                      </button>
+                    </div>
                   </div>
-                  <div class="flex flex-wrap items-center gap-2.5">
-                    <label class="cursor-pointer rounded-xl bg-[#FF5500] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#ff661a]">
-                      Upload Photo
-                      <input id="admin-profile-file-input" type="file" accept="image/*" class="hidden" />
-                    </label>
-                    <button
-                      id="admin-profile-remove-btn"
-                      type="button"
-                      class="rounded-xl border border-white/15 bg-[#0E0E0E] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] transition hover:border-red-500 hover:text-red-400"
-                    >
-                      Remove Image
-                    </button>
+                </div>
+
+                <!-- 2. About Section Photo Upload -->
+                <div class="rounded-2xl border border-white/10 bg-[#050505] p-4">
+                  <span class="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]">About Section Photo</span>
+                  <div class="flex flex-wrap items-center gap-4">
+                    <div class="flex h-20 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0E0E0E]">
+                      <img
+                        id="admin-about-preview"
+                        src="${escapeHtml(currentAboutPhoto || FALLBACK_SVG)}"
+                        alt="About Photo Preview"
+                        class="h-full w-full object-cover object-top"
+                        onerror="this.onerror=null;this.src='${FALLBACK_SVG}'"
+                      />
+                    </div>
+                    <div class="flex flex-col gap-2">
+                      <label class="cursor-pointer rounded-xl bg-[#FF5500] px-4 py-2 text-center text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#ff661a]">
+                        Upload About Photo
+                        <input id="admin-about-file-input" type="file" accept="image/*" class="hidden" />
+                      </label>
+                      <button
+                        id="admin-about-remove-btn"
+                        type="button"
+                        class="rounded-xl border border-white/15 bg-[#0E0E0E] px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] transition hover:border-red-500 hover:text-red-400"
+                      >
+                        Remove
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1151,29 +1186,24 @@
               <button type="submit" class="rounded-xl bg-[#FF5500] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#ff661a]">Save Profile Changes</button>
             </form>`;
 
-          const profileFileInput = document.getElementById('admin-profile-file-input');
-          const profilePreview = document.getElementById('admin-profile-preview');
-          const profileRemoveBtn = document.getElementById('admin-profile-remove-btn');
+          const heroFileInput = document.getElementById('admin-hero-file-input');
+          const heroPreview = document.getElementById('admin-hero-preview');
+          const heroRemoveBtn = document.getElementById('admin-hero-remove-btn');
 
-          if (profileFileInput) {
-            profileFileInput.addEventListener('change', async (e) => {
+          if (heroFileInput) {
+            heroFileInput.addEventListener('change', async (e) => {
               const file = e.target.files && e.target.files[0];
               if (!file) return;
               try {
                 const dataUrl = await compressImageFile(file, 960, 0.8);
                 state.profile.profilePhoto = dataUrl;
-                if (profilePreview) profilePreview.src = dataUrl;
+                if (heroPreview) heroPreview.src = dataUrl;
                 setImgWithFallback(
                   document.getElementById('hero-portrait-img'),
                   dataUrl,
                   document.getElementById('hero-portrait-placeholder')
                 );
-                setImgWithFallback(
-                  document.getElementById('profile-photo-img'),
-                  dataUrl,
-                  document.getElementById('profile-photo-placeholder')
-                );
-                saveState('Portrait updated');
+                saveState('Hero photo updated');
               } catch (err) {
                 showToast('Could not load image');
               } finally {
@@ -1182,21 +1212,55 @@
             });
           }
 
-          if (profileRemoveBtn) {
-            profileRemoveBtn.addEventListener('click', () => {
+          if (heroRemoveBtn) {
+            heroRemoveBtn.addEventListener('click', () => {
               state.profile.profilePhoto = '';
-              if (profilePreview) profilePreview.src = FALLBACK_SVG;
+              if (heroPreview) heroPreview.src = FALLBACK_SVG;
               setImgWithFallback(
                 document.getElementById('hero-portrait-img'),
                 '',
                 document.getElementById('hero-portrait-placeholder')
               );
+              saveState('Hero photo removed');
+            });
+          }
+
+          const aboutFileInput = document.getElementById('admin-about-file-input');
+          const aboutPreview = document.getElementById('admin-about-preview');
+          const aboutRemoveBtn = document.getElementById('admin-about-remove-btn');
+
+          if (aboutFileInput) {
+            aboutFileInput.addEventListener('change', async (e) => {
+              const file = e.target.files && e.target.files[0];
+              if (!file) return;
+              try {
+                const dataUrl = await compressImageFile(file, 960, 0.8);
+                state.profile.aboutPhoto = dataUrl;
+                if (aboutPreview) aboutPreview.src = dataUrl;
+                setImgWithFallback(
+                  document.getElementById('about-photo-img'),
+                  dataUrl,
+                  document.getElementById('about-photo-placeholder')
+                );
+                saveState('About photo updated');
+              } catch (err) {
+                showToast('Could not load image');
+              } finally {
+                e.target.value = '';
+              }
+            });
+          }
+
+          if (aboutRemoveBtn) {
+            aboutRemoveBtn.addEventListener('click', () => {
+              state.profile.aboutPhoto = '';
+              if (aboutPreview) aboutPreview.src = FALLBACK_SVG;
               setImgWithFallback(
-                document.getElementById('profile-photo-img'),
+                document.getElementById('about-photo-img'),
                 '',
-                document.getElementById('profile-photo-placeholder')
+                document.getElementById('about-photo-placeholder')
               );
-              saveState('Portrait removed');
+              saveState('About photo removed');
             });
           }
 
