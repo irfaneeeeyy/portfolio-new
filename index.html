@@ -94,7 +94,10 @@
       object-position: bottom center;
       transform: scale(1.15);
       transform-origin: bottom center;
+      background: transparent !important;
       mix-blend-mode: lighten;
+      -webkit-mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000 68%, transparent 100%);
     }
 
     @media (min-width: 768px) {
@@ -321,7 +324,7 @@
             <div class="order-1 lg:order-2 lg:col-span-4">
               <div
                 class="flex items-end justify-center bg-transparent border-0"
-                style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); z-index: 10; pointer-events: none;"
+                style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); z-index: 10; pointer-events: none; background: transparent !important;"
               >
                 <div
                   id="hero-portrait-placeholder"
@@ -336,10 +339,6 @@
                   alt="Muhammed Irfan Portrait"
                   class="relative bottom-0 z-10 bg-transparent"
                 />
-                <div
-                  class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-36"
-                  style="background: linear-gradient(to top, #09090B 0%, transparent 100%);"
-                ></div>
               </div>
             </div>
 
