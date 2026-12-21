@@ -153,7 +153,7 @@
 
           <div class="relative z-10 -mt-16 grid grid-cols-1 items-end gap-8 sm:-mt-28 lg:-mt-44 lg:grid-cols-12">
             <!-- Left Overlay (Identity & Bio) -->
-            <div class="order-2 space-y-4 lg:order-1 lg:col-span-4 lg:pb-6">
+            <div class="relative z-20 order-2 space-y-4 lg:order-1 lg:col-span-4 lg:pb-6">
               <p class="font-script text-2xl italic text-[#A1A1AA]">Hello, I'm</p>
               <h2 class="font-display text-4xl font-bold uppercase leading-[0.95] tracking-tight text-white sm:text-5xl">
                 <span id="hero-name-line1" class="block">MUHAMMED</span>
@@ -186,7 +186,7 @@
 
             <!-- Center Portrait (Borderless Layered Cutout) -->
             <div class="order-1 flex justify-center lg:order-2 lg:col-span-4">
-              <div class="relative z-10 flex h-[24rem] w-full max-w-md items-end justify-center bg-transparent border-0 sm:h-[30rem] lg:h-[82vh] lg:max-h-[720px] lg:translate-y-8">
+              <div class="relative z-10 flex h-[28rem] w-auto items-end justify-center bg-transparent border-0 sm:h-[36rem] md:h-[780px] lg:h-[90vh]">
                 <div
                   id="hero-portrait-placeholder"
                   class="hidden h-full w-full items-center justify-center"
@@ -197,18 +197,18 @@
                   id="hero-portrait-img"
                   src="image_4dd19d.jpg"
                   alt="Muhammed Irfan Portrait"
-                  class="relative z-10 h-full w-full origin-bottom bg-transparent object-contain object-bottom sm:scale-[1.08] lg:scale-[1.16]"
+                  class="relative bottom-0 z-10 h-full w-auto origin-bottom bg-transparent object-contain object-bottom sm:scale-[1.15] md:scale-[1.3] lg:scale-[1.38]"
                   style="mix-blend-mode: lighten;"
                 />
                 <div
-                  class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-32"
+                  class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-36"
                   style="background: linear-gradient(to top, #050505 0%, transparent 100%);"
                 ></div>
               </div>
             </div>
 
             <!-- Right Overlay (Stats & Callout) -->
-            <div class="order-3 flex flex-col items-start gap-6 lg:col-span-4 lg:items-end lg:pb-6 lg:text-right">
+            <div class="relative z-20 order-3 flex flex-col items-start gap-6 lg:col-span-4 lg:items-end lg:pb-6 lg:text-right">
               <div class="inline-flex items-center rounded-full border border-white/10 bg-[#0E0E0E]/90 px-4 py-2 text-xs text-[#A1A1AA] backdrop-blur">
                 <span id="hero-callout">Turning visuals into high-impact stories.</span>
               </div>
