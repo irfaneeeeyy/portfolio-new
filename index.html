@@ -20,10 +20,10 @@
       theme: {
         extend: {
           colors: {
-            pitch: '#050505',
-            charcoal: '#0E0E0E',
-            fiery: '#FF5500',
-            ember: '#FF7733',
+            pitch: '#09090B',
+            charcoal: '#121215',
+            fiery: '#CCFF00',
+            ember: '#D4FF33',
             muted: '#A1A1AA',
           },
           fontFamily: {
@@ -32,7 +32,7 @@
             script: ['Playfair Display', 'serif'],
           },
           boxShadow: {
-            'fiery-glow': '0 0 28px rgba(255, 85, 0, 0.25)',
+            'fiery-glow': '0 0 28px rgba(204, 255, 0, 0.25)',
           },
         },
       },
@@ -42,7 +42,7 @@
   <style>
     html,
     body {
-      background-color: #050505;
+      background-color: #09090B;
       color: #ffffff;
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
@@ -102,12 +102,136 @@
         transform: scale(1.25);
       }
     }
+
+    /* Interactive Cursor, Spotlight & Magnetic CTA Effects (Desktop only) */
+    #cursor-spotlight {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 340px;
+      height: 340px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(circle, rgba(204, 255, 0, 0.045) 0%, rgba(204, 255, 0, 0.01) 42%, transparent 70%);
+      transform: translate3d(-999px, -999px, 0) translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      body,
+      a,
+      button,
+      .project-card {
+        cursor: none !important;
+      }
+    }
+
+    #cursor-dot {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background-color: #CCFF00;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate3d(-999px, -999px, 0) translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.2s ease, transform 0.08s linear;
+    }
+
+    #cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(204, 255, 0, 0.7);
+      background-color: transparent;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate3d(-999px, -999px, 0) translate(-50%, -50%);
+      opacity: 0;
+      transition:
+        opacity 0.2s ease,
+        width 0.22s ease,
+        height 0.22s ease,
+        border-color 0.22s ease,
+        background-color 0.22s ease;
+    }
+
+    #cursor-ring.is-hover {
+      width: 52px;
+      height: 52px;
+      border-color: #CCFF00;
+      background-color: rgba(204, 255, 0, 0.12);
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      #cursor-dot,
+      #cursor-ring,
+      #cursor-spotlight {
+        display: none !important;
+      }
+    }
+
+    .magnetic-cta {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .magnetic-cta:hover {
+      transform: translateY(-2px);
+      border-color: #CCFF00;
+      box-shadow: 0 8px 28px rgba(204, 255, 0, 0.25);
+    }
+
+    /* Global Full-Page Architectural Grid & Ambient Cyber Lime Glows */
+    #architectural-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-color: #09090B;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(204, 255, 0, 0.06) 0%, transparent 42%),
+        radial-gradient(circle at 88% 45%, rgba(204, 255, 0, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 22% 84%, rgba(204, 255, 0, 0.06) 0%, transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+    }
+
+    /* Outlined Cyber Lime Marquee Divider */
+    .cta-stroke-text {
+      -webkit-text-stroke: 1px rgba(204, 255, 0, 0.45);
+      color: transparent;
+    }
+
+    /* Transparent bottom-fading gradient text for Hero PORTFOLIO headline */
+    #hero-portfolio-word {
+      background-color: transparent !important;
+      background-image: linear-gradient(to bottom, #CCFF00 35%, rgba(204, 255, 0, 0.08) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
   </style>
 </head>
-<body class="bg-[#050505] text-white antialiased selection:bg-[#FF5500] selection:text-white">
+<body class="bg-[#09090B] text-white antialiased selection:bg-[#CCFF00] selection:text-[#09090B]">
+  <!-- Global Fixed Architectural Background -->
+  <div id="architectural-bg" aria-hidden="true"></div>
+
+  <!-- Ambient Cursor Spotlight & Custom Trailing Cursor (Desktop pointer: fine only) -->
+  <div id="cursor-spotlight" aria-hidden="true"></div>
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
 
   <!-- Sticky Glassmorphic Navbar -->
-  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#050505]/80 backdrop-blur-xl">
+  <header class="sticky top-0 z-40 border-b border-[#27272A] bg-[#09090B]/80 backdrop-blur-xl">
     <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
       <button
         id="nav-brand-logo-btn"
@@ -115,7 +239,7 @@
         class="flex items-center gap-1 font-display text-lg font-bold tracking-wider text-white transition hover:opacity-90"
         title="IRFAN.DESIGN"
       >
-        <span id="nav-brand-text">IRFAN</span><span class="text-[#FF5500]">.DESIGN</span>
+        <span id="nav-brand-text">IRFAN</span><span class="text-[#CCFF00]">.DESIGN</span>
       </button>
 
       <nav class="hidden items-center gap-7 text-xs font-medium uppercase tracking-widest text-[#A1A1AA] md:flex">
@@ -124,31 +248,23 @@
         <a href="#services" class="transition hover:text-white">Services</a>
         <a href="#contact" class="transition hover:text-white">Contact</a>
       </nav>
-
-      <a
-        href="#contact"
-        class="rounded-full bg-[#FF5500] px-5 py-2 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#ff661a] hover:shadow-fiery-glow"
-      >
-        Get in Touch
-      </a>
-    </div>
   </header>
 
-  <main>
+  <main class="relative z-10">
     <!-- Hero Section -->
-    <section id="home" class="relative min-h-[92vh] border-b border-white/10 bg-[#050505] pb-16 pt-8 sm:pb-24 sm:pt-12" style="overflow-x: clip;">
+    <section id="home" class="relative min-h-[92vh] border-b border-[#27272A] bg-transparent pb-16 pt-8 sm:pb-24 sm:pt-12" style="overflow-x: clip;">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <!-- Top Micro-Header Row -->
         <div class="mb-8 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">
           <div>
             <span class="text-white">GRAPHIC DESIGNER</span>
-            <span class="mx-2 text-[#FF5500]">/</span>
+            <span class="mx-2 text-[#CCFF00]">/</span>
             <span>VIDEO EDITOR</span>
           </div>
           <div class="flex items-center gap-2 text-white">
             <span class="relative flex h-2 w-2">
-              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FF5500] opacity-75"></span>
-              <span class="relative inline-flex h-2 w-2 rounded-full bg-[#FF5500]"></span>
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#CCFF00] opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-[#CCFF00]"></span>
             </span>
             <span id="hero-status-text">AVAILABLE FOR FREELANCE</span>
           </div>
@@ -157,14 +273,14 @@
         <!-- Layered Backdrop Word + Portrait + Overlays -->
         <div class="relative">
           <!-- Giant Backdrop Word -->
-          <div class="pointer-events-none relative z-0 select-none text-center">
+          <div class="pointer-events-none relative z-0 select-none bg-transparent text-center" style="background: transparent !important;">
             <h1
+              id="hero-portfolio-word"
               aria-hidden="true"
-              class="font-display text-[17vw] font-bold uppercase leading-[0.82] tracking-tighter text-[#FF5500] opacity-95 sm:text-[15vw] lg:text-[14rem]"
+              class="font-display text-[17vw] font-bold uppercase leading-[0.82] tracking-tighter opacity-95 transition-transform duration-150 ease-out sm:text-[15vw] lg:text-[14rem]"
             >
               PORTFOLIO
             </h1>
-            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#050505] via-[#050505]/70 to-transparent"></div>
           </div>
 
           <!-- Hero Content Grid (Spaced cleanly below PORTFOLIO headline) -->
@@ -176,7 +292,7 @@
                 <span id="hero-name-line1" class="block">MUHAMMED</span>
                 <span id="hero-name-line2" class="block">IRFAN</span>
               </h2>
-              <p id="hero-role" class="text-xs font-semibold uppercase tracking-[0.2em] text-[#FF5500]">
+              <p id="hero-role" class="text-xs font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">
                 GRAPHIC DESIGNER & VIDEO EDITOR
               </p>
               <p id="hero-bio" class="max-w-sm text-sm leading-relaxed text-[#A1A1AA]">
@@ -185,13 +301,13 @@
               <div class="flex flex-wrap items-center gap-3 pt-2">
                 <a
                   href="#works"
-                  class="rounded-full bg-[#FF5500] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#ff661a] hover:shadow-fiery-glow"
+                  class="magnetic-cta rounded-full border border-[#CCFF00] bg-[#CCFF00] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#09090B] hover:bg-[#d4ff33]"
                 >
                   View Selected Works
                 </a>
                 <a
                   href="#contact"
-                  class="rounded-full border border-white/15 bg-[#0E0E0E] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:border-[#FF5500]"
+                  class="magnetic-cta rounded-full border border-[#27272A] bg-[#121215] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white"
                 >
                   Get in Touch
                 </a>
@@ -212,7 +328,7 @@
                   class="hidden items-center justify-center bg-transparent"
                   style="height: 82vh;"
                 >
-                  <span class="font-display text-lg font-bold tracking-wider text-[#FF5500]">IRFAN.DESIGN</span>
+                  <span class="font-display text-lg font-bold tracking-wider text-[#CCFF00]">IRFAN.DESIGN</span>
                 </div>
                 <img
                   id="hero-portrait-img"
@@ -222,14 +338,14 @@
                 />
                 <div
                   class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-36"
-                  style="background: linear-gradient(to top, #050505 0%, transparent 100%);"
+                  style="background: linear-gradient(to top, #09090B 0%, transparent 100%);"
                 ></div>
               </div>
             </div>
 
             <!-- Right Overlay (Stats & Callout) -->
             <div class="relative z-20 order-3 flex flex-col items-start gap-6 lg:col-span-4 lg:justify-self-end lg:items-end lg:pb-6 lg:text-right">
-              <div class="inline-flex items-center rounded-full border border-white/10 bg-[#0E0E0E]/90 px-4 py-2 text-xs text-[#A1A1AA] backdrop-blur">
+              <div class="inline-flex items-center rounded-full border border-[#27272A] bg-[#121215]/90 px-4 py-2 text-xs text-[#A1A1AA] backdrop-blur">
                 <span id="hero-callout">Turning visuals into high-impact stories.</span>
               </div>
               <div id="hero-stats-stack" class="flex flex-wrap gap-6 lg:flex-col lg:items-end lg:gap-4"></div>
@@ -240,7 +356,7 @@
     </section>
 
     <!-- Infinite Scrolling Marquee Ticker -->
-    <div id="marquee-wrapper" class="marquee-wrapper marquee-fade w-full overflow-hidden border-b border-white/10 bg-[#090909] py-2.5">
+    <div id="marquee-wrapper" class="marquee-wrapper marquee-fade w-full overflow-hidden border-b border-[#27272A] bg-[#0B0B0E] py-2.5">
       <div id="marquee-track" class="marquee-track"></div>
     </div>
 
@@ -249,7 +365,7 @@
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mb-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#FF5500]">Selected Works</p>
+            <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">Selected Works</p>
             <h2 class="font-display text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">
               Featured Projects
             </h2>
@@ -262,15 +378,15 @@
     </section>
 
     <!-- Profile & About Section -->
-    <section id="about" class="border-t border-white/10 bg-[#080808] py-20">
+    <section id="about" class="border-t border-[#27272A] bg-[#0B0B0E] py-20">
       <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div class="lg:col-span-5">
-          <div class="relative mx-auto aspect-[4/5] max-w-sm overflow-hidden rounded-3xl border border-white/10 bg-[#0E0E0E] p-2">
+          <div class="relative mx-auto aspect-[4/5] max-w-sm overflow-hidden rounded-3xl border border-[#27272A] bg-[#121215] p-2">
             <div
               id="about-photo-placeholder"
-              class="hidden h-full w-full items-center justify-center rounded-2xl bg-[#050505]"
+              class="hidden h-full w-full items-center justify-center rounded-2xl bg-[#09090B]"
             >
-              <span class="font-display text-lg font-bold tracking-wider text-[#FF5500]">IRFAN.DESIGN</span>
+              <span class="font-display text-lg font-bold tracking-wider text-[#CCFF00]">IRFAN.DESIGN</span>
             </div>
             <img
               id="about-photo-img"
@@ -283,7 +399,7 @@
 
         <div class="space-y-6 lg:col-span-7">
           <div>
-            <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#FF5500]">About & Profile</p>
+            <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">About & Profile</p>
             <h2 id="about-display-name" class="font-display text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">
               MUHAMMED IRFAN
             </h2>
@@ -292,7 +408,7 @@
             </p>
           </div>
 
-          <div id="about-stats-grid" class="grid grid-cols-3 gap-4 border-y border-white/10 py-6"></div>
+          <div id="about-stats-grid" class="grid grid-cols-3 gap-4 border-y border-[#27272A] py-6"></div>
 
           <div>
             <p class="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">Creative Toolkit</p>
@@ -305,14 +421,14 @@
               href="https://wa.me/919876543210"
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-full bg-[#FF5500] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#ff661a]"
+              class="rounded-full bg-[#CCFF00] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#09090B] transition hover:bg-[#d4ff33]"
             >
               WhatsApp Me
             </a>
             <a
               id="about-email-btn"
               href="mailto:hello@irfan.design"
-              class="rounded-full border border-white/15 bg-[#0E0E0E] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:border-[#FF5500]"
+              class="rounded-full border border-[#27272A] bg-[#121215] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:border-[#CCFF00]"
             >
               Email Me
             </a>
@@ -321,7 +437,7 @@
               href="https://instagram.com/raw.cutting"
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-full border border-white/15 bg-[#0E0E0E] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:border-[#FF5500]"
+              class="rounded-full border border-[#27272A] bg-[#121215] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:border-[#CCFF00]"
             >
               Instagram
             </a>
@@ -331,10 +447,10 @@
     </section>
 
     <!-- Services Section -->
-    <section id="services" class="border-t border-white/10 py-20">
+    <section id="services" class="border-t border-[#27272A] py-20">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mb-12">
-          <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#FF5500]">Capabilities</p>
+          <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">Capabilities</p>
           <h2 class="font-display text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">
             Creative Services
           </h2>
@@ -344,39 +460,58 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="border-t border-white/10 bg-[#080808] py-20">
-      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#FF5500]">Start a Project</p>
-        <h2 class="font-display text-3xl font-bold uppercase tracking-tight text-white sm:text-5xl">
-          Let's Build Something Bold
+    <section id="contact" class="relative z-10 border-t border-[#27272A] bg-[#0B0B0E]/80 py-24 backdrop-blur-[2px]">
+      <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+        <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#27272A] bg-[#121215]/90 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#CCFF00] opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-[#CCFF00]"></span>
+          </span>
+          NOW ACCEPTING PROJECTS
+        </div>
+
+        <h2 class="font-display text-3xl font-bold uppercase leading-[1.02] tracking-tight text-white sm:text-5xl lg:text-6xl">
+          READY TO ELEVATE YOUR BRAND? LET'S BUILD THE NEXT BIG VISION<span class="text-[#CCFF00]">.</span>
         </h2>
-        <p class="mx-auto mt-4 max-w-xl text-sm text-[#A1A1AA] sm:text-base">
+
+        <p class="mx-auto mt-5 max-w-xl text-sm text-[#A1A1AA] sm:text-base">
           Available for freelance poster campaigns, brand identities, and high-retention reel editing worldwide.
         </p>
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+
+        <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
           <a
             id="contact-whatsapp-btn"
             href="https://wa.me/919876543210"
             target="_blank"
             rel="noopener noreferrer"
-            class="rounded-full bg-[#FF5500] px-7 py-3 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#ff661a] hover:shadow-fiery-glow"
+            class="magnetic-cta inline-flex items-center gap-2 rounded-full border border-[#CCFF00] bg-[#CCFF00] px-7 py-3 text-xs font-bold uppercase tracking-wider text-[#09090B] shadow-fiery-glow transition hover:bg-[#d4ff33]"
           >
-            Chat on WhatsApp
+            START A PROJECT <span aria-hidden="true">→</span>
           </a>
           <a
             id="contact-email-btn"
             href="mailto:hello@irfan.design"
-            class="rounded-full border border-white/15 bg-[#0E0E0E] px-7 py-3 text-xs font-semibold uppercase tracking-wider text-white transition hover:border-[#FF5500]"
+            class="magnetic-cta inline-flex items-center gap-2 rounded-full border border-[#27272A] bg-[#121215] px-7 py-3 text-xs font-semibold uppercase tracking-wider text-white transition hover:border-[#CCFF00]"
           >
-            hello@irfan.design
+            HELLO@IRFAN.DESIGN <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
     </section>
+
+    <!-- Outlined Cyber Lime Marquee Divider -->
+    <div class="marquee-wrapper marquee-fade relative z-10 w-full overflow-hidden border-y border-[#27272A] bg-[#09090B]/90 py-5">
+      <div class="marquee-track">
+        <span class="cta-stroke-text mx-6 font-display text-3xl font-bold uppercase tracking-wider sm:text-4xl">IRFAN.DESIGN <span class="text-[#CCFF00]">×</span> WORK WITH ME <span class="text-[#CCFF00]">×</span> CRAFTING BOLD VISUALS <span class="text-[#CCFF00]">×</span></span>
+        <span class="cta-stroke-text mx-6 font-display text-3xl font-bold uppercase tracking-wider sm:text-4xl">IRFAN.DESIGN <span class="text-[#CCFF00]">×</span> WORK WITH ME <span class="text-[#CCFF00]">×</span> CRAFTING BOLD VISUALS <span class="text-[#CCFF00]">×</span></span>
+        <span class="cta-stroke-text mx-6 font-display text-3xl font-bold uppercase tracking-wider sm:text-4xl">IRFAN.DESIGN <span class="text-[#CCFF00]">×</span> WORK WITH ME <span class="text-[#CCFF00]">×</span> CRAFTING BOLD VISUALS <span class="text-[#CCFF00]">×</span></span>
+        <span class="cta-stroke-text mx-6 font-display text-3xl font-bold uppercase tracking-wider sm:text-4xl">IRFAN.DESIGN <span class="text-[#CCFF00]">×</span> WORK WITH ME <span class="text-[#CCFF00]">×</span> CRAFTING BOLD VISUALS <span class="text-[#CCFF00]">×</span></span>
+      </div>
+    </div>
   </main>
 
   <!-- 4-Column Footer -->
-  <footer class="border-t border-white/10 bg-[#070707] pt-16 pb-10">
+  <footer class="relative z-10 border-t border-[#27272A] bg-[#09090B]/95 pt-16 pb-10">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
         <!-- Column 1: Brand & Socials -->
@@ -387,31 +522,31 @@
             class="font-display text-xl font-bold tracking-wider text-white transition hover:opacity-90"
             title="IRFAN.DESIGN"
           >
-            <span id="footer-brand-text">IRFAN</span><span class="text-[#FF5500]">.DESIGN</span>
+            <span id="footer-brand-text">IRFAN</span><span class="text-[#CCFF00]">.DESIGN</span>
           </button>
           <p class="text-sm leading-relaxed text-[#A1A1AA]">
             Crafting bold visuals, poster art, and memorable brand identities for modern businesses.
           </p>
           <div class="flex items-center gap-3 pt-1">
-            <a id="footer-ig-icon" href="https://instagram.com/raw.cutting" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#0E0E0E] text-[#A1A1AA] transition hover:border-[#FF5500] hover:text-[#FF5500]">
+            <a id="footer-ig-icon" href="https://instagram.com/raw.cutting" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="flex h-9 w-9 items-center justify-center rounded-full border border-[#27272A] bg-[#121215] text-[#A1A1AA] transition hover:border-[#CCFF00] hover:text-[#CCFF00]">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
             </a>
-            <a id="footer-behance-icon" href="https://behance.net" target="_blank" rel="noopener noreferrer" aria-label="Behance" class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#0E0E0E] text-[#A1A1AA] transition hover:border-[#FF5500] hover:text-[#FF5500]">
+            <a id="footer-behance-icon" href="https://behance.net" target="_blank" rel="noopener noreferrer" aria-label="Behance" class="flex h-9 w-9 items-center justify-center rounded-full border border-[#27272A] bg-[#121215] text-[#A1A1AA] transition hover:border-[#CCFF00] hover:text-[#CCFF00]">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h5a3 3 0 0 1 0 6H3V7z"/><path d="M3 13h6a3 3 0 0 1 0 6H3v-6z"/><path d="M14 14h7a3 3 0 1 0-6 0"/><path d="M15 8h5"/></svg>
             </a>
-            <a id="footer-wa-icon" href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#0E0E0E] text-[#A1A1AA] transition hover:border-[#FF5500] hover:text-[#FF5500]">
+            <a id="footer-wa-icon" href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="flex h-9 w-9 items-center justify-center rounded-full border border-[#27272A] bg-[#121215] text-[#A1A1AA] transition hover:border-[#CCFF00] hover:text-[#CCFF00]">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
             </a>
-            <a id="footer-email-icon" href="mailto:hello@irfan.design" aria-label="Email" class="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-[#0E0E0E] text-[#A1A1AA] transition hover:border-[#FF5500] hover:text-[#FF5500]">
+            <a id="footer-email-icon" href="mailto:hello@irfan.design" aria-label="Email" class="flex h-9 w-9 items-center justify-center rounded-full border border-[#27272A] bg-[#121215] text-[#A1A1AA] transition hover:border-[#CCFF00] hover:text-[#CCFF00]">
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
             </a>
           </div>
         </div>
 
-        <!-- Column 2: Quick Links -->
+        <!-- Column 2: Navigate -->
         <div>
-          <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-white">Quick Links</h3>
-          <div class="mt-2 mb-5 h-0.5 w-8 bg-[#FF5500]"></div>
+          <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-white">Navigate</h3>
+          <div class="mt-2 mb-5 h-0.5 w-8 bg-[#CCFF00]"></div>
           <ul class="space-y-3 text-sm text-[#A1A1AA]">
             <li><a href="#home" class="transition hover:text-white">Home</a></li>
             <li><a href="#works" class="transition hover:text-white">Works</a></li>
@@ -421,41 +556,48 @@
           </ul>
         </div>
 
-        <!-- Column 3: Services -->
+        <!-- Column 3: Expertise (No numbers) -->
         <div>
-          <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-white">Services</h3>
-          <div class="mt-2 mb-5 h-0.5 w-8 bg-[#FF5500]"></div>
+          <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-white">Expertise</h3>
+          <div class="mt-2 mb-5 h-0.5 w-8 bg-[#CCFF00]"></div>
           <ul class="space-y-3 text-sm text-[#A1A1AA]">
-            <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-[#FF5500]"></span>Brand Identity</li>
-            <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-[#FF5500]"></span>Custom Posters</li>
-            <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-[#FF5500]"></span>Social Media Visuals</li>
-            <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-[#FF5500]"></span>Motion Assets</li>
+            <li class="transition hover:text-white">Brand Identity</li>
+            <li class="transition hover:text-white">Poster Campaigns</li>
+            <li class="transition hover:text-white">Social Media Visuals</li>
+            <li class="transition hover:text-white">Motion Graphics</li>
+            <li class="transition hover:text-white">Reel / Video Editing</li>
           </ul>
         </div>
 
-        <!-- Column 4: Get in Touch -->
+        <!-- Column 4: Connect -->
         <div>
-          <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-white">Get in Touch</h3>
-          <div class="mt-2 mb-5 h-0.5 w-8 bg-[#FF5500]"></div>
+          <h3 class="text-xs font-bold uppercase tracking-[0.2em] text-white">Connect</h3>
+          <div class="mt-2 mb-5 h-0.5 w-8 bg-[#CCFF00]"></div>
           <ul class="space-y-3 text-sm text-[#A1A1AA]">
             <li class="flex items-center gap-3">
-              <svg class="h-4 w-4 shrink-0 text-[#FF5500]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              <svg class="h-4 w-4 shrink-0 text-[#CCFF00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
               <a id="footer-email-text" href="mailto:hello@irfan.design" class="transition hover:text-white">hello@irfan.design</a>
             </li>
             <li class="flex items-center gap-3">
-              <svg class="h-4 w-4 shrink-0 text-[#FF5500]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <svg class="h-4 w-4 shrink-0 text-[#CCFF00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
               <a id="footer-phone-text" href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="transition hover:text-white">+91 98765 43210</a>
             </li>
             <li class="flex items-center gap-3">
-              <svg class="h-4 w-4 shrink-0 text-[#FF5500]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+              <svg class="h-4 w-4 shrink-0 text-[#CCFF00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
               <a id="footer-ig-text" href="https://instagram.com/raw.cutting" target="_blank" rel="noopener noreferrer" class="transition hover:text-white">@raw.cutting</a>
             </li>
           </ul>
         </div>
       </div>
 
-      <div class="mt-12 border-t border-white/10 pt-6 text-center text-xs text-[#A1A1AA]">
+      <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#27272A] pt-6 text-xs text-[#A1A1AA] sm:flex-row">
         <p id="footer-copyright">© 2026 IRFAN.DESIGN — Crafted by Muhammed Irfan. All rights reserved.</p>
+        <a
+          href="#home"
+          class="inline-flex items-center gap-1.5 rounded-full border border-[#27272A] bg-[#121215] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-[#A1A1AA] transition hover:border-[#CCFF00] hover:text-white"
+        >
+          BACK TO TOP <span class="text-[#CCFF00]">↑</span>
+        </a>
       </div>
     </div>
   </footer>
@@ -557,7 +699,7 @@
       const FALLBACK_SVG =
         'data:image/svg+xml;charset=UTF-8,' +
         encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect width="800" height="600" fill="#0E0E0E"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#FF5500" font-family="sans-serif" font-size="36" font-weight="700">IRFAN.DESIGN</text></svg>'
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect width="800" height="600" fill="#121215"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#CCFF00" font-family="sans-serif" font-size="36" font-weight="700">IRFAN.DESIGN</text></svg>'
         );
 
       const DEFAULT_STATE = {
@@ -816,7 +958,7 @@
             .map(
               (s) => `
               <div>
-                <div class="font-display text-3xl font-bold leading-none text-[#FF5500]">${escapeHtml(s.value)}</div>
+                <div class="font-display text-3xl font-bold leading-none text-[#CCFF00]">${escapeHtml(s.value)}</div>
                 <div class="mt-1 text-[10px] font-semibold uppercase tracking-widest text-[#A1A1AA]">${escapeHtml(s.label)}</div>
               </div>`
             )
@@ -829,7 +971,7 @@
             .map(
               (s) => `
               <div>
-                <div class="font-display text-2xl font-bold text-[#FF5500] sm:text-3xl">${escapeHtml(s.value)}</div>
+                <div class="font-display text-2xl font-bold text-[#CCFF00] sm:text-3xl">${escapeHtml(s.value)}</div>
                 <div class="mt-1 text-[11px] uppercase tracking-wider text-[#A1A1AA]">${escapeHtml(s.label)}</div>
               </div>`
             )
@@ -846,7 +988,7 @@
             (item) =>
               `<span class="mx-6 inline-flex items-center gap-6 text-xs font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">${escapeHtml(
                 item
-              )}<span class="text-[#FF5500]">•</span></span>`
+              )}<span class="text-[#CCFF00]">•</span></span>`
           )
           .join('');
         track.innerHTML = chunk + chunk;
@@ -858,10 +1000,10 @@
           filtersEl.innerHTML = state.categories
             .map((cat) => {
               const active = cat === activeCategory;
-              return `<button type="button" data-cat="${escapeHtml(cat)}" class="rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-wider transition ${
+              return `<button type="button" data-cat="${escapeHtml(cat)}" class="rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition ${
                 active
-                  ? 'bg-[#FF5500] text-white'
-                  : 'border border-white/10 bg-[#0E0E0E] text-[#A1A1AA] hover:border-[#FF5500] hover:text-white'
+                  ? 'bg-[#CCFF00] text-[#09090B]'
+                  : 'border border-[#27272A] bg-[#121215] text-[#A1A1AA] hover:border-[#CCFF00] hover:text-white'
               }">${escapeHtml(cat)}</button>`;
             })
             .join('');
@@ -887,9 +1029,9 @@
               <button
                 type="button"
                 data-work-idx="${idx}"
-                class="group relative mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-white/10 bg-[#0E0E0E] text-left transition hover:-translate-y-1 hover:border-[#FF5500] hover:shadow-fiery-glow"
+                class="project-card group relative mb-4 block w-full break-inside-avoid overflow-hidden rounded-2xl border border-[#27272A] bg-[#121215] text-left transition hover:-translate-y-1 hover:border-[#CCFF00] hover:shadow-fiery-glow"
               >
-                <div class="${escapeHtml(w.aspect || 'aspect-[4/5]')} w-full overflow-hidden bg-[#050505]">
+                <div class="${escapeHtml(w.aspect || 'aspect-[4/5]')} w-full overflow-hidden bg-[#09090B]">
                   <img
                     src="${escapeHtml(w.image)}"
                     alt="${escapeHtml(w.title)}"
@@ -897,13 +1039,13 @@
                     class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
                 </div>
-                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/20 to-transparent"></div>
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B] via-[#09090B]/20 to-transparent"></div>
                 <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4">
                   <div>
-                    <span class="text-[10px] font-semibold uppercase tracking-widest text-[#FF5500]">${escapeHtml(w.category)}</span>
+                    <span class="text-[10px] font-semibold uppercase tracking-widest text-[#CCFF00]">${escapeHtml(w.category)}</span>
                     <h3 class="mt-0.5 font-display text-base font-bold text-white">${escapeHtml(w.title)}</h3>
                   </div>
-                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FF5500] text-xs font-bold text-white transition group-hover:scale-110">↗</span>
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#CCFF00] text-xs font-bold text-[#09090B] transition group-hover:scale-110">↗</span>
                 </div>
               </button>`;
           })
@@ -933,8 +1075,8 @@
           servicesEl.innerHTML = state.services
             .map(
               (s, i) => `
-              <div class="rounded-2xl border border-white/10 bg-[#0E0E0E] p-6 transition hover:border-[#FF5500]/60">
-                <span class="font-display text-xs font-bold text-[#FF5500]">0${i + 1}</span>
+              <div class="rounded-2xl border border-[#27272A] bg-[#121215] p-6 transition hover:border-[#CCFF00]/60">
+                <span class="font-display text-xs font-bold text-[#CCFF00]">0${i + 1}</span>
                 <h3 class="mt-3 font-display text-lg font-bold text-white">${escapeHtml(s.title)}</h3>
                 <p class="mt-2 text-sm leading-relaxed text-[#A1A1AA]">${escapeHtml(s.desc)}</p>
               </div>`
@@ -1580,6 +1722,99 @@
             closeAdminLoginModal();
           }
         });
+
+        initCursorAndParallax();
+      }
+
+      function initCursorAndParallax() {
+        const supportsFinePointer =
+          window.matchMedia &&
+          window.matchMedia('(pointer: fine)').matches &&
+          window.matchMedia('(hover: hover)').matches;
+        if (!supportsFinePointer) return;
+
+        const dot = document.getElementById('cursor-dot');
+        const ring = document.getElementById('cursor-ring');
+        const spotlight = document.getElementById('cursor-spotlight');
+        const heroSection = document.getElementById('home');
+        const portfolioWord = document.getElementById('hero-portfolio-word');
+        const portraitImg = document.getElementById('hero-portrait-img');
+
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let ringX = mouseX;
+        let ringY = mouseY;
+        let spotX = mouseX;
+        let spotY = mouseY;
+        let visible = false;
+
+        const setVisible = (show) => {
+          visible = show;
+          const op = show ? '1' : '0';
+          if (dot) dot.style.opacity = op;
+          if (ring) ring.style.opacity = op;
+          if (spotlight) spotlight.style.opacity = op;
+        };
+
+        document.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          if (!visible) setVisible(true);
+          if (dot) {
+            dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+          }
+        });
+
+        document.addEventListener('mouseleave', () => setVisible(false));
+        document.addEventListener('mouseenter', () => setVisible(true));
+
+        document.addEventListener('mouseover', (e) => {
+          if (!ring || !e.target) return;
+          const interactive = e.target.closest('a, button, .project-card');
+          ring.classList.toggle('is-hover', Boolean(interactive));
+        });
+
+        function animateCursor() {
+          ringX += (mouseX - ringX) * 0.16;
+          ringY += (mouseY - ringY) * 0.16;
+          spotX += (mouseX - spotX) * 0.08;
+          spotY += (mouseY - spotY) * 0.08;
+
+          if (ring) {
+            ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+          }
+          if (spotlight) {
+            spotlight.style.transform = `translate3d(${spotX}px, ${spotY}px, 0) translate(-50%, -50%)`;
+          }
+          requestAnimationFrame(animateCursor);
+        }
+        requestAnimationFrame(animateCursor);
+
+        if (heroSection && (portfolioWord || portraitImg)) {
+          heroSection.addEventListener('mousemove', (e) => {
+            const rect = heroSection.getBoundingClientRect();
+            const relX = (e.clientX - rect.left) / rect.width - 0.5;
+            const relY = (e.clientY - rect.top) / rect.height - 0.5;
+            const baseScale = window.innerWidth >= 768 ? 1.25 : 1.15;
+
+            if (portfolioWord) {
+              portfolioWord.style.transform = `translate3d(${(-relX * 22).toFixed(1)}px, ${(-relY * 12).toFixed(1)}px, 0)`;
+            }
+            if (portraitImg) {
+              portraitImg.style.transform = `translate3d(${(relX * 16).toFixed(1)}px, ${(relY * 8).toFixed(1)}px, 0) scale(${baseScale})`;
+            }
+          });
+
+          heroSection.addEventListener('mouseleave', () => {
+            const baseScale = window.innerWidth >= 768 ? 1.25 : 1.15;
+            if (portfolioWord) {
+              portfolioWord.style.transform = 'translate3d(0px, 0px, 0)';
+            }
+            if (portraitImg) {
+              portraitImg.style.transform = `translate3d(0px, 0px, 0) scale(${baseScale})`;
+            }
+          });
+        }
       }
 
       if (document.readyState === 'loading') {
