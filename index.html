@@ -86,6 +86,22 @@
     .shake {
       animation: shake 0.35s ease-in-out;
     }
+
+    #hero-portrait-img {
+      height: 82vh;
+      width: auto;
+      object-fit: contain;
+      object-position: bottom center;
+      transform: scale(1.15);
+      transform-origin: bottom center;
+      mix-blend-mode: lighten;
+    }
+
+    @media (min-width: 768px) {
+      #hero-portrait-img {
+        transform: scale(1.25);
+      }
+    }
   </style>
 </head>
 <body class="bg-[#050505] text-white antialiased selection:bg-[#FF5500] selection:text-white">
@@ -120,7 +136,7 @@
 
   <main>
     <!-- Hero Section -->
-    <section id="home" class="relative overflow-hidden border-b border-white/10 bg-[#050505] pb-16 pt-8 sm:pb-24 sm:pt-12">
+    <section id="home" class="relative min-h-[92vh] border-b border-white/10 bg-[#050505] pb-16 pt-8 sm:pb-24 sm:pt-12" style="overflow-x: clip;">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <!-- Top Micro-Header Row -->
         <div class="mb-8 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">
@@ -151,7 +167,8 @@
             <div class="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#050505] via-[#050505]/70 to-transparent"></div>
           </div>
 
-          <div class="relative z-10 -mt-16 grid grid-cols-1 items-end gap-8 sm:-mt-28 lg:-mt-44 lg:grid-cols-12">
+          <!-- Hero Content Grid (Spaced cleanly below PORTFOLIO headline) -->
+          <div class="relative z-10 mt-8 grid grid-cols-1 items-end gap-8 sm:mt-12 lg:mt-16 lg:grid-cols-12">
             <!-- Left Overlay (Identity & Bio) -->
             <div class="relative z-20 order-2 space-y-4 lg:order-1 lg:col-span-4 lg:pb-6">
               <p class="font-script text-2xl italic text-[#A1A1AA]">Hello, I'm</p>
@@ -184,12 +201,16 @@
               </p>
             </div>
 
-            <!-- Center Portrait (Borderless Layered Cutout) -->
-            <div class="order-1 flex justify-center lg:order-2 lg:col-span-4">
-              <div class="relative z-10 flex h-[28rem] w-auto items-end justify-center bg-transparent border-0 sm:h-[36rem] md:h-[740px] lg:h-[88vh] lg:max-h-[780px]">
+            <!-- Center Portrait (Absolute Layered Cutout) -->
+            <div class="order-1 lg:order-2 lg:col-span-4">
+              <div
+                class="flex items-end justify-center bg-transparent border-0"
+                style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); z-index: 10; pointer-events: none;"
+              >
                 <div
                   id="hero-portrait-placeholder"
-                  class="hidden h-full w-full items-center justify-center bg-transparent"
+                  class="hidden items-center justify-center bg-transparent"
+                  style="height: 82vh;"
                 >
                   <span class="font-display text-lg font-bold tracking-wider text-[#FF5500]">IRFAN.DESIGN</span>
                 </div>
@@ -197,8 +218,7 @@
                   id="hero-portrait-img"
                   src="./profile.png"
                   alt="Muhammed Irfan Portrait"
-                  class="relative bottom-0 z-10 h-full w-auto origin-bottom bg-transparent object-contain object-bottom sm:scale-[1.15] md:scale-[1.25] lg:scale-[1.3]"
-                  style="mix-blend-mode: lighten;"
+                  class="relative bottom-0 z-10 bg-transparent"
                 />
                 <div
                   class="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-36"
@@ -208,7 +228,7 @@
             </div>
 
             <!-- Right Overlay (Stats & Callout) -->
-            <div class="relative z-20 order-3 flex flex-col items-start gap-6 lg:col-span-4 lg:items-end lg:pb-6 lg:text-right">
+            <div class="relative z-20 order-3 flex flex-col items-start gap-6 lg:col-span-4 lg:justify-self-end lg:items-end lg:pb-6 lg:text-right">
               <div class="inline-flex items-center rounded-full border border-white/10 bg-[#0E0E0E]/90 px-4 py-2 text-xs text-[#A1A1AA] backdrop-blur">
                 <span id="hero-callout">Turning visuals into high-impact stories.</span>
               </div>
