@@ -1051,13 +1051,29 @@
       }
 
       async function verifyAdminPasscode(input) {
+        const cleanedInput = String(input || '').trim();
+        if (!cleanedInput) return false;
+
+        let configuredPasscode = '';
+        if (typeof window !== 'undefined' && typeof window.__ADMIN_PASSCODE__ === 'string') {
+          configuredPasscode = window.__ADMIN_PASSCODE__.trim();
+        }
+
+        if (configuredPasscode) {
+          return cleanedInput === configuredPasscode;
+        }
+
         const expectedHash =
           typeof window !== 'undefined' && typeof window.__ADMIN_PASSCODE_HASH__ === 'string'
             ? window.__ADMIN_PASSCODE_HASH__.trim().toLowerCase()
             : '';
-        if (!expectedHash || !String(input || '').trim()) return false;
-        const inputHash = await sha256Hex(input);
-        return inputHash === expectedHash;
+
+        if (!expectedHash) return false;
+        if (typeof crypto !== 'undefined' && crypto.subtle && typeof crypto.subtle.digest === 'function') {
+          const inputHash = await sha256Hex(cleanedInput);
+          return inputHash === expectedHash;
+        }
+        return false;
       }
 
       function openAdminEntry() {
@@ -1147,10 +1163,15 @@
             const input = document.getElementById('admin-passcode-input');
             const err = document.getElementById('admin-login-error');
             const card = document.getElementById('admin-login-card');
-            const ok = await verifyAdminPasscode(input ? input.value : '');
+            let ok = false;
+            try {
+              ok = await verifyAdminPasscode(input ? input.value : '');
+            } catch {
+              ok = false;
+            }
             if (!ok) {
               if (err) {
-                err.textContent = 'Invalid passcode. Access denied.';
+                err.textContent = 'Incorrect passcode';
                 err.classList.remove('hidden');
               }
               if (card) {
