@@ -197,7 +197,7 @@
                   id="hero-portrait-img"
                   src="image_4dd19d.jpg"
                   alt="Muhammed Irfan Portrait"
-                  class="relative z-10 h-full w-full object-contain object-bottom"
+                  class="relative z-10 h-full w-full bg-transparent object-contain object-bottom"
                   style="mix-blend-mode: lighten;"
                 />
                 <div
@@ -702,9 +702,14 @@
                 resolve(String(ev.target.result || ''));
                 return;
               }
+              ctx.clearRect(0, 0, w, h);
               ctx.drawImage(img, 0, 0, w, h);
               try {
-                const compressed = canvas.toDataURL('image/jpeg', quality || 0.78);
+                const isTransparentType =
+                  file.type === 'image/png' || file.type === 'image/webp';
+                const outType = isTransparentType ? file.type : 'image/jpeg';
+                const outQuality = outType === 'image/png' ? undefined : quality || 0.78;
+                const compressed = canvas.toDataURL(outType, outQuality);
                 resolve(compressed);
               } catch (err) {
                 resolve(String(ev.target.result || ''));
