@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
@@ -1069,45 +1069,70 @@
             : '';
 
         if (expectedHash && typeof crypto !== 'undefined' && crypto.subtle && typeof crypto.subtle.digest === 'function') {
-          const inputHash = await sha256Hex(cleanedInput);
-          return inputHash === expectedHash;
+          try {
+            const inputHash = await sha256Hex(cleanedInput);
+            return inputHash === expectedHash;
+          } catch {
+            return false;
+          }
         }
 
-        const DEFAULT_FALLBACK_PASSCODE = 'irfan2026';
-        return cleanedInput === DEFAULT_FALLBACK_PASSCODE;
+        const FALLBACK_ADMIN_PASSCODE = 'irfan2026';
+        return cleanedInput === FALLBACK_ADMIN_PASSCODE;
       }
-        return false;
+
+      function renderAdminPanel() {
+        renderAdminForm();
+      }
+
+      function openAdminLoginModal() {
+        const login = document.getElementById('admin-login-modal');
+        if (!login) return;
+        const err = document.getElementById('admin-login-error');
+        if (err) {
+          err.textContent = '';
+          err.classList.add('hidden');
+        }
+        login.classList.remove('hidden');
+        login.classList.add('flex');
+        const input = document.getElementById('admin-passcode-input');
+        if (input) input.focus();
+      }
+
+      function openAdminPanel() {
+        const panel = document.getElementById('admin-panel-modal');
+        if (!panel) return;
+        panel.classList.remove('hidden');
+        panel.classList.add('flex');
+        renderAdminPanel();
       }
 
       function openAdminEntry() {
         const isAuthed = sessionStorage.getItem(SESSION_KEY) === 'true';
         if (isAuthed) {
-          const panel = document.getElementById('admin-panel-modal');
-          if (panel) {
-            panel.classList.remove('hidden');
-            panel.classList.add('flex');
-            renderAdminForm();
-          }
+          openAdminPanel();
           return;
         }
-        const login = document.getElementById('admin-login-modal');
-        if (login) {
-          login.classList.remove('hidden');
-          login.classList.add('flex');
-        }
+        openAdminLoginModal();
       }
 
-      function handleSecretLogoClick() {
+      function handleSecretLogoClick(e) {
+        if (e && e.detail === 3) {
+          secretClickCount = 0;
+          if (secretClickTimer) clearTimeout(secretClickTimer);
+          openAdminLoginModal();
+          return;
+        }
         secretClickCount += 1;
         if (secretClickTimer) clearTimeout(secretClickTimer);
         if (secretClickCount >= 3) {
           secretClickCount = 0;
-          openAdminEntry();
+          openAdminLoginModal();
           return;
         }
         secretClickTimer = setTimeout(() => {
           secretClickCount = 0;
-        }, 1200);
+        }, 600);
       }
 
       function renderAll() {
@@ -1118,7 +1143,12 @@
         renderCategoriesAndWorks();
       }
 
+      let initialized = false;
+
       function init() {
+        if (initialized) return;
+        initialized = true;
+
         renderAll();
 
         const navLogo = document.getElementById('nav-brand-logo-btn');
@@ -1163,36 +1193,42 @@
         if (loginForm) {
           loginForm.addEventListener('submit', async (e) => {
             e.preventDefault();
-            const input = document.getElementById('admin-passcode-input');
-            const err = document.getElementById('admin-login-error');
-            const card = document.getElementById('admin-login-card');
-            let ok = false;
             try {
-              ok = await verifyAdminPasscode(input ? input.value : '');
-            } catch {
-              ok = false;
-            }
-            if (!ok) {
+              const input = document.getElementById('admin-passcode-input');
+              const err = document.getElementById('admin-login-error');
+              const card = document.getElementById('admin-login-card');
+              const ok = await verifyAdminPasscode(input ? input.value : '');
+              if (!ok) {
+                if (err) {
+                  err.textContent = 'Incorrect passcode';
+                  err.classList.remove('hidden');
+                }
+                if (card) {
+                  card.classList.remove('shake-error');
+                  void card.offsetWidth;
+                  card.classList.add('shake-error');
+                }
+                return;
+              }
+              sessionStorage.setItem(SESSION_KEY, 'true');
               if (err) {
-                err.textContent = 'Incorrect passcode';
+                err.textContent = '';
+                err.classList.add('hidden');
+              }
+              if (input) input.value = '';
+              const login = document.getElementById('admin-login-modal');
+              if (login) {
+                login.classList.add('hidden');
+                login.classList.remove('flex');
+              }
+              openAdminPanel();
+            } catch {
+              const err = document.getElementById('admin-login-error');
+              if (err) {
+                err.textContent = 'Unable to verify passcode';
                 err.classList.remove('hidden');
               }
-              if (card) {
-                card.classList.remove('shake-error');
-                void card.offsetWidth;
-                card.classList.add('shake-error');
-              }
-              return;
             }
-            sessionStorage.setItem(SESSION_KEY, 'true');
-            if (err) err.classList.add('hidden');
-            if (input) input.value = '';
-            const login = document.getElementById('admin-login-modal');
-            if (login) {
-              login.classList.add('hidden');
-              login.classList.remove('flex');
-            }
-            openAdminEntry();
           });
         }
 
@@ -1260,6 +1296,8 @@
 
         if (window.location.hash === '#admin') {
           openAdminEntry();
+        } else if (sessionStorage.getItem(SESSION_KEY) === 'true') {
+          renderAdminPanel();
         }
       }
 
