@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IRFAN.DESIGN — Muhammed Irfan | Graphic Designer & Video Editor</title>
 
+  <!-- Favicon & Mobile Home Screen Icons -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%2309090B' stroke='%23CCFF00' stroke-opacity='0.65' stroke-width='2.5'/%3E%3Ctext x='32' y='42' text-anchor='middle' fill='%23CCFF00' font-family='Space Grotesk, Arial, sans-serif' font-size='28' font-weight='800' letter-spacing='-1'%3EID%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -214,6 +223,12 @@
     .cta-stroke-text {
       -webkit-text-stroke: 1px rgba(204, 255, 0, 0.45);
       color: transparent;
+      transition: color 0.35s ease, -webkit-text-stroke-color 0.35s ease;
+    }
+
+    .marquee-wrapper:hover .cta-stroke-text {
+      color: #CCFF00;
+      -webkit-text-stroke-color: #CCFF00;
     }
 
     /* Transparent bottom-fading gradient text for Hero PORTFOLIO headline */
@@ -226,9 +241,78 @@
     }
 
     /* Animated Skill Progress Bars */
+    .skill-card {
+      position: relative;
+      cursor: pointer;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .skill-card:hover,
+    .skill-card.active {
+      border-color: rgba(204, 255, 0, 0.75);
+      box-shadow: 0 0 22px rgba(204, 255, 0, 0.14);
+    }
+
+    .skill-percent {
+      opacity: 0;
+      transform: translateY(2px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .skill-card:hover .skill-percent,
+    .skill-card.active .skill-percent {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .skill-bar-track {
+      opacity: 0.35;
+      transition: opacity 0.3s ease;
+    }
+
+    .skill-card:hover .skill-bar-track,
+    .skill-card.active .skill-bar-track {
+      opacity: 1;
+    }
+
     .skill-bar-fill {
-      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+      width: 0% !important;
+      opacity: 0;
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
       box-shadow: 0 0 12px rgba(204, 255, 0, 0.35);
+    }
+
+    .skill-card:hover .skill-bar-fill,
+    .skill-card.active .skill-bar-fill {
+      width: var(--target-width, 0%) !important;
+      opacity: 1;
+    }
+
+    @keyframes skillShimmer {
+      0% {
+        transform: translateX(-120%);
+      }
+      100% {
+        transform: translateX(220%);
+      }
+    }
+
+    .skill-bar-fill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.42) 50%,
+        transparent 100%
+      );
+      transform: translateX(-120%);
+      animation: skillShimmer 2.8s ease-in-out infinite;
+      pointer-events: none;
     }
 
     /* Guarantee Works section & cards are always visible above the fixed grid */
@@ -416,7 +500,7 @@
         </div>
 
         <div id="skills-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <div class="rounded-2xl border border-[#27272A] bg-[#111114]/90 p-5 transition hover:border-[#CCFF00]/60">
+          <div class="skill-card rounded-2xl border border-[#27272A] bg-[#111114]/90 p-5" tabindex="0">
             <div class="mb-3 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3">
                 <svg class="h-9 w-9 shrink-0 rounded-lg shadow-sm" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Adobe Photoshop">
@@ -426,14 +510,14 @@
                 </svg>
                 <span class="font-display text-sm font-semibold text-white">Adobe Photoshop</span>
               </div>
-              <span class="font-display text-xs font-bold text-[#CCFF00]">95%</span>
+              <span class="skill-percent font-display text-xs font-bold text-[#CCFF00]" data-target="95">95%</span>
             </div>
-            <div class="h-2 w-full overflow-hidden rounded-full bg-[#18181B]">
-              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-level="95" style="width: 95%;"></div>
+            <div class="skill-bar-track h-2 w-full overflow-hidden rounded-full bg-[#18181B]">
+              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-level="95" style="--target-width: 95%;"></div>
             </div>
           </div>
 
-          <div class="rounded-2xl border border-[#27272A] bg-[#111114]/90 p-5 transition hover:border-[#CCFF00]/60">
+          <div class="skill-card rounded-2xl border border-[#27272A] bg-[#111114]/90 p-5" tabindex="0">
             <div class="mb-3 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3">
                 <svg class="h-9 w-9 shrink-0 rounded-lg shadow-sm" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Adobe Premiere Pro">
@@ -443,14 +527,14 @@
                 </svg>
                 <span class="font-display text-sm font-semibold text-white">Adobe Premiere Pro</span>
               </div>
-              <span class="font-display text-xs font-bold text-[#CCFF00]">92%</span>
+              <span class="skill-percent font-display text-xs font-bold text-[#CCFF00]" data-target="92">92%</span>
             </div>
-            <div class="h-2 w-full overflow-hidden rounded-full bg-[#18181B]">
-              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-level="92" style="width: 92%;"></div>
+            <div class="skill-bar-track h-2 w-full overflow-hidden rounded-full bg-[#18181B]">
+              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-level="92" style="--target-width: 92%;"></div>
             </div>
           </div>
 
-          <div class="rounded-2xl border border-[#27272A] bg-[#111114]/90 p-5 transition hover:border-[#CCFF00]/60">
+          <div class="skill-card rounded-2xl border border-[#27272A] bg-[#111114]/90 p-5" tabindex="0">
             <div class="mb-3 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3">
                 <svg class="h-9 w-9 shrink-0 rounded-lg shadow-sm" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Adobe After Effects">
@@ -460,14 +544,14 @@
                 </svg>
                 <span class="font-display text-sm font-semibold text-white">Adobe After Effects</span>
               </div>
-              <span class="font-display text-xs font-bold text-[#CCFF00]">85%</span>
+              <span class="skill-percent font-display text-xs font-bold text-[#CCFF00]" data-target="85">85%</span>
             </div>
-            <div class="h-2 w-full overflow-hidden rounded-full bg-[#18181B]">
-              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-level="85" style="width: 85%;"></div>
+            <div class="skill-bar-track h-2 w-full overflow-hidden rounded-full bg-[#18181B]">
+              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-level="85" style="--target-width: 85%;"></div>
             </div>
           </div>
 
-          <div class="rounded-2xl border border-[#27272A] bg-[#111114]/90 p-5 transition hover:border-[#CCFF00]/60">
+          <div class="skill-card rounded-2xl border border-[#27272A] bg-[#111114]/90 p-5" tabindex="0">
             <div class="mb-3 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3">
                 <svg class="h-9 w-9 shrink-0 rounded-lg shadow-sm" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Adobe Illustrator">
@@ -477,14 +561,14 @@
                 </svg>
                 <span class="font-display text-sm font-semibold text-white">Adobe Illustrator</span>
               </div>
-              <span class="font-display text-xs font-bold text-[#CCFF00]">90%</span>
+              <span class="skill-percent font-display text-xs font-bold text-[#CCFF00]" data-target="90">90%</span>
             </div>
-            <div class="h-2 w-full overflow-hidden rounded-full bg-[#18181B]">
-              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-level="90" style="width: 90%;"></div>
+            <div class="skill-bar-track h-2 w-full overflow-hidden rounded-full bg-[#18181B]">
+              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-level="90" style="--target-width: 90%;"></div>
             </div>
           </div>
 
-          <div class="rounded-2xl border border-[#27272A] bg-[#111114]/90 p-5 transition hover:border-[#CCFF00]/60">
+          <div class="skill-card rounded-2xl border border-[#27272A] bg-[#111114]/90 p-5" tabindex="0">
             <div class="mb-3 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3">
                 <svg class="h-9 w-9 shrink-0 rounded-lg shadow-sm" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Adobe Lightroom">
@@ -494,14 +578,14 @@
                 </svg>
                 <span class="font-display text-sm font-semibold text-white">Adobe Lightroom</span>
               </div>
-              <span class="font-display text-xs font-bold text-[#CCFF00]">90%</span>
+              <span class="skill-percent font-display text-xs font-bold text-[#CCFF00]" data-target="90">90%</span>
             </div>
-            <div class="h-2 w-full overflow-hidden rounded-full bg-[#18181B]">
-              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-level="90" style="width: 90%;"></div>
+            <div class="skill-bar-track h-2 w-full overflow-hidden rounded-full bg-[#18181B]">
+              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-level="90" style="--target-width: 90%;"></div>
             </div>
           </div>
 
-          <div class="rounded-2xl border border-[#27272A] bg-[#111114]/90 p-5 transition hover:border-[#CCFF00]/60">
+          <div class="skill-card rounded-2xl border border-[#27272A] bg-[#111114]/90 p-5" tabindex="0">
             <div class="mb-3 flex items-center justify-between gap-3">
               <div class="flex items-center gap-3">
                 <div class="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg">
@@ -525,10 +609,10 @@
                 </div>
                 <span class="font-display text-sm font-semibold text-white">CapCut</span>
               </div>
-              <span class="font-display text-xs font-bold text-[#CCFF00]">95%</span>
+              <span class="skill-percent font-display text-xs font-bold text-[#CCFF00]" data-target="95">95%</span>
             </div>
-            <div class="h-2 w-full overflow-hidden rounded-full bg-[#18181B]">
-              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-level="95" style="width: 95%;"></div>
+            <div class="skill-bar-track h-2 w-full overflow-hidden rounded-full bg-[#18181B]">
+              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-level="95" style="--target-width: 95%;"></div>
             </div>
           </div>
         </div>
@@ -658,14 +742,18 @@
     </section>
 
     <!-- Outlined Cyber Lime Marquee Divider -->
-    <div class="marquee-wrapper marquee-fade relative z-10 w-full overflow-hidden border-y border-[#27272A] bg-[#09090B]/90 py-5">
+    <a
+      href="#contact"
+      aria-label="Jump to contact section"
+      class="marquee-wrapper marquee-fade relative z-10 block w-full overflow-hidden border-y border-[#27272A] bg-[#09090B]/90 py-5 transition hover:border-[#CCFF00]/50"
+    >
       <div class="marquee-track">
         <span class="cta-stroke-text mx-6 font-display text-3xl font-bold uppercase tracking-wider sm:text-4xl">IRFAN.DESIGN <span class="text-[#CCFF00]">×</span> WORK WITH ME <span class="text-[#CCFF00]">×</span> CRAFTING BOLD VISUALS <span class="text-[#CCFF00]">×</span></span>
         <span class="cta-stroke-text mx-6 font-display text-3xl font-bold uppercase tracking-wider sm:text-4xl">IRFAN.DESIGN <span class="text-[#CCFF00]">×</span> WORK WITH ME <span class="text-[#CCFF00]">×</span> CRAFTING BOLD VISUALS <span class="text-[#CCFF00]">×</span></span>
         <span class="cta-stroke-text mx-6 font-display text-3xl font-bold uppercase tracking-wider sm:text-4xl">IRFAN.DESIGN <span class="text-[#CCFF00]">×</span> WORK WITH ME <span class="text-[#CCFF00]">×</span> CRAFTING BOLD VISUALS <span class="text-[#CCFF00]">×</span></span>
         <span class="cta-stroke-text mx-6 font-display text-3xl font-bold uppercase tracking-wider sm:text-4xl">IRFAN.DESIGN <span class="text-[#CCFF00]">×</span> WORK WITH ME <span class="text-[#CCFF00]">×</span> CRAFTING BOLD VISUALS <span class="text-[#CCFF00]">×</span></span>
       </div>
-    </div>
+    </a>
   </main>
 
   <!-- 4-Column Footer -->
@@ -1988,34 +2076,27 @@
       }
 
       function initSkillBarsObserver() {
-        const skillsSection = document.getElementById('skills');
-        const bars = document.querySelectorAll('.skill-bar-fill[data-level]');
-        if (!skillsSection || !bars.length) return;
+        const cards = Array.from(document.querySelectorAll('#skills-grid .skill-card'));
+        if (!cards.length) return;
 
-        const fillBars = () => {
-          bars.forEach((bar) => {
-            const level = bar.getAttribute('data-level') || '0';
-            bar.style.width = `${level}%`;
+        // Toggle active state on tap/click for mobile & touch devices
+        cards.forEach((card) => {
+          card.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isActive = card.classList.contains('active');
+            cards.forEach((c) => c.classList.remove('active'));
+            if (!isActive) {
+              card.classList.add('active');
+            }
           });
-        };
+        });
 
-        if (!('IntersectionObserver' in window)) {
-          fillBars();
-          return;
-        }
-
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                fillBars();
-                observer.disconnect();
-              }
-            });
-          },
-          { threshold: 0.25 }
-        );
-        observer.observe(skillsSection);
+        // Tapping outside any card closes the active card on mobile
+        document.addEventListener('click', (e) => {
+          if (!e.target.closest('#skills-grid .skill-card')) {
+            cards.forEach((c) => c.classList.remove('active'));
+          }
+        });
       }
 
       function initCursorAndParallax() {
