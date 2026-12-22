@@ -122,15 +122,22 @@
     }
 
     #hero-portrait-wrapper {
+      position: relative;
+      z-index: 2;
       align-self: flex-end;
       max-width: none;
       max-height: none;
+      margin-top: -40px;
       margin-bottom: 0;
       padding-bottom: 0;
       transition: none !important;
     }
 
     @media (min-width: 768px) {
+      #hero-portrait-wrapper {
+        margin-top: -85px;
+      }
+
       #hero-portrait-img {
         height: 92vh;
         max-height: 95vh;
@@ -255,6 +262,8 @@
 
     /* Transparent bottom-fading gradient text for Hero PORTFOLIO headline */
     #hero-portfolio-word {
+      position: relative;
+      z-index: 1;
       background-color: transparent !important;
       background-image: linear-gradient(to bottom, #CCFF00 35%, rgba(204, 255, 0, 0.08) 100%);
       -webkit-background-clip: text;
@@ -400,7 +409,7 @@
         <!-- Layered Backdrop Word + Portrait + Overlays -->
         <div class="relative">
           <!-- Giant Backdrop Word -->
-          <div class="pointer-events-none relative z-0 select-none bg-transparent text-center" style="background: transparent !important;">
+          <div class="pointer-events-none relative z-[1] select-none bg-transparent text-center" style="background: transparent !important;">
             <h1
               id="hero-portfolio-word"
               class="font-display text-[17vw] font-bold uppercase leading-[0.82] tracking-[-0.04em] opacity-100 sm:text-[15.5vw] lg:text-[13.8rem]"
@@ -412,7 +421,7 @@
           <!-- Centered Transparent Hero Portrait Cutout -->
           <div
             id="hero-portrait-wrapper"
-            class="pointer-events-none absolute bottom-0 left-1/2 z-10 -translate-x-1/2 self-end bg-transparent pb-0 mb-0 opacity-100"
+            class="pointer-events-none relative z-[2] mx-auto flex justify-center self-end bg-transparent pb-0 mb-0 opacity-100"
             style="background: transparent !important;"
           >
             <div
@@ -430,8 +439,8 @@
           </div>
 
           <!-- Left Intro & Right Stats Grid -->
-          <div class="relative z-20 mt-8 grid grid-cols-1 items-end gap-10 pb-16 sm:mt-12 sm:pb-24 lg:mt-16 lg:grid-cols-12">
-            <div class="space-y-5 lg:col-span-5">
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 z-20 grid grid-cols-1 items-end gap-10 pb-16 sm:pb-24 lg:grid-cols-12">
+            <div class="pointer-events-auto space-y-5 lg:col-span-5">
               <div>
                 <p class="font-script text-xl italic text-[#CCFF00] sm:text-2xl">Hello, I'm</p>
                 <h2 class="mt-1 font-display text-4xl font-bold uppercase leading-[0.95] tracking-tight text-white sm:text-5xl lg:text-6xl">
@@ -465,7 +474,7 @@
             <div class="hidden lg:col-span-3 lg:block"></div>
 
             <!-- Right Column -->
-            <div class="flex flex-col items-start gap-6 lg:col-span-4 lg:items-end lg:justify-self-end lg:text-right">
+            <div class="pointer-events-auto flex flex-col items-start gap-6 lg:col-span-4 lg:items-end lg:justify-self-end lg:text-right">
               <p id="hero-callout" class="max-w-xs font-script text-lg italic text-white/90 sm:text-xl">
                 Turning visuals into high-impact stories.
               </p>
