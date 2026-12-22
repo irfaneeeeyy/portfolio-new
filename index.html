@@ -264,11 +264,20 @@
     #hero-portfolio-word {
       position: relative;
       z-index: 1;
+      margin-top: 12px;
+      margin-bottom: -25px;
       background-color: transparent !important;
       background-image: linear-gradient(to bottom, #CCFF00 35%, rgba(204, 255, 0, 0.08) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+    }
+
+    @media (min-width: 768px) {
+      #hero-portfolio-word {
+        margin-top: 20px;
+        margin-bottom: -55px;
+      }
     }
 
     /* Animated Skill Progress Bars */
