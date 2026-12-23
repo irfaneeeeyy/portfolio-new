@@ -376,65 +376,73 @@
       visibility: visible !important;
     }
 
-    /* Horizontal Cinema Strip (Hidden Scrollbar & Film Reel Mechanics) */
-    .cinema-strip {
-      display: flex;
-      gap: 32px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      cursor: grab;
-      padding-bottom: 8px;
+    /* Split Sticky Showcase (Luxury Editorial Agency Style) */
+    .split-sticky-meta {
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .cinema-strip::-webkit-scrollbar {
-      display: none;
+    .split-sticky-meta.is-updating {
+      opacity: 0;
+      transform: translateY(10px);
     }
 
-    .cinema-strip.is-dragging {
-      cursor: grabbing;
-      scroll-snap-type: none;
-      scroll-behavior: auto;
-      user-select: none;
+    .split-showcase-img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .cinema-frame {
-      flex: 0 0 84vw;
-      max-width: 560px;
-      scroll-snap-align: center;
+    .split-showcase-item:hover .split-showcase-img {
+      transform: scale(1.025);
     }
 
-    @media (min-width: 768px) {
-      .cinema-frame {
-        flex: 0 0 56vw;
-        max-width: 560px;
-      }
+    /* 3-Bundle Editorial Vault */
+    .vault-bundle-card {
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(12, 12, 15, 0.72);
+      transition: border-color 0.35s ease, background-color 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @media (min-width: 1024px) {
-      .cinema-frame {
-        flex: 0 0 520px;
-        max-width: 560px;
-      }
+    .vault-bundle-card:hover {
+      border-color: #CCFF00;
+      background: rgba(18, 18, 22, 0.92);
     }
 
-    .cinema-frame-img {
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .cinema-frame:hover .cinema-frame-img {
-      transform: scale(1.03);
-    }
-
-    .cinema-frame-title {
-      transition: color 0.25s ease;
-    }
-
-    .cinema-frame:hover .cinema-frame-title {
+    .vault-bundle-card:hover .vault-bundle-title,
+    .vault-bundle-card:hover .vault-bundle-index {
       color: #CCFF00;
+    }
+
+    .vault-peek-layer {
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .vault-bundle-card:hover .vault-peek-back {
+      transform: translateY(-10px) rotate(-3deg) scale(0.96);
+      opacity: 0.75;
+    }
+
+    .vault-bundle-card:hover .vault-peek-mid {
+      transform: translateY(-6px) rotate(2.5deg) scale(0.98);
+      opacity: 0.9;
+    }
+
+    .vault-bundle-card:hover .vault-peek-front {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    @keyframes vaultFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .vault-animate-in {
+      animation: vaultFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
   </style>
 </head>
@@ -586,171 +594,49 @@
     </div>
 
     <!-- Selected Works Section -->
-    <section id="works" class="relative z-10 bg-transparent py-20">
+    <section id="works" class="relative z-10 overflow-hidden bg-transparent py-20 sm:py-24">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mb-10 flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 md:flex-row md:items-end">
+        <div class="mb-12 flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-8 md:flex-row md:items-end">
           <div>
             <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">Selected Works</p>
             <h2 class="font-display text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">
-              Featured Projects
+              Editorial Vault
             </h2>
           </div>
-          <div class="flex flex-wrap items-center gap-4">
-            <div id="category-filters" class="flex flex-wrap gap-2"></div>
-            <div class="flex items-center gap-2 border-l border-white/[0.08] pl-4">
-              <button
-                id="cinema-prev-btn"
-                type="button"
-                aria-label="Previous project"
-                class="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.12] bg-transparent text-sm text-white/80 transition hover:border-[#CCFF00] hover:text-[#CCFF00]"
-              >
-                ←
-              </button>
-              <button
-                id="cinema-next-btn"
-                type="button"
-                aria-label="Next project"
-                class="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.12] bg-transparent text-sm text-white/80 transition hover:border-[#CCFF00] hover:text-[#CCFF00]"
-              >
-                →
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div id="works-grid" class="cinema-strip"></div>
-      </div>
-    </section>
-
-    <!-- My Skills / Software I Master Section -->
-    <section id="skills" class="border-t border-[#27272A] bg-transparent py-20">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mb-12 text-center">
-          <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">My Skills</p>
-          <h2 class="font-display text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">
-            Software I Master
-          </h2>
-          <div class="mx-auto mt-4 h-0.5 w-14 bg-[#CCFF00]"></div>
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA]">
+            3 Curated Bundles · Select to Unfold
+          </p>
         </div>
 
-        <div id="skills-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <div class="skill-card rounded-2xl border border-[#27272A] bg-[#111114]/90 p-5" tabindex="0">
-            <div class="mb-3 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <svg class="h-9 w-9 shrink-0 rounded-lg shadow-sm" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Adobe Photoshop">
-                  <rect width="36" height="36" rx="8" fill="#001E36"/>
-                  <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="7.25" stroke="#31A8FF" stroke-opacity="0.25" stroke-width="1.5"/>
-                  <text x="18" y="23.5" text-anchor="middle" fill="#31A8FF" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="16" font-weight="700" letter-spacing="-0.5">Ps</text>
-                </svg>
-                <span class="font-display text-sm font-semibold text-white">Adobe Photoshop</span>
-              </div>
-              <span class="skill-percent font-display text-xs font-bold text-[#CCFF00]" data-target="95">95%</span>
-            </div>
-            <div class="skill-bar-track h-2 w-full overflow-hidden rounded-full bg-[#18181B]">
-              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-level="95" style="--target-width: 95%;"></div>
-            </div>
+        <!-- Collapsed State: 3 Architectural Bundles -->
+        <div id="vault-bundles-grid" class="grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-10"></div>
+
+        <!-- Expanded State: Bundle Stage -->
+        <div id="vault-expanded-view" class="hidden">
+          <div class="mb-8 flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-6 sm:flex-row sm:items-center">
+            <button
+              id="vault-back-btn"
+              type="button"
+              class="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-[#121215] px-5 py-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-white transition hover:border-[#CCFF00] hover:text-[#CCFF00]"
+            >
+              <span aria-hidden="true">←</span> All Bundles
+            </button>
+            <div id="vault-quick-tabs" class="flex flex-wrap items-center gap-2"></div>
           </div>
 
-          <div class="skill-card rounded-2xl border border-[#27272A] bg-[#111114]/90 p-5" tabindex="0">
-            <div class="mb-3 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <svg class="h-9 w-9 shrink-0 rounded-lg shadow-sm" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Adobe Premiere Pro">
-                  <rect width="36" height="36" rx="8" fill="#00005B"/>
-                  <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="7.25" stroke="#9999FF" stroke-opacity="0.25" stroke-width="1.5"/>
-                  <text x="18" y="23.5" text-anchor="middle" fill="#9999FF" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="16" font-weight="700" letter-spacing="-0.5">Pr</text>
-                </svg>
-                <span class="font-display text-sm font-semibold text-white">Adobe Premiere Pro</span>
-              </div>
-              <span class="skill-percent font-display text-xs font-bold text-[#CCFF00]" data-target="92">92%</span>
+          <div class="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <div>
+              <span id="vault-expanded-index" class="font-mono text-xs font-semibold tracking-widest text-[#CCFF00]">01</span>
+              <h3 id="vault-expanded-title" class="mt-1 font-display text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">
+                POSTERS
+              </h3>
             </div>
-            <div class="skill-bar-track h-2 w-full overflow-hidden rounded-full bg-[#18181B]">
-              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-level="92" style="--target-width: 92%;"></div>
-            </div>
+            <span id="vault-expanded-count" class="font-mono text-xs uppercase tracking-[0.2em] text-[#A1A1AA]">
+              02 ITEMS
+            </span>
           </div>
 
-          <div class="skill-card rounded-2xl border border-[#27272A] bg-[#111114]/90 p-5" tabindex="0">
-            <div class="mb-3 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <svg class="h-9 w-9 shrink-0 rounded-lg shadow-sm" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Adobe After Effects">
-                  <rect width="36" height="36" rx="8" fill="#00005B"/>
-                  <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="7.25" stroke="#9999FF" stroke-opacity="0.25" stroke-width="1.5"/>
-                  <text x="18" y="23.5" text-anchor="middle" fill="#9999FF" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="16" font-weight="700" letter-spacing="-0.5">Ae</text>
-                </svg>
-                <span class="font-display text-sm font-semibold text-white">Adobe After Effects</span>
-              </div>
-              <span class="skill-percent font-display text-xs font-bold text-[#CCFF00]" data-target="85">85%</span>
-            </div>
-            <div class="skill-bar-track h-2 w-full overflow-hidden rounded-full bg-[#18181B]">
-              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-level="85" style="--target-width: 85%;"></div>
-            </div>
-          </div>
-
-          <div class="skill-card rounded-2xl border border-[#27272A] bg-[#111114]/90 p-5" tabindex="0">
-            <div class="mb-3 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <svg class="h-9 w-9 shrink-0 rounded-lg shadow-sm" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Adobe Illustrator">
-                  <rect width="36" height="36" rx="8" fill="#330000"/>
-                  <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="7.25" stroke="#FF9A00" stroke-opacity="0.25" stroke-width="1.5"/>
-                  <text x="18" y="23.5" text-anchor="middle" fill="#FF9A00" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="16" font-weight="700" letter-spacing="-0.5">Ai</text>
-                </svg>
-                <span class="font-display text-sm font-semibold text-white">Adobe Illustrator</span>
-              </div>
-              <span class="skill-percent font-display text-xs font-bold text-[#CCFF00]" data-target="90">90%</span>
-            </div>
-            <div class="skill-bar-track h-2 w-full overflow-hidden rounded-full bg-[#18181B]">
-              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-level="90" style="--target-width: 90%;"></div>
-            </div>
-          </div>
-
-          <div class="skill-card rounded-2xl border border-[#27272A] bg-[#111114]/90 p-5" tabindex="0">
-            <div class="mb-3 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <svg class="h-9 w-9 shrink-0 rounded-lg shadow-sm" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Adobe Lightroom">
-                  <rect width="36" height="36" rx="8" fill="#001E36"/>
-                  <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="7.25" stroke="#31A8FF" stroke-opacity="0.25" stroke-width="1.5"/>
-                  <text x="18" y="23.5" text-anchor="middle" fill="#31A8FF" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="16" font-weight="700" letter-spacing="-0.5">Lr</text>
-                </svg>
-                <span class="font-display text-sm font-semibold text-white">Adobe Lightroom</span>
-              </div>
-              <span class="skill-percent font-display text-xs font-bold text-[#CCFF00]" data-target="90">90%</span>
-            </div>
-            <div class="skill-bar-track h-2 w-full overflow-hidden rounded-full bg-[#18181B]">
-              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-level="90" style="--target-width: 90%;"></div>
-            </div>
-          </div>
-
-          <div class="skill-card rounded-2xl border border-[#27272A] bg-[#111114]/90 p-5" tabindex="0">
-            <div class="mb-3 flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <div class="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg">
-                  <img
-                    id="capcut-logo-custom"
-                    src=""
-                    alt="CapCut Logo"
-                    class="hidden h-9 w-9 rounded-lg object-contain"
-                  />
-                  <svg id="capcut-logo-fallback" class="h-9 w-9 shrink-0 rounded-lg shadow-sm" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CapCut">
-                    <rect width="100" height="100" rx="24" fill="#FFFFFF"/>
-                    <path
-                      d="M79 27L22 57.5V67C22 72.5228 26.4772 77 32 77H63C68.5228 77 73 72.5228 73 67V62.5L65 58V67C65 68.1046 64.1046 69 63 69H32C30.8954 69 30 68.1046 30 67V61.8L79 35.8V27Z"
-                      fill="#000000"
-                    />
-                    <path
-                      d="M79 73L22 42.5V33C22 27.4772 26.4772 23 32 23H63C68.5228 23 73 27.4772 73 33V37.5L65 42V33C65 31.8954 64.1046 31 63 31H32C30.8954 31 30 31.8954 30 33V38.2L79 64.2V73Z"
-                      fill="#000000"
-                    />
-                  </svg>
-                </div>
-                <span class="font-display text-sm font-semibold text-white">CapCut</span>
-              </div>
-              <span class="skill-percent font-display text-xs font-bold text-[#CCFF00]" data-target="95">95%</span>
-            </div>
-            <div class="skill-bar-track h-2 w-full overflow-hidden rounded-full bg-[#18181B]">
-              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-level="95" style="--target-width: 95%;"></div>
-            </div>
-          </div>
+          <div id="vault-expanded-grid" class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3"></div>
         </div>
       </div>
     </section>
@@ -1145,6 +1031,7 @@
             title: 'Neon Pulse Festival',
             category: 'Posters',
             year: '2026',
+            accent: '#CCFF00',
             image: '',
             description: 'High-contrast key visual and social media poster campaign for a live electronic music night.',
             tools: ['Ps', 'Ai'],
@@ -1153,6 +1040,7 @@
             title: 'Kochi Roasters Identity',
             category: 'Brand Identity',
             year: '2026',
+            accent: '#FF5500',
             image: '',
             description: 'Complete minimalist brand identity system, packaging direction, and launch graphics.',
             tools: ['Ai', 'Ps'],
@@ -1161,6 +1049,7 @@
             title: 'Apex Streetwear Reel',
             category: 'Video Edits',
             year: '2026',
+            accent: '#E11D48',
             image: '',
             description: 'Fast-paced 30-second launch reel featuring speed ramps, sound design, and bold title cards.',
             tools: ['Pr', 'Ae', 'CapCut'],
@@ -1169,6 +1058,7 @@
             title: 'Monochrome Editorial Series',
             category: 'Posters',
             year: '2026',
+            accent: '#2563EB',
             image: '',
             description: 'Minimalist typographic poster series exploring contrast, grid balance, and visual rhythm.',
             tools: ['Ps', 'Lr'],
@@ -1304,155 +1194,213 @@
       }
 
       function renderCategoriesAndWorks() {
-        const filtersEl = document.getElementById('category-filters');
-        if (filtersEl) {
-          filtersEl.innerHTML = state.categories
-            .map((cat) => {
-              const active = cat === activeCategory;
-              return `<button type="button" data-cat="${escapeHtml(cat)}" class="rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition ${
-                active
-                  ? 'bg-[#CCFF00] text-[#09090B]'
-                  : 'border border-[#27272A] bg-[#121215] text-[#A1A1AA] hover:border-[#CCFF00] hover:text-white'
-              }">${escapeHtml(cat)}</button>`;
-            })
-            .join('');
-
-          filtersEl.querySelectorAll('button[data-cat]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              activeCategory = btn.getAttribute('data-cat');
-              renderCategoriesAndWorks();
-            });
-          });
-        }
-
-        const gridEl = document.getElementById('works-grid');
-        if (!gridEl) return;
         const worksList =
           Array.isArray(state.works) && state.works.length > 0
             ? state.works
             : DEFAULT_STATE.works;
-        const filtered =
-          activeCategory === 'All'
-            ? worksList
-            : worksList.filter((w) => {
-                const cat = String(w.category || '').toLowerCase();
-                const active = String(activeCategory).toLowerCase();
-                if (active === 'posters') return cat.includes('poster') || cat.includes('manipulation');
-                if (active === 'video edits') return cat.includes('video') || cat.includes('reel');
-                return cat === active;
+
+        const bundles = [
+          {
+            id: 'posters',
+            index: '01',
+            title: 'POSTERS',
+            match: (w) => {
+              const cat = String(w.category || '').toLowerCase();
+              return cat.includes('poster') || cat.includes('manipulation');
+            },
+          },
+          {
+            id: 'brand-identity',
+            index: '02',
+            title: 'BRAND IDENTITY',
+            match: (w) => String(w.category || '').toLowerCase().includes('brand'),
+          },
+          {
+            id: 'reels-motion',
+            index: '03',
+            title: 'REELS & MOTION',
+            match: (w) => {
+              const cat = String(w.category || '').toLowerCase();
+              return cat.includes('video') || cat.includes('reel') || cat.includes('motion');
+            },
+          },
+        ];
+
+        const gridEl = document.getElementById('vault-bundles-grid');
+        const expandedView = document.getElementById('vault-expanded-view');
+        const expandedGrid = document.getElementById('vault-expanded-grid');
+        const expandedIndex = document.getElementById('vault-expanded-index');
+        const expandedTitle = document.getElementById('vault-expanded-title');
+        const expandedCount = document.getElementById('vault-expanded-count');
+        const quickTabs = document.getElementById('vault-quick-tabs');
+        const backBtn = document.getElementById('vault-back-btn');
+
+        const openBundle = (bundleId) => {
+          const bundle = bundles.find((b) => b.id === bundleId);
+          if (!bundle || !gridEl || !expandedView) return;
+          const items = worksList.filter(bundle.match);
+
+          gridEl.classList.add('hidden');
+          expandedView.classList.remove('hidden');
+          expandedView.classList.remove('vault-animate-in');
+          void expandedView.offsetWidth;
+          expandedView.classList.add('vault-animate-in');
+
+          if (expandedIndex) expandedIndex.textContent = bundle.index;
+          if (expandedTitle) expandedTitle.textContent = bundle.title;
+          if (expandedCount) {
+            const padded = String(items.length).padStart(2, '0');
+            expandedCount.textContent = `${padded} ${items.length === 1 ? 'ITEM' : 'ITEMS'}`;
+          }
+
+          if (quickTabs) {
+            quickTabs.innerHTML = bundles
+              .map((b) => {
+                const active = b.id === bundle.id;
+                return `<button type="button" data-vault-tab="${b.id}" class="rounded-full px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest transition ${
+                  active
+                    ? 'bg-[#CCFF00] text-[#09090B]'
+                    : 'border border-white/15 bg-[#121215] text-[#A1A1AA] hover:border-[#CCFF00] hover:text-white'
+                }">${b.index} ${b.title}</button>`;
+              })
+              .join('');
+
+            quickTabs.querySelectorAll('button[data-vault-tab]').forEach((btn) => {
+              btn.addEventListener('click', () => openBundle(btn.getAttribute('data-vault-tab')));
+            });
+          }
+
+          if (expandedGrid) {
+            if (!items.length) {
+              expandedGrid.innerHTML =
+                '<p class="col-span-full py-12 text-center font-mono text-xs uppercase tracking-widest text-[#A1A1AA]">No projects in this bundle yet.</p>';
+            } else {
+              expandedGrid.innerHTML = items
+                .map((w, idx) => {
+                  const toolsArr = Array.isArray(w.tools) && w.tools.length ? w.tools : ['Ps', 'Pr'];
+                  const imgSrc = w.image || FALLBACK_SVG;
+                  return `
+                    <article
+                      class="project-card group cursor-pointer"
+                      data-vault-item="${idx}"
+                      role="button"
+                      tabindex="0"
+                    >
+                      <div class="relative aspect-[4/3] w-full overflow-hidden rounded-[4px] border border-white/10 bg-[#0B0B0E]">
+                        <img
+                          src="${escapeHtml(imgSrc)}"
+                          alt="${escapeHtml(w.title || 'Project')}"
+                          class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                        />
+                      </div>
+                      <div class="mt-4 flex items-baseline justify-between gap-3">
+                        <h4 class="font-display text-lg font-bold text-white transition group-hover:text-[#CCFF00]">
+                          ${escapeHtml(w.title || 'Untitled Project')}
+                        </h4>
+                        <span class="shrink-0 font-mono text-[11px] uppercase tracking-widest text-[#A1A1AA]">
+                          ${escapeHtml(w.year || '2026')}
+                        </span>
+                      </div>
+                      <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]">
+                        ${escapeHtml(toolsArr.join(' · '))}
+                      </p>
+                    </article>`;
+                })
+                .join('');
+
+              expandedGrid.querySelectorAll('img').forEach((img) => {
+                img.onerror = function () {
+                  this.onerror = null;
+                  this.src = FALLBACK_SVG;
+                };
               });
 
-        gridEl.innerHTML = filtered
-          .map((w, idx) => {
-            const year = w.year || '2026';
-            return `
-              <article
-                data-work-idx="${idx}"
-                class="gallery-item project-card group cursor-pointer"
-              >
-                <div class="overflow-hidden rounded-[2px] aspect-[4/3]">
-                  <img
-                    src="${escapeHtml(w.image)}"
-                    alt="${escapeHtml(w.title)}"
-                    onerror="this.onerror=null;this.src='${FALLBACK_SVG}'"
-                    class="gallery-item-img h-full w-full object-cover"
-                  />
-                </div>
-                <div class="mt-3 flex items-baseline justify-between gap-3">
-                  <h3 class="gallery-item-title truncate font-display text-sm font-semibold tracking-tight text-white sm:text-base">
-                    ${escapeHtml(w.title)}
-                  </h3>
-                  <span class="shrink-0 text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA]">
-                    ${escapeHtml(w.category)} · ${escapeHtml(year)}
-                  </span>
-                </div>
-              </article>`;
-          })
-          .join('');
-
-        gridEl.querySelectorAll('.gallery-item').forEach((item) => {
-          const idx = Number(item.getAttribute('data-work-idx'));
-          item.addEventListener('click', () => {
-            openLightbox(filtered, idx);
-          });
-        });
-      }
-
-      function initCursorAndParallax() {
-        const supportsFinePointer =
-          window.matchMedia &&
-          window.matchMedia('(pointer: fine)').matches &&
-          window.matchMedia('(hover: hover)').matches;
-        if (!supportsFinePointer) return;
-
-        const dot = document.getElementById('cursor-dot');
-        const ring = document.getElementById('cursor-ring');
-        const spotlight = document.getElementById('cursor-spotlight');
-        const heroSection = document.getElementById('home');
-        const portfolioWord = document.getElementById('hero-portfolio-word');
-        const portraitImg = document.getElementById('hero-portrait-img');
-
-        let mouseX = window.innerWidth / 2;
-        let mouseY = window.innerHeight / 2;
-        let ringX = mouseX;
-        let ringY = mouseY;
-        let spotX = mouseX;
-        let spotY = mouseY;
-        let visible = false;
-
-        const setVisible = (show) => {
-          visible = show;
-          const op = show ? '1' : '0';
-          if (dot) dot.style.opacity = op;
-          if (ring) ring.style.opacity = op;
-          if (spotlight) spotlight.style.opacity = op;
+              expandedGrid.querySelectorAll('[data-vault-item]').forEach((card) => {
+                const idx = Number(card.getAttribute('data-vault-item'));
+                const open = () => openLightbox(items, idx);
+                card.addEventListener('click', open);
+                card.addEventListener('keydown', (e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    open();
+                  }
+                });
+              });
+            }
+          }
         };
 
-        document.addEventListener('mousemove', (e) => {
-          mouseX = e.clientX;
-          mouseY = e.clientY;
-          if (!visible) setVisible(true);
-          if (dot) {
-            dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-          }
-        });
-
-        document.addEventListener('mouseleave', () => setVisible(false));
-        document.addEventListener('mouseenter', () => setVisible(true));
-
-        document.addEventListener('mouseover', (e) => {
-          if (!ring || !e.target) return;
-          const interactive = e.target.closest('a, button, .project-card');
-          ring.classList.toggle('is-hover', Boolean(interactive));
-        });
-
-        function animateCursor() {
-          ringX += (mouseX - ringX) * 0.16;
-          ringY += (mouseY - ringY) * 0.16;
-          spotX += (mouseX - spotX) * 0.08;
-          spotY += (mouseY - spotY) * 0.08;
-
-          if (ring) {
-            ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-          }
-          if (spotlight) {
-            spotlight.style.transform = `translate3d(${spotX}px, ${spotY}px, 0) translate(-50%, -50%)`;
-          }
-          requestAnimationFrame(animateCursor);
+        if (backBtn && gridEl && expandedView) {
+          backBtn.onclick = () => {
+            expandedView.classList.add('hidden');
+            gridEl.classList.remove('hidden');
+            gridEl.classList.remove('vault-animate-in');
+            void gridEl.offsetWidth;
+            gridEl.classList.add('vault-animate-in');
+          };
         }
-        requestAnimationFrame(animateCursor);
 
-        if (heroSection && portfolioWord) {
-          heroSection.addEventListener('mousemove', (e) => {
-            const rect = heroSection.getBoundingClientRect();
-            const relX = (e.clientX - rect.left) / rect.width - 0.5;
-            const relY = (e.clientY - rect.top) / rect.height - 0.5;
+        if (gridEl) {
+          gridEl.classList.remove('hidden');
+          if (expandedView) expandedView.classList.add('hidden');
 
-            portfolioWord.style.transform = `translate3d(${(-relX * 22).toFixed(1)}px, ${(-relY * 12).toFixed(1)}px, 0)`;
+          gridEl.innerHTML = bundles
+            .map((b) => {
+              const items = worksList.filter(b.match);
+              const countLabel = `${String(items.length).padStart(2, '0')} ${items.length === 1 ? 'ITEM' : 'ITEMS'}`;
+              const peek1 = (items[0] && items[0].image) || FALLBACK_SVG;
+              const peek2 = (items[1] && items[1].image) || peek1;
+              const peek3 = (items[2] && items[2].image) || peek2;
+
+              return `
+                <button
+                  type="button"
+                  data-vault-bundle="${b.id}"
+                  class="vault-bundle-card project-card group flex min-h-[360px] flex-col justify-between p-7 text-left sm:min-h-[400px] sm:p-8"
+                >
+                  <div class="flex items-start justify-between">
+                    <span class="vault-bundle-index font-mono text-xs font-semibold tracking-[0.25em] text-[#A1A1AA] transition-colors">
+                      ${b.index}
+                    </span>
+                    <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">
+                      ${countLabel}
+                    </span>
+                  </div>
+
+                  <!-- Stacked Preview Peek -->
+                  <div class="relative mx-auto my-8 h-36 w-full max-w-[240px]">
+                    <div class="vault-peek-layer vault-peek-back absolute inset-x-4 top-0 h-full overflow-hidden rounded-[3px] border border-white/10 bg-[#121215] opacity-40">
+                      <img src="${escapeHtml(peek3)}" alt="" class="h-full w-full object-cover" />
+                    </div>
+                    <div class="vault-peek-layer vault-peek-mid absolute inset-x-2 top-2 h-full overflow-hidden rounded-[3px] border border-white/15 bg-[#121215] opacity-65">
+                      <img src="${escapeHtml(peek2)}" alt="" class="h-full w-full object-cover" />
+                    </div>
+                    <div class="vault-peek-layer vault-peek-front relative top-4 h-full w-full overflow-hidden rounded-[3px] border border-white/20 bg-[#121215] shadow-2xl">
+                      <img src="${escapeHtml(peek1)}" alt="" class="h-full w-full object-cover" />
+                    </div>
+                  </div>
+
+                  <div class="flex items-end justify-between border-t border-white/[0.08] pt-5">
+                    <h3 class="vault-bundle-title font-display text-2xl font-bold uppercase tracking-tight text-white transition-colors sm:text-[26px]">
+                      ${b.title}
+                    </h3>
+                    <span class="font-mono text-xs text-[#A1A1AA] transition group-hover:translate-x-1 group-hover:text-[#CCFF00]">
+                      OPEN →
+                    </span>
+                  </div>
+                </button>`;
+            })
+            .join('');
+
+          gridEl.querySelectorAll('img').forEach((img) => {
+            img.onerror = function () {
+              this.onerror = null;
+              this.src = FALLBACK_SVG;
+            };
           });
 
-          heroSection.addEventListener('mouseleave', () => {
-            portfolioWord.style.transform = 'translate3d(0px, 0px, 0)';
+          gridEl.querySelectorAll('button[data-vault-bundle]').forEach((btn) => {
+            btn.addEventListener('click', () => openBundle(btn.getAttribute('data-vault-bundle')));
           });
         }
       }
@@ -1602,6 +1550,77 @@
         }
         document.addEventListener('keydown', (e) => {
           if (e.key === 'Escape') closeLightbox();
+        });
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-4');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-4');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2400);
+      }
+
+      function saveState(toastMsg) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+        renderAll();
+        if (toastMsg) showToast(toastMsg);
+      }
+
+      function initCursorAndParallax() {
+        const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (!isFinePointer) return;
+
+        const dot = document.getElementById('cursor-dot');
+        const ring = document.getElementById('cursor-ring');
+        const spotlight = document.getElementById('cursor-spotlight');
+        if (!dot || !ring || !spotlight) return;
+
+        let mouseX = -999;
+        let mouseY = -999;
+        let ringX = -999;
+        let ringY = -999;
+        let rafId = null;
+
+        const animateRing = () => {
+          ringX += (mouseX - ringX) * 0.16;
+          ringY += (mouseY - ringY) * 0.16;
+          ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+          rafId = requestAnimationFrame(animateRing);
+        };
+
+        document.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          dot.style.opacity = '1';
+          ring.style.opacity = '1';
+          spotlight.style.opacity = '1';
+          dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+          spotlight.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+          if (!rafId) animateRing();
+        });
+
+        document.addEventListener('mouseleave', () => {
+          dot.style.opacity = '0';
+          ring.style.opacity = '0';
+          spotlight.style.opacity = '0';
+        });
+
+        document.addEventListener('mouseover', (e) => {
+          const target = e.target.closest('a, button, .project-card, .skill-card');
+          if (target) {
+            ring.classList.add('is-hover');
+          } else {
+            ring.classList.remove('is-hover');
+          }
         });
       }
 
