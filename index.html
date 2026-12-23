@@ -1564,6 +1564,36 @@
         if (navLogo) navLogo.addEventListener('click', handleTripleClick);
         if (footerLogo) footerLogo.addEventListener('click', handleTripleClick);
 
+        // Global triple-click fallback on empty canvas / header / footer areas
+        document.addEventListener('click', (e) => {
+          const target = e.target;
+          if (!target) return;
+          // Avoid interfering with interactive links, buttons, inputs, or open modals
+          if (
+            target.closest('a, input, textarea, select, label, #admin-login-modal, #admin-panel-modal, #lightbox-modal')
+          ) {
+            return;
+          }
+          if (
+            target.closest('#nav-brand-logo-btn, #footer-brand-logo-btn') ||
+            target === document.body ||
+            target.closest('header, footer, main, section')
+          ) {
+            if (target.closest('button') && !target.closest('#nav-brand-logo-btn, #footer-brand-logo-btn')) {
+              return;
+            }
+            handleTripleClick();
+          }
+        });
+
+        // Keyboard shortcut fallback: Ctrl+Shift+A (Windows/Linux) or Cmd+Shift+A (Mac)
+        document.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.shiftKey && String(e.key).toLowerCase() === 'a') {
+            e.preventDefault();
+            openAdmin();
+          }
+        });
+
         if (loginClose && loginModal) {
           loginClose.addEventListener('click', () => {
             loginModal.classList.add('hidden');
