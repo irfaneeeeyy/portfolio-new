@@ -444,6 +444,30 @@
     .vault-animate-in {
       animation: vaultFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+
+    /* 4-Column Poster Showcase Grid Cards */
+    .poster-card {
+      background: #111113;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .poster-card:hover {
+      border-color: #CCFF00;
+      box-shadow: 0 0 24px rgba(204, 255, 0, 0.16);
+      transform: translateY(-3px);
+    }
+
+    .poster-card-arrow {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+    }
+
+    .poster-card:hover .poster-card-arrow {
+      transform: rotate(12deg) scale(1.06);
+      background-color: #d4ff33;
+    }
   </style>
 </head>
 <body class="bg-[#09090B] text-white antialiased selection:bg-[#CCFF00] selection:text-[#09090B]">
@@ -596,48 +620,20 @@
     <!-- Selected Works Section -->
     <section id="works" class="relative z-10 overflow-hidden bg-transparent py-20 sm:py-24">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mb-12 flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-8 md:flex-row md:items-end">
+        <div class="mb-10 flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 md:flex-row md:items-end">
           <div>
             <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">Selected Works</p>
             <h2 class="font-display text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">
-              Editorial Vault
+              Poster Showcase
             </h2>
           </div>
-          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA]">
-            3 Curated Bundles · Select to Unfold
-          </p>
+
+          <!-- Category Filter Pills -->
+          <div id="works-filter-pills" class="flex flex-wrap items-center gap-2"></div>
         </div>
 
-        <!-- Collapsed State: 3 Architectural Bundles -->
-        <div id="vault-bundles-grid" class="grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-10"></div>
-
-        <!-- Expanded State: Bundle Stage -->
-        <div id="vault-expanded-view" class="hidden">
-          <div class="mb-8 flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-6 sm:flex-row sm:items-center">
-            <button
-              id="vault-back-btn"
-              type="button"
-              class="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-[#121215] px-5 py-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-white transition hover:border-[#CCFF00] hover:text-[#CCFF00]"
-            >
-              <span aria-hidden="true">←</span> All Bundles
-            </button>
-            <div id="vault-quick-tabs" class="flex flex-wrap items-center gap-2"></div>
-          </div>
-
-          <div class="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <div>
-              <span id="vault-expanded-index" class="font-mono text-xs font-semibold tracking-widest text-[#CCFF00]">01</span>
-              <h3 id="vault-expanded-title" class="mt-1 font-display text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">
-                POSTERS
-              </h3>
-            </div>
-            <span id="vault-expanded-count" class="font-mono text-xs uppercase tracking-[0.2em] text-[#A1A1AA]">
-              02 ITEMS
-            </span>
-          </div>
-
-          <div id="vault-expanded-grid" class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3"></div>
-        </div>
+        <!-- 4-Column Poster Showcase Grid -->
+        <div id="works-poster-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
       </div>
     </section>
 
@@ -1198,197 +1194,82 @@
           Array.isArray(state.works) && state.works.length > 0
             ? state.works
             : DEFAULT_STATE.works;
+        const categories =
+          Array.isArray(state.categories) && state.categories.length > 0
+            ? state.categories
+            : ['All', 'Posters', 'Brand Identity', 'Video Edits'];
 
-        const bundles = [
-          {
-            id: 'posters',
-            index: '01',
-            title: 'POSTERS',
-            match: (w) => {
-              const cat = String(w.category || '').toLowerCase();
-              return cat.includes('poster') || cat.includes('manipulation');
-            },
-          },
-          {
-            id: 'brand-identity',
-            index: '02',
-            title: 'BRAND IDENTITY',
-            match: (w) => String(w.category || '').toLowerCase().includes('brand'),
-          },
-          {
-            id: 'reels-motion',
-            index: '03',
-            title: 'REELS & MOTION',
-            match: (w) => {
-              const cat = String(w.category || '').toLowerCase();
-              return cat.includes('video') || cat.includes('reel') || cat.includes('motion');
-            },
-          },
-        ];
+        const filterEl = document.getElementById('works-filter-pills');
+        const gridEl = document.getElementById('works-poster-grid');
 
-        const gridEl = document.getElementById('vault-bundles-grid');
-        const expandedView = document.getElementById('vault-expanded-view');
-        const expandedGrid = document.getElementById('vault-expanded-grid');
-        const expandedIndex = document.getElementById('vault-expanded-index');
-        const expandedTitle = document.getElementById('vault-expanded-title');
-        const expandedCount = document.getElementById('vault-expanded-count');
-        const quickTabs = document.getElementById('vault-quick-tabs');
-        const backBtn = document.getElementById('vault-back-btn');
-
-        const openBundle = (bundleId) => {
-          const bundle = bundles.find((b) => b.id === bundleId);
-          if (!bundle || !gridEl || !expandedView) return;
-          const items = worksList.filter(bundle.match);
-
-          gridEl.classList.add('hidden');
-          expandedView.classList.remove('hidden');
-          expandedView.classList.remove('vault-animate-in');
-          void expandedView.offsetWidth;
-          expandedView.classList.add('vault-animate-in');
-
-          if (expandedIndex) expandedIndex.textContent = bundle.index;
-          if (expandedTitle) expandedTitle.textContent = bundle.title;
-          if (expandedCount) {
-            const padded = String(items.length).padStart(2, '0');
-            expandedCount.textContent = `${padded} ${items.length === 1 ? 'ITEM' : 'ITEMS'}`;
-          }
-
-          if (quickTabs) {
-            quickTabs.innerHTML = bundles
-              .map((b) => {
-                const active = b.id === bundle.id;
-                return `<button type="button" data-vault-tab="${b.id}" class="rounded-full px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest transition ${
-                  active
+        if (filterEl) {
+          filterEl.innerHTML = categories
+            .map((cat) => {
+              const isActive = cat === activeCategory;
+              return `<button
+                type="button"
+                data-filter-cat="${escapeHtml(cat)}"
+                class="rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition ${
+                  isActive
                     ? 'bg-[#CCFF00] text-[#09090B]'
                     : 'border border-white/15 bg-[#121215] text-[#A1A1AA] hover:border-[#CCFF00] hover:text-white'
-                }">${b.index} ${b.title}</button>`;
-              })
-              .join('');
+                }"
+              >${escapeHtml(cat)}</button>`;
+            })
+            .join('');
 
-            quickTabs.querySelectorAll('button[data-vault-tab]').forEach((btn) => {
-              btn.addEventListener('click', () => openBundle(btn.getAttribute('data-vault-tab')));
+          filterEl.querySelectorAll('button[data-filter-cat]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              activeCategory = btn.getAttribute('data-filter-cat') || 'All';
+              renderCategoriesAndWorks();
             });
-          }
-
-          if (expandedGrid) {
-            if (!items.length) {
-              expandedGrid.innerHTML =
-                '<p class="col-span-full py-12 text-center font-mono text-xs uppercase tracking-widest text-[#A1A1AA]">No projects in this bundle yet.</p>';
-            } else {
-              expandedGrid.innerHTML = items
-                .map((w, idx) => {
-                  const toolsArr = Array.isArray(w.tools) && w.tools.length ? w.tools : ['Ps', 'Pr'];
-                  const imgSrc = w.image || FALLBACK_SVG;
-                  return `
-                    <article
-                      class="project-card group cursor-pointer"
-                      data-vault-item="${idx}"
-                      role="button"
-                      tabindex="0"
-                    >
-                      <div class="relative aspect-[4/3] w-full overflow-hidden rounded-[4px] border border-white/10 bg-[#0B0B0E]">
-                        <img
-                          src="${escapeHtml(imgSrc)}"
-                          alt="${escapeHtml(w.title || 'Project')}"
-                          class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
-                        />
-                      </div>
-                      <div class="mt-4 flex items-baseline justify-between gap-3">
-                        <h4 class="font-display text-lg font-bold text-white transition group-hover:text-[#CCFF00]">
-                          ${escapeHtml(w.title || 'Untitled Project')}
-                        </h4>
-                        <span class="shrink-0 font-mono text-[11px] uppercase tracking-widest text-[#A1A1AA]">
-                          ${escapeHtml(w.year || '2026')}
-                        </span>
-                      </div>
-                      <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]">
-                        ${escapeHtml(toolsArr.join(' · '))}
-                      </p>
-                    </article>`;
-                })
-                .join('');
-
-              expandedGrid.querySelectorAll('img').forEach((img) => {
-                img.onerror = function () {
-                  this.onerror = null;
-                  this.src = FALLBACK_SVG;
-                };
-              });
-
-              expandedGrid.querySelectorAll('[data-vault-item]').forEach((card) => {
-                const idx = Number(card.getAttribute('data-vault-item'));
-                const open = () => openLightbox(items, idx);
-                card.addEventListener('click', open);
-                card.addEventListener('keydown', (e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    open();
-                  }
-                });
-              });
-            }
-          }
-        };
-
-        if (backBtn && gridEl && expandedView) {
-          backBtn.onclick = () => {
-            expandedView.classList.add('hidden');
-            gridEl.classList.remove('hidden');
-            gridEl.classList.remove('vault-animate-in');
-            void gridEl.offsetWidth;
-            gridEl.classList.add('vault-animate-in');
-          };
+          });
         }
 
+        const filtered =
+          activeCategory === 'All'
+            ? worksList
+            : worksList.filter(
+                (w) => String(w.category || '').toLowerCase() === activeCategory.toLowerCase()
+              );
+
         if (gridEl) {
-          gridEl.classList.remove('hidden');
-          if (expandedView) expandedView.classList.add('hidden');
+          if (!filtered.length) {
+            gridEl.innerHTML =
+              '<p class="col-span-full py-12 text-center font-mono text-xs uppercase tracking-widest text-[#A1A1AA]">No projects found in this category.</p>';
+            return;
+          }
 
-          gridEl.innerHTML = bundles
-            .map((b) => {
-              const items = worksList.filter(b.match);
-              const countLabel = `${String(items.length).padStart(2, '0')} ${items.length === 1 ? 'ITEM' : 'ITEMS'}`;
-              const peek1 = (items[0] && items[0].image) || FALLBACK_SVG;
-              const peek2 = (items[1] && items[1].image) || peek1;
-              const peek3 = (items[2] && items[2].image) || peek2;
-
+          gridEl.innerHTML = filtered
+            .map((w, idx) => {
+              const imgSrc = w.image || FALLBACK_SVG;
               return `
-                <button
-                  type="button"
-                  data-vault-bundle="${b.id}"
-                  class="vault-bundle-card project-card group flex min-h-[360px] flex-col justify-between p-7 text-left sm:min-h-[400px] sm:p-8"
+                <article
+                  class="poster-card project-card group flex cursor-pointer flex-col"
+                  data-poster-idx="${idx}"
+                  role="button"
+                  tabindex="0"
                 >
-                  <div class="flex items-start justify-between">
-                    <span class="vault-bundle-index font-mono text-xs font-semibold tracking-[0.25em] text-[#A1A1AA] transition-colors">
-                      ${b.index}
-                    </span>
-                    <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">
-                      ${countLabel}
-                    </span>
+                  <div class="relative aspect-[4/5] w-full overflow-hidden bg-[#0B0B0E]">
+                    <img
+                      src="${escapeHtml(imgSrc)}"
+                      alt="${escapeHtml(w.title || 'Project')}"
+                      class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                    />
+                    <span
+                      aria-hidden="true"
+                      class="poster-card-arrow absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#CCFF00] text-sm font-bold text-[#09090B] shadow-md"
+                    >↗</span>
                   </div>
-
-                  <!-- Stacked Preview Peek -->
-                  <div class="relative mx-auto my-8 h-36 w-full max-w-[240px]">
-                    <div class="vault-peek-layer vault-peek-back absolute inset-x-4 top-0 h-full overflow-hidden rounded-[3px] border border-white/10 bg-[#121215] opacity-40">
-                      <img src="${escapeHtml(peek3)}" alt="" class="h-full w-full object-cover" />
-                    </div>
-                    <div class="vault-peek-layer vault-peek-mid absolute inset-x-2 top-2 h-full overflow-hidden rounded-[3px] border border-white/15 bg-[#121215] opacity-65">
-                      <img src="${escapeHtml(peek2)}" alt="" class="h-full w-full object-cover" />
-                    </div>
-                    <div class="vault-peek-layer vault-peek-front relative top-4 h-full w-full overflow-hidden rounded-[3px] border border-white/20 bg-[#121215] shadow-2xl">
-                      <img src="${escapeHtml(peek1)}" alt="" class="h-full w-full object-cover" />
-                    </div>
-                  </div>
-
-                  <div class="flex items-end justify-between border-t border-white/[0.08] pt-5">
-                    <h3 class="vault-bundle-title font-display text-2xl font-bold uppercase tracking-tight text-white transition-colors sm:text-[26px]">
-                      ${b.title}
+                  <div class="flex flex-col items-start gap-2 p-4">
+                    <h3 class="font-display text-sm font-bold uppercase tracking-wide text-white transition group-hover:text-[#CCFF00]">
+                      ${escapeHtml(w.title || 'UNTITLED')}
                     </h3>
-                    <span class="font-mono text-xs text-[#A1A1AA] transition group-hover:translate-x-1 group-hover:text-[#CCFF00]">
-                      OPEN →
+                    <span class="inline-block rounded-full border border-white/10 bg-[#1A1A1F] px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-[#A1A1AA]">
+                      ${escapeHtml(w.category || 'Creative')}
                     </span>
                   </div>
-                </button>`;
+                </article>`;
             })
             .join('');
 
@@ -1399,8 +1280,16 @@
             };
           });
 
-          gridEl.querySelectorAll('button[data-vault-bundle]').forEach((btn) => {
-            btn.addEventListener('click', () => openBundle(btn.getAttribute('data-vault-bundle')));
+          gridEl.querySelectorAll('[data-poster-idx]').forEach((card) => {
+            const idx = Number(card.getAttribute('data-poster-idx'));
+            const open = () => openLightbox(filtered, idx);
+            card.addEventListener('click', open);
+            card.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                open();
+              }
+            });
           });
         }
       }
