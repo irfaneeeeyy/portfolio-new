@@ -24,7 +24,10 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%2309090B' stroke='%23CCFF00' stroke-opacity='0.65' stroke-width='2.5'/%3E%3Cg fill='%23CCFF00'%3E%3Cpolygon points='15,15 22,15 22,22'/%3E%3Cpolygon points='22,22 22,49 15,49 15,29'/%3E%3Cpolygon points='25,15 41,15 49,23 49,32 42,39 49,49 41,49 34,37 30,37 37,30 42,30 42,22 32,22'/%3E%3Cpolygon points='32,22 32,33 27,38 32,38 32,49 25,49 25,29'/%3E%3C/g%3E%3C/svg%3E"
   />
   <link rel="icon" type="image/png" href="/favicon.png" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="IRFAN.DESIGN" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -451,22 +454,87 @@
       border-radius: 16px;
       border: 1px solid rgba(255, 255, 255, 0.08);
       overflow: hidden;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .poster-card:hover {
       border-color: #CCFF00;
       box-shadow: 0 0 24px rgba(204, 255, 0, 0.16);
-      transform: translateY(-3px);
     }
 
     .poster-card-arrow {
+      transform: translateZ(18px);
+      will-change: transform;
       transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
     }
 
     .poster-card:hover .poster-card-arrow {
-      transform: rotate(12deg) scale(1.06);
+      transform: translateZ(18px) rotate(12deg) scale(1.06);
       background-color: #d4ff33;
+    }
+
+    /* Hardware-accelerated 3D Tilt & Specular Highlight Utilities */
+    #hero-portrait-wrapper {
+      perspective: 1000px;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .skill-card {
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        220px circle at var(--spec-x, 50%) var(--spec-y, 50%),
+        rgba(204, 255, 0, 0.14),
+        transparent 65%
+      );
+    }
+
+    .skill-card:hover::before {
+      opacity: 1;
+    }
+
+    @keyframes modal3DEnter {
+      from {
+        opacity: 0;
+        transform: perspective(1000px) rotateX(6deg) scale(0.96) translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: perspective(1000px) rotateX(0deg) scale(1) translateY(0);
+      }
+    }
+
+    #admin-panel-modal.flex > div,
+    #admin-login-modal.flex > div {
+      animation: modal3DEnter 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #hero-portrait-wrapper,
+      .poster-card,
+      .poster-card-arrow,
+      .skill-card,
+      #admin-panel-modal.flex > div,
+      #admin-login-modal.flex > div {
+        transform: none !important;
+        animation: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
@@ -1553,39 +1621,115 @@
         });
       }
 
+      function init3DTilt() {
+        const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!isFinePointer || prefersReduced) return;
+
+        // 1. Damped Hero Portrait Container 3D Tilt (max ±6deg)
+        const heroWrap = document.getElementById('hero-portrait-wrapper');
+        if (heroWrap) {
+          let targetX = 0;
+          let targetY = 0;
+          let currentX = 0;
+          let currentY = 0;
+          let rafId = null;
+
+          const updateHeroTilt = () => {
+            currentX += (targetX - currentX) * 0.08;
+            currentY += (targetY - currentY) * 0.08;
+            heroWrap.style.transform = `perspective(1000px) rotateX(${currentX.toFixed(2)}deg) rotateY(${currentY.toFixed(2)}deg)`;
+            if (Math.abs(targetX - currentX) > 0.01 || Math.abs(targetY - currentY) > 0.01) {
+              rafId = requestAnimationFrame(updateHeroTilt);
+            } else {
+              rafId = null;
+            }
+          };
+
+          document.addEventListener('mousemove', (e) => {
+            const nx = e.clientX / window.innerWidth - 0.5;
+            const ny = e.clientY / window.innerHeight - 0.5;
+            targetY = nx * 12; // max ±6deg
+            targetX = -ny * 12;
+            if (!rafId) rafId = requestAnimationFrame(updateHeroTilt);
+          });
+
+          document.addEventListener('mouseleave', () => {
+            targetX = 0;
+            targetY = 0;
+            if (!rafId) rafId = requestAnimationFrame(updateHeroTilt);
+          });
+        }
+
+        // 2. Works Cards (4-Column Grid) 3D Tilt (max ±4deg) via delegation
+        document.addEventListener('mousemove', (e) => {
+          const poster = e.target.closest('.poster-card');
+          if (poster) {
+            const rect = poster.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width - 0.5;
+            const py = (e.clientY - rect.top) / rect.height - 0.5;
+            poster.style.transform = `perspective(1000px) rotateX(${(-py * 8).toFixed(2)}deg) rotateY(${(px * 8).toFixed(2)}deg) translateY(-3px)`;
+          }
+
+          // 3. Software / Skill Cards 3D hover lift + specular radial highlight
+          const skill = e.target.closest('.skill-card');
+          if (skill) {
+            const rect = skill.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const px = x / rect.width - 0.5;
+            const py = y / rect.height - 0.5;
+            skill.style.setProperty('--spec-x', `${x.toFixed(1)}px`);
+            skill.style.setProperty('--spec-y', `${y.toFixed(1)}px`);
+            skill.style.transform = `perspective(800px) rotateX(${(-py * 7).toFixed(2)}deg) rotateY(${(px * 7).toFixed(2)}deg) translateY(-3px)`;
+          }
+        });
+
+        document.addEventListener('mouseout', (e) => {
+          const poster = e.target.closest('.poster-card');
+          if (poster && !poster.contains(e.relatedTarget)) {
+            poster.style.transform = '';
+          }
+          const skill = e.target.closest('.skill-card');
+          if (skill && !skill.contains(e.relatedTarget)) {
+            skill.style.transform = '';
+          }
+        });
+      }
+
       function initAdminTriggers() {
         const navLogo = document.getElementById('nav-brand-logo-btn');
         const footerLogo = document.getElementById('footer-brand-logo-btn');
         const loginModal = document.getElementById('admin-login-modal');
-        const loginClose = document.getElementById('admin-login-close-btn');
+        const loginCard = document.getElementById('admin-login-card');
         const loginForm = document.getElementById('admin-login-form');
         const passInput = document.getElementById('admin-passcode-input');
         const loginErr = document.getElementById('admin-login-error');
-        const loginCard = document.getElementById('admin-login-card');
+        const loginClose = document.getElementById('admin-login-close-btn');
         const panelModal = document.getElementById('admin-panel-modal');
-        const panelBody = document.getElementById('admin-panel-body');
         const panelClose = document.getElementById('admin-panel-close-btn');
+        const panelBody = document.getElementById('admin-panel-body');
         const logoutBtn = document.getElementById('admin-logout-btn');
         const resetBtn = document.getElementById('admin-reset-btn');
         const tabButtons = document.querySelectorAll('.admin-tab-btn');
 
-        const updateTabStyles = () => {
-          tabButtons.forEach((btn) => {
-            const isActive = btn.getAttribute('data-admin-tab') === activeAdminTab;
-            btn.className = isActive
-              ? 'admin-tab-btn rounded-full bg-[#CCFF00] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#09090B]'
-              : 'admin-tab-btn rounded-full border border-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] hover:border-[#CCFF00] hover:text-white';
-          });
-        };
+        const inputCls =
+          'w-full rounded-xl border border-white/10 bg-[#050505] px-4 py-2.5 text-sm text-white placeholder-[#A1A1AA]/50 focus:border-[#CCFF00] focus:outline-none';
+        const labelCls = 'mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]';
 
         const renderAdminTab = () => {
           if (!panelBody) return;
-          updateTabStyles();
 
-          const inputCls =
-            'w-full rounded-xl border border-white/10 bg-[#050505] px-3.5 py-2.5 text-sm text-white placeholder-[#A1A1AA]/50 focus:border-[#CCFF00] focus:outline-none';
-          const labelCls =
-            'mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A1A1AA]';
+          tabButtons.forEach((btn) => {
+            const tab = btn.getAttribute('data-admin-tab');
+            if (tab === activeAdminTab) {
+              btn.className =
+                'admin-tab-btn rounded-full bg-[#CCFF00] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#09090B]';
+            } else {
+              btn.className =
+                'admin-tab-btn rounded-full border border-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] hover:border-[#CCFF00] hover:text-white';
+            }
+          });
 
           if (activeAdminTab === 'profile') {
             const p = state.profile || DEFAULT_STATE.profile;
@@ -1593,7 +1737,7 @@
               <form id="admin-profile-form" class="space-y-5">
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label class="${labelCls}" for="adm-brand">Brand Name</label>
+                    <label class="${labelCls}" for="adm-brand">Brand Text</label>
                     <input id="adm-brand" type="text" class="${inputCls}" value="${escapeHtml(state.brand || 'IRFAN')}" />
                   </div>
                   <div>
@@ -1605,7 +1749,7 @@
                     <input id="adm-name1" type="text" class="${inputCls}" value="${escapeHtml(p.nameLine1 || '')}" />
                   </div>
                   <div>
-                    <label class="${labelCls}" for="adm-name2">Hero Name Line 2 (Accent)</label>
+                    <label class="${labelCls}" for="adm-name2">Hero Name Line 2</label>
                     <input id="adm-name2" type="text" class="${inputCls}" value="${escapeHtml(p.nameLine2 || '')}" />
                   </div>
                   <div>
@@ -1613,13 +1757,9 @@
                     <input id="adm-role" type="text" class="${inputCls}" value="${escapeHtml(p.heroRole || '')}" />
                   </div>
                   <div>
-                    <label class="${labelCls}" for="adm-display-name">About Display Name</label>
-                    <input id="adm-display-name" type="text" class="${inputCls}" value="${escapeHtml(p.displayName || '')}" />
+                    <label class="${labelCls}" for="adm-callout">Hero Callout</label>
+                    <input id="adm-callout" type="text" class="${inputCls}" value="${escapeHtml(p.heroCallout || '')}" />
                   </div>
-                </div>
-                <div>
-                  <label class="${labelCls}" for="adm-callout">Hero Callout</label>
-                  <input id="adm-callout" type="text" class="${inputCls}" value="${escapeHtml(p.heroCallout || '')}" />
                 </div>
                 <div>
                   <label class="${labelCls}" for="adm-hero-bio">Hero Bio</label>
@@ -1645,7 +1785,6 @@
                 state.profile.nameLine1 = document.getElementById('adm-name1').value.trim();
                 state.profile.nameLine2 = document.getElementById('adm-name2').value.trim();
                 state.profile.heroRole = document.getElementById('adm-role').value.trim();
-                state.profile.displayName = document.getElementById('adm-display-name').value.trim();
                 state.profile.heroCallout = document.getElementById('adm-callout').value.trim();
                 state.profile.heroBio = document.getElementById('adm-hero-bio').value.trim();
                 state.profile.aboutBio = document.getElementById('adm-about-bio').value.trim();
@@ -1912,6 +2051,7 @@
         initCursorAndParallax();
         initLightbox();
         initSkillCards();
+        init3DTilt();
         initAdminTriggers();
       }
 
