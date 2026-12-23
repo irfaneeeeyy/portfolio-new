@@ -376,65 +376,65 @@
       visibility: visible !important;
     }
 
-    /* Editorial Index Rows & Floating Hover Preview */
-    .editorial-row {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      transition: border-color 0.35s ease, background-color 0.35s ease;
+    /* Horizontal Cinema Strip (Hidden Scrollbar & Film Reel Mechanics) */
+    .cinema-strip {
+      display: flex;
+      gap: 32px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: grab;
+      padding-bottom: 8px;
     }
 
-    .editorial-row:hover,
-    .editorial-row.is-expanded {
-      border-bottom-color: rgba(204, 255, 0, 0.45);
+    .cinema-strip::-webkit-scrollbar {
+      display: none;
     }
 
-    .editorial-row-title {
-      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+    .cinema-strip.is-dragging {
+      cursor: grabbing;
+      scroll-snap-type: none;
+      scroll-behavior: auto;
+      user-select: none;
     }
 
-    .editorial-row:hover .editorial-row-title,
-    .editorial-row.is-expanded .editorial-row-title {
-      transform: translateX(14px);
-      color: #CCFF00;
+    .cinema-frame {
+      flex: 0 0 84vw;
+      max-width: 560px;
+      scroll-snap-align: center;
     }
 
-    .editorial-mobile-expand {
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-    }
-
-    .editorial-row.is-expanded .editorial-mobile-expand {
-      max-height: 460px;
-      opacity: 1;
-    }
-
-    #works-floating-preview {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 300px;
-      height: 210px;
-      pointer-events: none;
-      z-index: 45;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(204, 255, 0, 0.35);
-      background-color: #121215;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      opacity: 0;
-      transform: translate3d(-999px, -999px, 0) translate(-50%, -50%) scale(0.9);
-      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    #works-floating-preview.is-visible {
-      opacity: 1;
-    }
-
-    @media (hover: none), (pointer: coarse) {
-      #works-floating-preview {
-        display: none !important;
+    @media (min-width: 768px) {
+      .cinema-frame {
+        flex: 0 0 56vw;
+        max-width: 560px;
       }
+    }
+
+    @media (min-width: 1024px) {
+      .cinema-frame {
+        flex: 0 0 520px;
+        max-width: 560px;
+      }
+    }
+
+    .cinema-frame-img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cinema-frame:hover .cinema-frame-img {
+      transform: scale(1.03);
+    }
+
+    .cinema-frame-title {
+      transition: color 0.25s ease;
+    }
+
+    .cinema-frame:hover .cinema-frame-title {
+      color: #CCFF00;
     }
   </style>
 </head>
@@ -595,14 +595,32 @@
               Featured Projects
             </h2>
           </div>
-          <div id="category-filters" class="flex flex-wrap gap-2"></div>
+          <div class="flex flex-wrap items-center gap-4">
+            <div id="category-filters" class="flex flex-wrap gap-2"></div>
+            <div class="flex items-center gap-2 border-l border-white/[0.08] pl-4">
+              <button
+                id="cinema-prev-btn"
+                type="button"
+                aria-label="Previous project"
+                class="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.12] bg-transparent text-sm text-white/80 transition hover:border-[#CCFF00] hover:text-[#CCFF00]"
+              >
+                ←
+              </button>
+              <button
+                id="cinema-next-btn"
+                type="button"
+                aria-label="Next project"
+                class="flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.12] bg-transparent text-sm text-white/80 transition hover:border-[#CCFF00] hover:text-[#CCFF00]"
+              >
+                →
+              </button>
+            </div>
+          </div>
         </div>
-        <div id="works-grid" class="flex flex-col"></div>
       </div>
 
-      <!-- Desktop Floating Hover-Reveal Preview -->
-      <div id="works-floating-preview" aria-hidden="true">
-        <img id="works-floating-preview-img" src="" alt="" class="h-full w-full object-cover" />
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div id="works-grid" class="cinema-strip"></div>
       </div>
     </section>
 
@@ -1083,10 +1101,9 @@
           heroCallout: 'Turning visuals into high-impact stories.',
           profilePhoto: './profile.png',
           aboutPhoto: './profile.png',
-          capcutLogo: '',
+          displayName: 'MUHAMMED IRFAN',
           heroBio:
             'Crafting bold visuals, social media posters, brand identities, and dynamic video edits built to stop the scroll.',
-          displayName: 'MUHAMMED IRFAN',
           aboutBio:
             "I'm a Kerala-based Graphic Designer & Video Editor specializing in scroll-stopping social media posters, bold brand identities, and high-energy reel edits that help creators and brands stand out.",
           stats: [
@@ -1095,20 +1112,67 @@
             { value: '20+', label: 'Happy Clients' },
           ],
         },
+        categories: ['All', 'Posters', 'Brand Identity', 'Video Edits'],
         marquee: [
-          'POSTER DESIGN',
+          'GRAPHIC DESIGN',
+          'POSTER CAMPAIGNS',
           'BRAND IDENTITY',
           'REEL EDITING',
           'MOTION GRAPHICS',
           'PHOTO MANIPULATION',
         ],
-        categories: ['All', 'Posters', 'Brand Identity', 'Video Edits'],
-        toolkit: ['Photoshop', 'Illustrator', 'Premiere Pro', 'After Effects', 'CapCut'],
+        toolkit: ['Photoshop', 'Premiere Pro', 'After Effects', 'Illustrator', 'Lightroom', 'CapCut'],
         services: [
-          { title: 'Brand Identity', desc: 'Distinctive logos, color systems, and visual language built to scale.' },
-          { title: 'Custom Posters', desc: 'High-impact campaign and social media posters designed to convert.' },
-          { title: 'Social Media Visuals', desc: 'Consistent, scroll-stopping creative packs for Instagram and YouTube.' },
-          { title: 'Motion Assets', desc: 'Punchy reel edits, kinetic typography, and dynamic transition systems.' },
+          {
+            title: 'Poster Campaigns',
+            desc: 'High-impact social media posters, event flyers, and promotional visuals built to stop the scroll.',
+          },
+          {
+            title: 'Brand Identity',
+            desc: 'Cohesive logos, typography systems, and visual guidelines for modern creators and businesses.',
+          },
+          {
+            title: 'Video & Reel Editing',
+            desc: 'Dynamic short-form edits, rhythmic cuts, sound design, and color grading for high retention.',
+          },
+          {
+            title: 'Motion Graphics',
+            desc: 'Clean kinetic typography, logo reveals, and animated campaign assets tailored for digital feeds.',
+          },
+        ],
+        works: [
+          {
+            title: 'Neon Pulse Festival',
+            category: 'Posters',
+            year: '2026',
+            image: '',
+            description: 'High-contrast key visual and social media poster campaign for a live electronic music night.',
+            tools: ['Ps', 'Ai'],
+          },
+          {
+            title: 'Kochi Roasters Identity',
+            category: 'Brand Identity',
+            year: '2026',
+            image: '',
+            description: 'Complete minimalist brand identity system, packaging direction, and launch graphics.',
+            tools: ['Ai', 'Ps'],
+          },
+          {
+            title: 'Apex Streetwear Reel',
+            category: 'Video Edits',
+            year: '2026',
+            image: '',
+            description: 'Fast-paced 30-second launch reel featuring speed ramps, sound design, and bold title cards.',
+            tools: ['Pr', 'Ae', 'CapCut'],
+          },
+          {
+            title: 'Monochrome Editorial Series',
+            category: 'Posters',
+            year: '2026',
+            image: '',
+            description: 'Minimalist typographic poster series exploring contrast, grid balance, and visual rhythm.',
+            tools: ['Ps', 'Lr'],
+          },
         ],
         contact: {
           whatsapp: '919876543210',
@@ -1119,48 +1183,6 @@
           behanceUrl: 'https://behance.net',
           copyright: '© 2026 IRFAN.DESIGN — Crafted by Muhammed Irfan. All rights reserved.',
         },
-        works: [
-          {
-            id: 'w1',
-            title: 'ShopZone India Campaign',
-            category: 'Posters',
-            featured: true,
-            tools: ['Ps', 'Ai'],
-            aspect: 'aspect-[4/5]',
-            image: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=900&q=80',
-            description: 'High-conversion e-commerce promotional poster series crafted for seasonal sales.',
-          },
-          {
-            id: 'w2',
-            title: 'Royal Enfield Hunter 350',
-            category: 'Posters',
-            featured: false,
-            tools: ['Ps', 'Lr'],
-            aspect: 'aspect-[3/4]',
-            image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=80',
-            description: 'Atmospheric composite artwork with dramatic rim lighting and fiery orange color grading.',
-          },
-          {
-            id: 'w3',
-            title: 'Raw.Cutting Identity',
-            category: 'Brand Identity',
-            featured: false,
-            tools: ['Ai', 'Ps'],
-            aspect: 'aspect-square',
-            image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=900&q=80',
-            description: 'Complete minimalist dark-mode identity system and social branding toolkit.',
-          },
-          {
-            id: 'w4',
-            title: 'Navigator Moto Reel',
-            category: 'Video Edits',
-            featured: true,
-            tools: ['Pr', 'Ae', 'CapCut'],
-            aspect: 'aspect-[4/5]',
-            image: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=900&q=80',
-            description: 'Fast-paced automotive reel edit featuring speed ramps, SFX layering, and custom LUTs.',
-          },
-        ],
       };
 
       function loadState() {
@@ -1168,14 +1190,10 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
           const parsed = JSON.parse(raw);
-          const merged = Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
-          if (!Array.isArray(merged.works) || merged.works.length === 0) {
-            merged.works = JSON.parse(JSON.stringify(DEFAULT_STATE.works));
-          }
-          if (!Array.isArray(merged.categories) || merged.categories.length === 0) {
-            merged.categories = JSON.parse(JSON.stringify(DEFAULT_STATE.categories));
-          }
-          return merged;
+          return Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed, {
+            profile: Object.assign({}, DEFAULT_STATE.profile, parsed.profile || {}),
+            contact: Object.assign({}, DEFAULT_STATE.contact, parsed.contact || {}),
+          });
         } catch (err) {
           return JSON.parse(JSON.stringify(DEFAULT_STATE));
         }
@@ -1198,122 +1216,11 @@
           .replace(/'/g, '&#39;');
       }
 
-      function showToast(msg) {
-        const toast = document.getElementById('toast');
-        if (!toast) return;
-        toast.textContent = msg;
-        toast.classList.remove('opacity-0', 'translate-y-4');
-        clearTimeout(toast._t);
-        toast._t = setTimeout(() => {
-          toast.classList.add('opacity-0', 'translate-y-4');
-        }, 2400);
-      }
-
-      function saveState(msg) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {
-          showToast('Storage full — try a smaller image');
-        }
-        renderAll();
-        if (msg) showToast(msg);
-      }
-
-      function compressImageFile(file, maxDim, quality) {
-        return new Promise((resolve, reject) => {
-          if (!file || !file.type || !file.type.startsWith('image/')) {
-            reject(new Error('Please select a valid image file.'));
-            return;
-          }
-          const reader = new FileReader();
-          reader.onerror = () => reject(new Error('Failed to read image file.'));
-          reader.onload = (ev) => {
-            const img = new Image();
-            img.onerror = () => resolve(String(ev.target.result || ''));
-            img.onload = () => {
-              const limit = maxDim || 1000;
-              let w = img.naturalWidth || img.width;
-              let h = img.naturalHeight || img.height;
-              if (w > limit || h > limit) {
-                if (w >= h) {
-                  h = Math.round((h * limit) / w);
-                  w = limit;
-                } else {
-                  w = Math.round((w * limit) / h);
-                  h = limit;
-                }
-              }
-              const canvas = document.createElement('canvas');
-              canvas.width = w;
-              canvas.height = h;
-              const ctx = canvas.getContext('2d');
-              if (!ctx) {
-                resolve(String(ev.target.result || ''));
-                return;
-              }
-              ctx.clearRect(0, 0, w, h);
-              ctx.drawImage(img, 0, 0, w, h);
-              try {
-                const isTransparentType =
-                  file.type === 'image/png' || file.type === 'image/webp';
-                const outType = isTransparentType ? file.type : 'image/jpeg';
-                const outQuality = outType === 'image/png' ? undefined : quality || 0.78;
-                const compressed = canvas.toDataURL(outType, outQuality);
-                resolve(compressed);
-              } catch (err) {
-                resolve(String(ev.target.result || ''));
-              }
-            };
-            img.src = ev.target.result;
-          };
-          reader.readAsDataURL(file);
-        });
-      }
-
-      function setImgWithFallback(imgEl, src, placeholderEl) {
-        if (!imgEl) return;
-        const cleanSrc = String(src || '').trim();
-        const showPlaceholder = () => {
-          imgEl.classList.add('hidden');
-          if (placeholderEl) {
-            placeholderEl.classList.remove('hidden');
-            placeholderEl.classList.add('flex');
-          }
-        };
-        const showImage = () => {
-          imgEl.classList.remove('hidden');
-          if (placeholderEl) {
-            placeholderEl.classList.add('hidden');
-            placeholderEl.classList.remove('flex');
-          }
-        };
-
-        if (!cleanSrc) {
-          imgEl.removeAttribute('src');
-          showPlaceholder();
-          return;
-        }
-
-        imgEl.onerror = function () {
-          this.onerror = null;
-          if (placeholderEl) {
-            showPlaceholder();
-          } else {
-            this.src = FALLBACK_SVG;
-          }
-        };
-        imgEl.onload = function () {
-          showImage();
-        };
-        showImage();
-        imgEl.src = cleanSrc;
-      }
-
       function renderProfileAndHero() {
         const p = state.profile || DEFAULT_STATE.profile;
         const setText = (id, val) => {
           const el = document.getElementById(id);
-          if (el) el.textContent = val;
+          if (el && val != null) el.textContent = val;
         };
 
         setText('nav-brand-text', state.brand || 'IRFAN');
@@ -1327,21 +1234,10 @@
         setText('about-display-name', p.displayName);
         setText('about-bio', p.aboutBio);
 
-        setImgWithFallback(
-          document.getElementById('hero-portrait-img'),
-          p.profilePhoto || '',
-          document.getElementById('hero-portrait-placeholder')
-        );
-        setImgWithFallback(
-          document.getElementById('about-photo-img'),
-          p.aboutPhoto || '',
-          document.getElementById('about-photo-placeholder')
-        );
-
-        const stats = Array.isArray(p.stats) ? p.stats : DEFAULT_STATE.profile.stats;
-        const heroStatsStack = document.getElementById('hero-stats-stack');
-        if (heroStatsStack) {
-          heroStatsStack.innerHTML = stats
+        const stats = Array.isArray(p.stats) && p.stats.length ? p.stats : DEFAULT_STATE.profile.stats;
+        const heroStats = document.getElementById('hero-stats-stack');
+        if (heroStats) {
+          heroStats.innerHTML = stats
             .map(
               (s) => `
               <div>
@@ -1352,17 +1248,43 @@
             .join('');
         }
 
-        const aboutStatsGrid = document.getElementById('about-stats-grid');
-        if (aboutStatsGrid) {
-          aboutStatsGrid.innerHTML = stats
+        const aboutStats = document.getElementById('about-stats-grid');
+        if (aboutStats) {
+          aboutStats.innerHTML = stats
             .map(
               (s) => `
               <div>
                 <div class="font-display text-2xl font-bold text-[#CCFF00] sm:text-3xl">${escapeHtml(s.value)}</div>
-                <div class="mt-1 text-[11px] uppercase tracking-wider text-[#A1A1AA]">${escapeHtml(s.label)}</div>
+                <div class="mt-1 text-[10px] font-semibold uppercase tracking-widest text-[#A1A1AA]">${escapeHtml(s.label)}</div>
               </div>`
             )
             .join('');
+        }
+
+        const heroImg = document.getElementById('hero-portrait-img');
+        const heroPlaceholder = document.getElementById('hero-portrait-placeholder');
+        if (heroImg && p.profilePhoto) {
+          heroImg.onerror = () => {
+            heroImg.classList.add('hidden');
+            if (heroPlaceholder) {
+              heroPlaceholder.classList.remove('hidden');
+              heroPlaceholder.classList.add('flex');
+            }
+          };
+          heroImg.src = p.profilePhoto;
+        }
+
+        const aboutImg = document.getElementById('about-photo-img');
+        const aboutPlaceholder = document.getElementById('about-photo-placeholder');
+        if (aboutImg && p.aboutPhoto) {
+          aboutImg.onerror = () => {
+            aboutImg.classList.add('hidden');
+            if (aboutPlaceholder) {
+              aboutPlaceholder.classList.remove('hidden');
+              aboutPlaceholder.classList.add('flex');
+            }
+          };
+          aboutImg.src = p.aboutPhoto;
         }
       }
 
@@ -1422,139 +1344,37 @@
 
         gridEl.innerHTML = filtered
           .map((w, idx) => {
-            const num = String(idx + 1).padStart(2, '0');
             const year = w.year || '2026';
-            const toolsArr = Array.isArray(w.tools) && w.tools.length ? w.tools : ['Ps', 'Pr'];
             return `
-              <div
+              <article
                 data-work-idx="${idx}"
-                data-work-img="${escapeHtml(w.image)}"
-                class="editorial-row project-card group flex cursor-pointer flex-col py-7 sm:py-9"
+                class="gallery-item project-card group cursor-pointer"
               >
-                <div class="flex flex-wrap items-center justify-between gap-4">
-                  <div class="flex min-w-0 flex-1 items-baseline gap-5 sm:gap-8">
-                    <span class="font-display text-xs font-semibold tracking-widest text-[#A1A1AA]/70">${num}</span>
-                    <h3 class="editorial-row-title font-display text-2xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
-                      ${escapeHtml(w.title)}
-                    </h3>
-                  </div>
-                  <div class="flex shrink-0 items-center gap-6 pl-9 sm:gap-10 sm:pl-0">
-                    <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[#A1A1AA]">${escapeHtml(w.category)}</span>
-                    <span class="font-display text-xs font-semibold tracking-widest text-white/60">${escapeHtml(year)}</span>
-                  </div>
+                <div class="overflow-hidden rounded-[2px] aspect-[4/3]">
+                  <img
+                    src="${escapeHtml(w.image)}"
+                    alt="${escapeHtml(w.title)}"
+                    onerror="this.onerror=null;this.src='${FALLBACK_SVG}'"
+                    class="gallery-item-img h-full w-full object-cover"
+                  />
                 </div>
-
-                <!-- Mobile Tap-to-Expand Inline Preview -->
-                <div class="editorial-mobile-expand md:hidden">
-                  <div class="pt-5 pl-9">
-                    <div class="overflow-hidden rounded-xl border border-white/10 bg-[#121215]">
-                      <img
-                        src="${escapeHtml(w.image)}"
-                        alt="${escapeHtml(w.title)}"
-                        onerror="this.onerror=null;this.src='${FALLBACK_SVG}'"
-                        class="aspect-[16/10] w-full object-cover"
-                      />
-                    </div>
-                    <p class="mt-3 text-sm leading-relaxed text-[#A1A1AA]">${escapeHtml(w.description || '')}</p>
-                    <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
-                      <div class="flex flex-wrap gap-1.5">
-                        ${toolsArr
-                          .map(
-                            (t) =>
-                              `<span class="rounded border border-white/15 bg-[#121215] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/85">${escapeHtml(t)}</span>`
-                          )
-                          .join('')}
-                      </div>
-                      <button
-                        type="button"
-                        data-open-lb="${idx}"
-                        class="text-[11px] font-bold uppercase tracking-wider text-[#CCFF00]"
-                      >
-                        View Full Details ↗
-                      </button>
-                    </div>
-                  </div>
+                <div class="mt-3 flex items-baseline justify-between gap-3">
+                  <h3 class="gallery-item-title truncate font-display text-sm font-semibold tracking-tight text-white sm:text-base">
+                    ${escapeHtml(w.title)}
+                  </h3>
+                  <span class="shrink-0 text-[11px] font-medium uppercase tracking-wider text-[#A1A1AA]">
+                    ${escapeHtml(w.category)} · ${escapeHtml(year)}
+                  </span>
                 </div>
-              </div>`;
+              </article>`;
           })
           .join('');
 
-        const floatingPreview = document.getElementById('works-floating-preview');
-        const floatingImg = document.getElementById('works-floating-preview-img');
-        const isDesktopHover =
-          window.matchMedia &&
-          window.matchMedia('(hover: hover)').matches &&
-          window.matchMedia('(pointer: fine)').matches;
-
-        let targetX = -999;
-        let targetY = -999;
-        let curX = -999;
-        let curY = -999;
-        let previewActive = false;
-        let rafId = null;
-
-        function animateFloatingPreview() {
-          if (!floatingPreview) return;
-          curX += (targetX - curX) * 0.14;
-          curY += (targetY - curY) * 0.14;
-          const scale = previewActive ? 1 : 0.9;
-          floatingPreview.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale})`;
-          if (previewActive || Math.abs(targetX - curX) > 0.5 || Math.abs(targetY - curY) > 0.5) {
-            rafId = requestAnimationFrame(animateFloatingPreview);
-          } else {
-            rafId = null;
-          }
-        }
-
-        const rows = Array.from(gridEl.querySelectorAll('.editorial-row'));
-        rows.forEach((row) => {
-          const idx = Number(row.getAttribute('data-work-idx'));
-          const imgSrc = row.getAttribute('data-work-img') || FALLBACK_SVG;
-
-          row.addEventListener('click', (e) => {
-            if (e.target.closest('button[data-open-lb]')) {
-              e.stopPropagation();
-              openLightbox(filtered, idx);
-              return;
-            }
-            if (window.innerWidth < 768) {
-              const wasExpanded = row.classList.contains('is-expanded');
-              rows.forEach((r) => r.classList.remove('is-expanded'));
-              if (!wasExpanded) row.classList.add('is-expanded');
-            } else {
-              openLightbox(filtered, idx);
-            }
+        gridEl.querySelectorAll('.gallery-item').forEach((item) => {
+          const idx = Number(item.getAttribute('data-work-idx'));
+          item.addEventListener('click', () => {
+            openLightbox(filtered, idx);
           });
-
-          if (isDesktopHover && floatingPreview && floatingImg) {
-            row.addEventListener('mouseenter', (e) => {
-              floatingImg.onerror = function () {
-                this.onerror = null;
-                this.src = FALLBACK_SVG;
-              };
-              floatingImg.src = imgSrc;
-              previewActive = true;
-              floatingPreview.classList.add('is-visible');
-              targetX = e.clientX;
-              targetY = e.clientY;
-              if (curX < -500) {
-                curX = targetX;
-                curY = targetY;
-              }
-              if (!rafId) rafId = requestAnimationFrame(animateFloatingPreview);
-            });
-
-            row.addEventListener('mousemove', (e) => {
-              targetX = e.clientX;
-              targetY = e.clientY;
-              if (!rafId) rafId = requestAnimationFrame(animateFloatingPreview);
-            });
-
-            row.addEventListener('mouseleave', () => {
-              previewActive = false;
-              floatingPreview.classList.remove('is-visible');
-            });
-          }
         });
       }
 
