@@ -18,12 +18,12 @@
   <meta name="twitter:image" content="https://irfaneeeeyy.vercel.app/favicon.png" />
 
   <!-- Favicon & Mobile Home Screen Icons -->
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='%2309090B' stroke='%23CCFF00' stroke-opacity='0.65' stroke-width='2.5'/%3E%3Cg fill='%23CCFF00'%3E%3Cpolygon points='15,15 22,15 22,22'/%3E%3Cpolygon points='22,22 22,49 15,49 15,29'/%3E%3Cpolygon points='25,15 41,15 49,23 49,32 42,39 49,49 41,49 34,37 30,37 37,30 42,30 42,22 32,22'/%3E%3Cpolygon points='32,22 32,33 27,38 32,38 32,49 25,49 25,29'/%3E%3C/g%3E%3C/svg%3E"
-  />
-  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=6" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PORTFOLIO" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -49,6 +49,7 @@
             fiery: '#CCFF00',
             ember: '#D4FF33',
             muted: '#A1A1AA',
+            ink: '#F4F4F5',
           },
           fontFamily: {
             sans: ['Inter', 'sans-serif'],
@@ -56,7 +57,7 @@
             script: ['Playfair Display', 'serif'],
           },
           boxShadow: {
-            'fiery-glow': '0 0 28px rgba(204, 255, 0, 0.25)',
+            'fiery-glow': '0 0 18px rgba(204, 255, 0, 0.14)',
           },
         },
       },
@@ -67,9 +68,14 @@
     html,
     body {
       background-color: #09090B;
-      color: #ffffff;
+      color: #F4F4F5;
       font-family: 'Inter', sans-serif;
+      line-height: 1.6;
       overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      letter-spacing: -0.03em;
     }
 
     svg {
@@ -244,7 +250,68 @@
     .magnetic-cta:hover {
       transform: translateY(-2px);
       border-color: #CCFF00;
-      box-shadow: 0 8px 28px rgba(204, 255, 0, 0.25);
+      box-shadow: 0 6px 20px rgba(204, 255, 0, 0.14);
+    }
+
+    /* Global Full-Page Architectural Grid & Subtle Studio Ambient Depth */
+    #architectural-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-color: #09090B;
+      background-image:
+        radial-gradient(circle at 15% 18%, rgba(255, 255, 255, 0.025) 0%, transparent 45%),
+        radial-gradient(circle at 85% 50%, rgba(204, 255, 0, 0.022) 0%, transparent 42%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+    }
+
+    /* Outlined Editorial Marquee Divider */
+    .cta-stroke-text {
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.18);
+      color: transparent;
+      transition: color 0.35s ease, -webkit-text-stroke-color 0.35s ease;
+    }
+
+    .marquee-wrapper:hover .cta-stroke-text {
+      color: #CCFF00;
+      -webkit-text-stroke-color: #CCFF00;
+    }
+
+    /* Clean bottom-fading gradient text for Hero PORTFOLIO headline */
+    #hero-portfolio-word {
+      position: relative;
+      z-index: 1;
+      margin-top: 12px;
+      margin-bottom: -25px;
+      background-color: transparent !important;
+      background-image: linear-gradient(to bottom, #F4F4F5 30%, rgba(244, 244, 245, 0.06) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    @media (min-width: 768px) {
+      #hero-portfolio-word {
+        margin-top: 20px;
+        margin-bottom: -55px;
+      }
+    }
+
+    /* Animated Skill Progress Bars */
+    .skill-card {
+      position: relative;
+      cursor: pointer;
+      border-color: rgba(255, 255, 255, 0.08);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .skill-card:hover,
+    .skill-card.active {
+      border-color: rgba(204, 255, 0, 0.55);
+      box-shadow: 0 0 14px rgba(204, 255, 0, 0.08);
     }
 
     /* Global Full-Page Architectural Grid & Ambient Cyber Lime Glows */
@@ -460,8 +527,8 @@
     }
 
     .poster-card:hover {
-      border-color: #CCFF00;
-      box-shadow: 0 0 24px rgba(204, 255, 0, 0.16);
+      border-color: rgba(204, 255, 0, 0.55);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
 
     .poster-card-arrow {
@@ -686,12 +753,12 @@
     </div>
 
     <!-- Selected Works Section -->
-    <section id="works" class="relative z-10 overflow-hidden bg-transparent py-20 sm:py-24">
+    <section id="works" class="relative z-10 overflow-hidden bg-transparent py-24 sm:py-28">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mb-10 flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 md:flex-row md:items-end">
+        <div class="mb-12 flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 md:flex-row md:items-end">
           <div>
-            <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">Selected Works</p>
-            <h2 class="font-display text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">
+            <p class="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#A1A1AA]">Selected Works</p>
+            <h2 class="font-display text-3xl font-bold uppercase tracking-[-0.03em] text-[#F4F4F5] sm:text-4xl">
               Poster Showcase
             </h2>
           </div>
@@ -701,12 +768,12 @@
         </div>
 
         <!-- 4-Column Poster Showcase Grid -->
-        <div id="works-poster-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
+        <div id="works-poster-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
       </div>
     </section>
 
     <!-- Profile & About Section -->
-    <section id="about" class="border-t border-[#27272A] bg-[#0B0B0E] py-20">
+    <section id="about" class="border-t border-white/[0.08] bg-[#0B0B0E] py-24 sm:py-28">
       <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div class="lg:col-span-5">
           <div class="relative mx-auto aspect-[4/5] max-w-sm overflow-hidden rounded-3xl border border-[#27272A] bg-[#121215] p-2">
@@ -775,20 +842,20 @@
     </section>
 
     <!-- Services Section -->
-    <section id="services" class="border-t border-[#27272A] py-20">
+    <section id="services" class="border-t border-white/[0.08] py-24 sm:py-28">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mb-12">
-          <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">Capabilities</p>
-          <h2 class="font-display text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">
+          <p class="mb-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#A1A1AA]">Capabilities</p>
+          <h2 class="font-display text-3xl font-bold uppercase tracking-[-0.03em] text-[#F4F4F5] sm:text-4xl">
             Creative Services
           </h2>
         </div>
-        <div id="services-grid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
+        <div id="services-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
       </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="relative z-10 border-t border-[#27272A] bg-[#0B0B0E]/80 py-24 backdrop-blur-[2px]">
+    <section id="contact" class="relative z-10 border-t border-white/[0.08] bg-[#0B0B0E]/80 py-28 backdrop-blur-[2px]">
       <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
         <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#27272A] bg-[#121215]/90 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-white">
           <span class="relative flex h-2 w-2">
@@ -1359,12 +1426,17 @@
                     >↗</span>
                   </div>
                   <div class="flex flex-col items-start gap-2 p-4">
-                    <h3 class="font-display text-sm font-bold uppercase tracking-wide text-white transition group-hover:text-[#CCFF00]">
+                    <h3 class="font-display text-sm font-bold uppercase tracking-wide text-[#F4F4F5] transition group-hover:text-[#CCFF00]">
                       ${escapeHtml(w.title || 'UNTITLED')}
                     </h3>
-                    <span class="inline-block rounded-full border border-white/10 bg-[#1A1A1F] px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-[#A1A1AA]">
-                      ${escapeHtml(w.category || 'Creative')}
-                    </span>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="inline-block rounded-full border border-white/[0.08] bg-[#18181B] px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.12em] text-[#A1A1AA]">
+                        ${escapeHtml(w.category || 'Creative')}
+                      </span>
+                      <span class="text-[10px] font-medium tracking-[0.12em] text-[#71717A]">
+                        ${escapeHtml(w.year || '2026')}
+                      </span>
+                    </div>
                   </div>
                 </article>`;
             })
