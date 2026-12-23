@@ -375,6 +375,67 @@
       opacity: 1 !important;
       visibility: visible !important;
     }
+
+    /* Editorial Index Rows & Floating Hover Preview */
+    .editorial-row {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.35s ease, background-color 0.35s ease;
+    }
+
+    .editorial-row:hover,
+    .editorial-row.is-expanded {
+      border-bottom-color: rgba(204, 255, 0, 0.45);
+    }
+
+    .editorial-row-title {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+    }
+
+    .editorial-row:hover .editorial-row-title,
+    .editorial-row.is-expanded .editorial-row-title {
+      transform: translateX(14px);
+      color: #CCFF00;
+    }
+
+    .editorial-mobile-expand {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .editorial-row.is-expanded .editorial-mobile-expand {
+      max-height: 460px;
+      opacity: 1;
+    }
+
+    #works-floating-preview {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 300px;
+      height: 210px;
+      pointer-events: none;
+      z-index: 45;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(204, 255, 0, 0.35);
+      background-color: #121215;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      transform: translate3d(-999px, -999px, 0) translate(-50%, -50%) scale(0.9);
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #works-floating-preview.is-visible {
+      opacity: 1;
+    }
+
+    @media (hover: none), (pointer: coarse) {
+      #works-floating-preview {
+        display: none !important;
+      }
+    }
   </style>
 </head>
 <body class="bg-[#09090B] text-white antialiased selection:bg-[#CCFF00] selection:text-[#09090B]">
@@ -409,10 +470,10 @@
 
   <main class="relative z-10">
     <!-- Hero Section -->
-    <section id="home" class="relative min-h-[92vh] border-b border-[#27272A] bg-transparent pb-0 pt-8 sm:pt-12" style="overflow-x: clip;">
+    <section id="home" class="relative min-h-[92vh] border-b border-[#27272A] bg-transparent pb-0 pt-4 sm:pt-6" style="overflow-x: clip;">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <!-- Top Micro-Header Row -->
-        <div class="mb-8 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">
+        <div class="mb-4 flex items-center justify-between border-b border-white/[0.08] pb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">
           <div>
             <span class="text-white">GRAPHIC DESIGNER</span>
             <span class="mx-2 text-[#CCFF00]">/</span>
@@ -527,7 +588,7 @@
     <!-- Selected Works Section -->
     <section id="works" class="relative z-10 bg-transparent py-20">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div class="mb-10 flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 md:flex-row md:items-end">
           <div>
             <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">Selected Works</p>
             <h2 class="font-display text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">
@@ -536,7 +597,12 @@
           </div>
           <div id="category-filters" class="flex flex-wrap gap-2"></div>
         </div>
-        <div id="works-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+        <div id="works-grid" class="flex flex-col"></div>
+      </div>
+
+      <!-- Desktop Floating Hover-Reveal Preview -->
+      <div id="works-floating-preview" aria-hidden="true">
+        <img id="works-floating-preview-img" src="" alt="" class="h-full w-full object-cover" />
       </div>
     </section>
 
@@ -896,23 +962,36 @@
 
   <!-- Lightbox Modal -->
   <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4 backdrop-blur-md">
-    <div class="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-white/10 bg-[#0E0E0E] shadow-2xl">
-      <button id="lightbox-close-btn" type="button" aria-label="Close" class="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#050505]/80 text-white transition hover:border-[#FF5500] hover:text-[#FF5500]">
+    <div class="relative w-full max-w-4xl overflow-hidden rounded-3xl border border-[#27272A] bg-[#09090B] shadow-2xl">
+      <button id="lightbox-close-btn" type="button" aria-label="Close" class="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-[#27272A] bg-[#09090B]/90 text-white transition hover:border-[#CCFF00] hover:text-[#CCFF00]">
         ✕
       </button>
       <div class="grid grid-cols-1 md:grid-cols-12">
-        <div class="relative aspect-[4/3] bg-[#050505] md:col-span-7 md:aspect-auto md:min-h-[420px]">
+        <div class="relative aspect-[4/3] bg-[#121215] md:col-span-7 md:aspect-auto md:min-h-[440px]">
           <img id="lightbox-img" src="" alt="" class="h-full w-full object-cover" />
         </div>
-        <div class="flex flex-col justify-between p-6 md:col-span-5">
-          <div>
-            <span id="lightbox-category" class="inline-block rounded-full bg-[#FF5500]/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-[#FF5500]"></span>
-            <h3 id="lightbox-title" class="mt-3 font-display text-2xl font-bold text-white"></h3>
-            <p id="lightbox-desc" class="mt-3 text-sm leading-relaxed text-[#A1A1AA]"></p>
+        <div class="flex flex-col justify-between p-6 sm:p-7 md:col-span-5">
+          <div class="space-y-4">
+            <span id="lightbox-category" class="inline-block rounded-full border border-[#CCFF00]/30 bg-[#CCFF00]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-[#CCFF00]"></span>
+            <h3 id="lightbox-title" class="font-display text-2xl font-bold leading-tight text-white"></h3>
+            <p id="lightbox-desc" class="text-sm leading-relaxed text-[#A1A1AA]"></p>
+            <div id="lightbox-tools-wrap" class="pt-1">
+              <p class="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">Tools Used</p>
+              <div id="lightbox-tools" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <a
+              id="lightbox-whatsapp-btn"
+              href="https://wa.me/919876543210"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#CCFF00] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#09090B] shadow-fiery-glow transition hover:bg-[#d4ff33]"
+            >
+              Inquire on WhatsApp <span aria-hidden="true">→</span>
+            </a>
           </div>
-          <div class="mt-8 flex items-center justify-between border-t border-white/10 pt-4">
-            <button id="lightbox-prev-btn" type="button" class="rounded-full border border-white/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:border-[#FF5500]">← Prev</button>
-            <button id="lightbox-next-btn" type="button" class="rounded-full border border-white/15 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:border-[#FF5500]">Next →</button>
+          <div class="mt-6 flex items-center justify-between border-t border-[#27272A] pt-4">
+            <button id="lightbox-prev-btn" type="button" class="rounded-full border border-[#27272A] px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:border-[#CCFF00] hover:text-[#CCFF00]">← Prev</button>
+            <button id="lightbox-next-btn" type="button" class="rounded-full border border-[#27272A] px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:border-[#CCFF00] hover:text-[#CCFF00]">Next →</button>
           </div>
         </div>
       </div>
@@ -1023,7 +1102,7 @@
           'MOTION GRAPHICS',
           'PHOTO MANIPULATION',
         ],
-        categories: ['All', 'Poster Design', 'Brand Identity', 'Reels & Video', 'Photo Manipulation'],
+        categories: ['All', 'Posters', 'Brand Identity', 'Video Edits'],
         toolkit: ['Photoshop', 'Illustrator', 'Premiere Pro', 'After Effects', 'CapCut'],
         services: [
           { title: 'Brand Identity', desc: 'Distinctive logos, color systems, and visual language built to scale.' },
@@ -1044,7 +1123,9 @@
           {
             id: 'w1',
             title: 'ShopZone India Campaign',
-            category: 'Poster Design',
+            category: 'Posters',
+            featured: true,
+            tools: ['Ps', 'Ai'],
             aspect: 'aspect-[4/5]',
             image: 'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=900&q=80',
             description: 'High-conversion e-commerce promotional poster series crafted for seasonal sales.',
@@ -1052,7 +1133,9 @@
           {
             id: 'w2',
             title: 'Royal Enfield Hunter 350',
-            category: 'Photo Manipulation',
+            category: 'Posters',
+            featured: false,
+            tools: ['Ps', 'Lr'],
             aspect: 'aspect-[3/4]',
             image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=900&q=80',
             description: 'Atmospheric composite artwork with dramatic rim lighting and fiery orange color grading.',
@@ -1061,6 +1144,8 @@
             id: 'w3',
             title: 'Raw.Cutting Identity',
             category: 'Brand Identity',
+            featured: false,
+            tools: ['Ai', 'Ps'],
             aspect: 'aspect-square',
             image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=900&q=80',
             description: 'Complete minimalist dark-mode identity system and social branding toolkit.',
@@ -1068,7 +1153,9 @@
           {
             id: 'w4',
             title: 'Navigator Moto Reel',
-            category: 'Reels & Video',
+            category: 'Video Edits',
+            featured: true,
+            tools: ['Pr', 'Ae', 'CapCut'],
             aspect: 'aspect-[4/5]',
             image: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=900&q=80',
             description: 'Fast-paced automotive reel edit featuring speed ramps, SFX layering, and custom LUTs.',
@@ -1325,828 +1412,148 @@
         const filtered =
           activeCategory === 'All'
             ? worksList
-            : worksList.filter((w) => w.category === activeCategory);
+            : worksList.filter((w) => {
+                const cat = String(w.category || '').toLowerCase();
+                const active = String(activeCategory).toLowerCase();
+                if (active === 'posters') return cat.includes('poster') || cat.includes('manipulation');
+                if (active === 'video edits') return cat.includes('video') || cat.includes('reel');
+                return cat === active;
+              });
 
         gridEl.innerHTML = filtered
           .map((w, idx) => {
+            const num = String(idx + 1).padStart(2, '0');
+            const year = w.year || '2026';
+            const toolsArr = Array.isArray(w.tools) && w.tools.length ? w.tools : ['Ps', 'Pr'];
             return `
-              <button
-                type="button"
+              <div
                 data-work-idx="${idx}"
-                class="project-card group flex flex-col overflow-hidden rounded-2xl border border-[#27272A] bg-[#111114] text-left opacity-100 visible transition hover:-translate-y-1 hover:border-[#CCFF00] hover:shadow-fiery-glow"
+                data-work-img="${escapeHtml(w.image)}"
+                class="editorial-row project-card group flex cursor-pointer flex-col py-7 sm:py-9"
               >
-                <div class="aspect-[16/10] w-full overflow-hidden bg-[#09090B]">
-                  <img
-                    src="${escapeHtml(w.image)}"
-                    alt="${escapeHtml(w.title)}"
-                    onerror="this.onerror=null;this.src='${FALLBACK_SVG}'"
-                    class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div class="flex flex-1 flex-col justify-between p-5">
-                  <div>
-                    <span class="text-[10px] font-semibold uppercase tracking-widest text-[#CCFF00]">${escapeHtml(w.category)}</span>
-                    <h3 class="mt-1 font-display text-lg font-bold text-white">${escapeHtml(w.title)}</h3>
-                    <p class="mt-1.5 line-clamp-1 text-xs text-[#A1A1AA]">${escapeHtml(w.description || '')}</p>
+                <div class="flex flex-wrap items-center justify-between gap-4">
+                  <div class="flex min-w-0 flex-1 items-baseline gap-5 sm:gap-8">
+                    <span class="font-display text-xs font-semibold tracking-widest text-[#A1A1AA]/70">${num}</span>
+                    <h3 class="editorial-row-title font-display text-2xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+                      ${escapeHtml(w.title)}
+                    </h3>
                   </div>
-                  <div class="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#CCFF00]">
-                    View Project <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+                  <div class="flex shrink-0 items-center gap-6 pl-9 sm:gap-10 sm:pl-0">
+                    <span class="text-xs font-semibold uppercase tracking-[0.18em] text-[#A1A1AA]">${escapeHtml(w.category)}</span>
+                    <span class="font-display text-xs font-semibold tracking-widest text-white/60">${escapeHtml(year)}</span>
                   </div>
                 </div>
-              </button>`;
+
+                <!-- Mobile Tap-to-Expand Inline Preview -->
+                <div class="editorial-mobile-expand md:hidden">
+                  <div class="pt-5 pl-9">
+                    <div class="overflow-hidden rounded-xl border border-white/10 bg-[#121215]">
+                      <img
+                        src="${escapeHtml(w.image)}"
+                        alt="${escapeHtml(w.title)}"
+                        onerror="this.onerror=null;this.src='${FALLBACK_SVG}'"
+                        class="aspect-[16/10] w-full object-cover"
+                      />
+                    </div>
+                    <p class="mt-3 text-sm leading-relaxed text-[#A1A1AA]">${escapeHtml(w.description || '')}</p>
+                    <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+                      <div class="flex flex-wrap gap-1.5">
+                        ${toolsArr
+                          .map(
+                            (t) =>
+                              `<span class="rounded border border-white/15 bg-[#121215] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white/85">${escapeHtml(t)}</span>`
+                          )
+                          .join('')}
+                      </div>
+                      <button
+                        type="button"
+                        data-open-lb="${idx}"
+                        class="text-[11px] font-bold uppercase tracking-wider text-[#CCFF00]"
+                      >
+                        View Full Details ↗
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>`;
           })
           .join('');
 
-        gridEl.querySelectorAll('button[data-work-idx]').forEach((card) => {
-          card.addEventListener('click', () => {
-            const idx = Number(card.getAttribute('data-work-idx'));
-            openLightbox(filtered, idx);
-          });
-        });
-      }
+        const floatingPreview = document.getElementById('works-floating-preview');
+        const floatingImg = document.getElementById('works-floating-preview-img');
+        const isDesktopHover =
+          window.matchMedia &&
+          window.matchMedia('(hover: hover)').matches &&
+          window.matchMedia('(pointer: fine)').matches;
 
-      function renderToolkitAndServices() {
-        const toolkitEl = document.getElementById('toolkit-badges');
-        if (toolkitEl) {
-          toolkitEl.innerHTML = state.toolkit
-            .map(
-              (tool) =>
-                `<span class="rounded-full border border-white/10 bg-[#0E0E0E] px-3.5 py-1.5 text-xs font-medium text-white">${escapeHtml(tool)}</span>`
-            )
-            .join('');
+        let targetX = -999;
+        let targetY = -999;
+        let curX = -999;
+        let curY = -999;
+        let previewActive = false;
+        let rafId = null;
+
+        function animateFloatingPreview() {
+          if (!floatingPreview) return;
+          curX += (targetX - curX) * 0.14;
+          curY += (targetY - curY) * 0.14;
+          const scale = previewActive ? 1 : 0.9;
+          floatingPreview.style.transform = `translate3d(${curX.toFixed(1)}px, ${curY.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale})`;
+          if (previewActive || Math.abs(targetX - curX) > 0.5 || Math.abs(targetY - curY) > 0.5) {
+            rafId = requestAnimationFrame(animateFloatingPreview);
+          } else {
+            rafId = null;
+          }
         }
 
-        const servicesEl = document.getElementById('services-grid');
-        if (servicesEl) {
-          servicesEl.innerHTML = state.services
-            .map(
-              (s, i) => `
-              <div class="rounded-2xl border border-[#27272A] bg-[#121215] p-6 transition hover:border-[#CCFF00]/60">
-                <span class="font-display text-xs font-bold text-[#CCFF00]">0${i + 1}</span>
-                <h3 class="mt-3 font-display text-lg font-bold text-white">${escapeHtml(s.title)}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-[#A1A1AA]">${escapeHtml(s.desc)}</p>
-              </div>`
-            )
-            .join('');
-        }
-      }
+        const rows = Array.from(gridEl.querySelectorAll('.editorial-row'));
+        rows.forEach((row) => {
+          const idx = Number(row.getAttribute('data-work-idx'));
+          const imgSrc = row.getAttribute('data-work-img') || FALLBACK_SVG;
 
-      function renderContact() {
-        const c = state.contact || DEFAULT_STATE.contact;
-        const waUrl = `https://wa.me/${String(c.whatsapp || '').replace(/\D/g, '')}`;
-        const mailUrl = `mailto:${c.email}`;
-
-        const setHref = (id, href) => {
-          const el = document.getElementById(id);
-          if (el) el.setAttribute('href', href);
-        };
-        const setText = (id, val) => {
-          const el = document.getElementById(id);
-          if (el) el.textContent = val;
-        };
-
-        setHref('about-whatsapp-btn', waUrl);
-        setHref('about-email-btn', mailUrl);
-        setHref('about-ig-btn', c.igUrl || '#');
-        setHref('contact-whatsapp-btn', waUrl);
-        setHref('contact-email-btn', mailUrl);
-        setText('contact-email-btn', `${String(c.email || 'HELLO@IRFAN.DESIGN').toUpperCase()} ↗`);
-
-        setHref('footer-ig-icon', c.igUrl || '#');
-        setHref('footer-behance-icon', c.behanceUrl || '#');
-        setHref('footer-wa-icon', waUrl);
-        setHref('footer-email-icon', mailUrl);
-
-        setHref('footer-email-text', mailUrl);
-        setText('footer-email-text', c.email || 'hello@irfan.design');
-        setHref('footer-phone-text', waUrl);
-        setText('footer-phone-text', c.phoneDisplay || '+91 98765 43210');
-        setHref('footer-ig-text', c.igUrl || '#');
-        setText('footer-ig-text', c.igHandle || '@raw.cutting');
-        setText('footer-copyright', c.copyright || DEFAULT_STATE.contact.copyright);
-      }
-
-      function renderCapCutLogo() {
-        const customImg = document.getElementById('capcut-logo-custom');
-        const fallbackSvg = document.getElementById('capcut-logo-fallback');
-        if (!customImg || !fallbackSvg) return;
-
-        const src = String((state.profile && state.profile.capcutLogo) || '').trim();
-        if (!src) {
-          customImg.removeAttribute('src');
-          customImg.classList.add('hidden');
-          fallbackSvg.classList.remove('hidden');
-          return;
-        }
-
-        customImg.onerror = function () {
-          this.onerror = null;
-          this.classList.add('hidden');
-          fallbackSvg.classList.remove('hidden');
-        };
-        customImg.onload = function () {
-          this.classList.remove('hidden');
-          fallbackSvg.classList.add('hidden');
-        };
-        customImg.src = src;
-      }
-
-      function renderAll() {
-        renderProfileAndHero();
-        renderCapCutLogo();
-        renderMarquee();
-        renderCategoriesAndWorks();
-        renderToolkitAndServices();
-        renderContact();
-      }
-
-      let currentLightboxList = [];
-      function openLightbox(list, index) {
-        currentLightboxList = list;
-        lightboxIndex = index;
-        updateLightbox();
-        const modal = document.getElementById('lightbox-modal');
-        if (modal) {
-          modal.classList.remove('hidden');
-          modal.classList.add('flex');
-        }
-      }
-
-      function updateLightbox() {
-        const w = currentLightboxList[lightboxIndex];
-        if (!w) return;
-        const img = document.getElementById('lightbox-img');
-        if (img) {
-          img.onerror = function () {
-            this.onerror = null;
-            this.src = FALLBACK_SVG;
-          };
-          img.src = w.image;
-          img.alt = w.title;
-        }
-        const cat = document.getElementById('lightbox-category');
-        const title = document.getElementById('lightbox-title');
-        const desc = document.getElementById('lightbox-desc');
-        if (cat) cat.textContent = w.category;
-        if (title) title.textContent = w.title;
-        if (desc) desc.textContent = w.description;
-      }
-
-      function closeLightbox() {
-        const modal = document.getElementById('lightbox-modal');
-        if (modal) {
-          modal.classList.add('hidden');
-          modal.classList.remove('flex');
-        }
-      }
-
-      async function verifyAdminPasscode(input) {
-        const trimmed = String(input || '').trim();
-        if (!trimmed) return false;
-
-        if (typeof window.__ADMIN_PASSCODE__ === 'string' && window.__ADMIN_PASSCODE__.trim()) {
-          return trimmed === window.__ADMIN_PASSCODE__.trim();
-        }
-
-        if (typeof window.__ADMIN_PASSCODE_HASH__ === 'string' && window.__ADMIN_PASSCODE_HASH__.trim()) {
-          try {
-            if (window.crypto && window.crypto.subtle) {
-              const bytes = new TextEncoder().encode(trimmed);
-              const digest = await window.crypto.subtle.digest('SHA-256', bytes);
-              const hex = Array.from(new Uint8Array(digest))
-                .map((b) => b.toString(16).padStart(2, '0'))
-                .join('');
-              return hex === window.__ADMIN_PASSCODE_HASH__.trim().toLowerCase();
+          row.addEventListener('click', (e) => {
+            if (e.target.closest('button[data-open-lb]')) {
+              e.stopPropagation();
+              openLightbox(filtered, idx);
+              return;
             }
-          } catch (err) {
-            return false;
-          }
-        }
-
-        return trimmed === FALLBACK_ADMIN_PASSCODE;
-      }
-
-      function openAdminLoginModal() {
-        const modal = document.getElementById('admin-login-modal');
-        const errEl = document.getElementById('admin-login-error');
-        const input = document.getElementById('admin-passcode-input');
-        if (errEl) {
-          errEl.textContent = '';
-          errEl.classList.add('hidden');
-        }
-        if (input) input.value = '';
-        if (modal) {
-          modal.classList.remove('hidden');
-          modal.classList.add('flex');
-        }
-      }
-
-      function closeAdminLoginModal() {
-        const modal = document.getElementById('admin-login-modal');
-        if (modal) {
-          modal.classList.add('hidden');
-          modal.classList.remove('flex');
-        }
-      }
-
-      function openAdminPanel() {
-        const modal = document.getElementById('admin-panel-modal');
-        if (modal) {
-          modal.classList.remove('hidden');
-          modal.classList.add('flex');
-        }
-        renderAdminPanel();
-      }
-
-      function closeAdminPanel() {
-        const modal = document.getElementById('admin-panel-modal');
-        if (modal) {
-          modal.classList.add('hidden');
-          modal.classList.remove('flex');
-        }
-      }
-
-      function handleSecretLogoClick(e) {
-        if (e && e.detail === 3) {
-          secretClicks = 0;
-          clearTimeout(secretTimer);
-          openAdminLoginModal();
-          return;
-        }
-        secretClicks += 1;
-        clearTimeout(secretTimer);
-        if (secretClicks >= 3) {
-          secretClicks = 0;
-          openAdminLoginModal();
-          return;
-        }
-        secretTimer = setTimeout(() => {
-          secretClicks = 0;
-        }, 600);
-      }
-
-      function renderAdminPanel() {
-        const body = document.getElementById('admin-panel-body');
-        if (!body) return;
-
-        document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
-          const isActive = btn.getAttribute('data-admin-tab') === activeAdminTab;
-          btn.className = isActive
-            ? 'admin-tab-btn rounded-full bg-[#FF5500] px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white'
-            : 'admin-tab-btn rounded-full border border-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] hover:text-white';
-        });
-
-        const field = (label, name, val) => `
-          <label class="block space-y-1.5">
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]">${escapeHtml(label)}</span>
-            <input name="${escapeHtml(name)}" value="${escapeHtml(val)}" class="w-full rounded-xl border border-white/10 bg-[#050505] px-3.5 py-2.5 text-sm text-white focus:border-[#FF5500] focus:outline-none" />
-          </label>`;
-
-        if (activeAdminTab === 'profile') {
-          const p = state.profile;
-          const currentHeroPhoto = String(p.profilePhoto || '').trim();
-          const currentAboutPhoto = String(p.aboutPhoto || '').trim();
-          const currentCapCutLogo = String(p.capcutLogo || '').trim();
-          body.innerHTML = `
-            <form id="admin-profile-form" class="space-y-4">
-              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                ${field('Brand Name', 'brand', state.brand)}
-                ${field('Status Badge', 'statusText', p.statusText)}
-                ${field('Hero Line 1', 'nameLine1', p.nameLine1)}
-                ${field('Hero Line 2', 'nameLine2', p.nameLine2)}
-                ${field('Role Label', 'heroRole', p.heroRole)}
-              </div>
-
-              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <!-- 1. Hero / Profile Photo Upload -->
-                <div class="rounded-2xl border border-white/10 bg-[#050505] p-4">
-                  <span class="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]">Hero / Profile Photo</span>
-                  <div class="flex flex-wrap items-center gap-4">
-                    <div class="flex h-20 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0E0E0E]">
-                      <img
-                        id="admin-hero-preview"
-                        src="${escapeHtml(currentHeroPhoto || FALLBACK_SVG)}"
-                        alt="Hero Portrait Preview"
-                        class="h-full w-full object-cover object-top"
-                        onerror="this.onerror=null;this.src='${FALLBACK_SVG}'"
-                      />
-                    </div>
-                    <div class="flex flex-col gap-2">
-                      <label class="cursor-pointer rounded-xl bg-[#FF5500] px-4 py-2 text-center text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#ff661a]">
-                        Upload Hero Photo
-                        <input id="admin-hero-file-input" type="file" accept="image/*" class="hidden" />
-                      </label>
-                      <button
-                        id="admin-hero-remove-btn"
-                        type="button"
-                        class="rounded-xl border border-white/15 bg-[#0E0E0E] px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] transition hover:border-red-500 hover:text-red-400"
-                      >
-                        Remove
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 2. About Section Photo Upload -->
-                <div class="rounded-2xl border border-white/10 bg-[#050505] p-4">
-                  <span class="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]">About Section Photo</span>
-                  <div class="flex flex-wrap items-center gap-4">
-                    <div class="flex h-20 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0E0E0E]">
-                      <img
-                        id="admin-about-preview"
-                        src="${escapeHtml(currentAboutPhoto || FALLBACK_SVG)}"
-                        alt="About Photo Preview"
-                        class="h-full w-full object-cover object-top"
-                        onerror="this.onerror=null;this.src='${FALLBACK_SVG}'"
-                      />
-                    </div>
-                    <div class="flex flex-col gap-2">
-                      <label class="cursor-pointer rounded-xl bg-[#FF5500] px-4 py-2 text-center text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#ff661a]">
-                        Upload About Photo
-                        <input id="admin-about-file-input" type="file" accept="image/*" class="hidden" />
-                      </label>
-                      <button
-                        id="admin-about-remove-btn"
-                        type="button"
-                        class="rounded-xl border border-white/15 bg-[#0E0E0E] px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] transition hover:border-red-500 hover:text-red-400"
-                      >
-                        Remove
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- 3. CapCut Logo Upload -->
-              <div class="rounded-2xl border border-white/10 bg-[#050505] p-4">
-                <span class="mb-2 block text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]">CapCut Logo Upload (PNG / SVG / WEBP)</span>
-                <div class="flex flex-wrap items-center gap-4">
-                  <div class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0E0E0E]">
-                    <img
-                      id="admin-capcut-preview"
-                      src="${escapeHtml(currentCapCutLogo || FALLBACK_SVG)}"
-                      alt="CapCut Logo Preview"
-                      class="h-9 w-9 rounded-lg object-contain"
-                      onerror="this.onerror=null;this.src='${FALLBACK_SVG}'"
-                    />
-                  </div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <label class="cursor-pointer rounded-xl bg-[#FF5500] px-4 py-2 text-center text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#ff661a]">
-                      Upload CapCut Logo
-                      <input id="admin-capcut-file-input" type="file" accept="image/png,image/svg+xml,image/webp,image/*" class="hidden" />
-                    </label>
-                    <button
-                      id="admin-capcut-remove-btn"
-                      type="button"
-                      class="rounded-xl border border-white/15 bg-[#0E0E0E] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] transition hover:border-red-500 hover:text-red-400"
-                    >
-                      Remove / Reset
-                    </button>
-                  </div>
-                </div>
-              </div>
-
-              <label class="block space-y-1.5">
-                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA]">About Bio</span>
-                <textarea name="aboutBio" rows="3" class="w-full rounded-xl border border-white/10 bg-[#050505] px-3.5 py-2.5 text-sm text-white focus:border-[#FF5500] focus:outline-none">${escapeHtml(p.aboutBio)}</textarea>
-              </label>
-              <button type="submit" class="rounded-xl bg-[#FF5500] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#ff661a]">Save Profile Changes</button>
-            </form>`;
-
-          const heroFileInput = document.getElementById('admin-hero-file-input');
-          const heroPreview = document.getElementById('admin-hero-preview');
-          const heroRemoveBtn = document.getElementById('admin-hero-remove-btn');
-
-          if (heroFileInput) {
-            heroFileInput.addEventListener('change', async (e) => {
-              const file = e.target.files && e.target.files[0];
-              if (!file) return;
-              try {
-                const dataUrl = await compressImageFile(file, 960, 0.8);
-                state.profile.profilePhoto = dataUrl;
-                if (heroPreview) heroPreview.src = dataUrl;
-                setImgWithFallback(
-                  document.getElementById('hero-portrait-img'),
-                  dataUrl,
-                  document.getElementById('hero-portrait-placeholder')
-                );
-                saveState('Hero photo updated');
-              } catch (err) {
-                showToast('Could not load image');
-              } finally {
-                e.target.value = '';
-              }
-            });
-          }
-
-          if (heroRemoveBtn) {
-            heroRemoveBtn.addEventListener('click', () => {
-              state.profile.profilePhoto = '';
-              if (heroPreview) heroPreview.src = FALLBACK_SVG;
-              setImgWithFallback(
-                document.getElementById('hero-portrait-img'),
-                '',
-                document.getElementById('hero-portrait-placeholder')
-              );
-              saveState('Hero photo removed');
-            });
-          }
-
-          const aboutFileInput = document.getElementById('admin-about-file-input');
-          const aboutPreview = document.getElementById('admin-about-preview');
-          const aboutRemoveBtn = document.getElementById('admin-about-remove-btn');
-
-          if (aboutFileInput) {
-            aboutFileInput.addEventListener('change', async (e) => {
-              const file = e.target.files && e.target.files[0];
-              if (!file) return;
-              try {
-                const dataUrl = await compressImageFile(file, 960, 0.8);
-                state.profile.aboutPhoto = dataUrl;
-                if (aboutPreview) aboutPreview.src = dataUrl;
-                setImgWithFallback(
-                  document.getElementById('about-photo-img'),
-                  dataUrl,
-                  document.getElementById('about-photo-placeholder')
-                );
-                saveState('About photo updated');
-              } catch (err) {
-                showToast('Could not load image');
-              } finally {
-                e.target.value = '';
-              }
-            });
-          }
-
-          if (aboutRemoveBtn) {
-            aboutRemoveBtn.addEventListener('click', () => {
-              state.profile.aboutPhoto = '';
-              if (aboutPreview) aboutPreview.src = FALLBACK_SVG;
-              setImgWithFallback(
-                document.getElementById('about-photo-img'),
-                '',
-                document.getElementById('about-photo-placeholder')
-              );
-              saveState('About photo removed');
-            });
-          }
-
-          const capcutFileInput = document.getElementById('admin-capcut-file-input');
-          const capcutPreview = document.getElementById('admin-capcut-preview');
-          const capcutRemoveBtn = document.getElementById('admin-capcut-remove-btn');
-
-          if (capcutFileInput) {
-            capcutFileInput.addEventListener('change', async (e) => {
-              const file = e.target.files && e.target.files[0];
-              if (!file) return;
-              try {
-                let dataUrl = '';
-                if (file.type === 'image/svg+xml') {
-                  dataUrl = await new Promise((resolve, reject) => {
-                    const reader = new FileReader();
-                    reader.onerror = () => reject(new Error('Failed to read SVG.'));
-                    reader.onload = (ev) => resolve(String(ev.target.result || ''));
-                    reader.readAsDataURL(file);
-                  });
-                } else {
-                  dataUrl = await compressImageFile(file, 256, 0.9);
-                }
-                state.profile.capcutLogo = dataUrl;
-                if (capcutPreview) capcutPreview.src = dataUrl;
-                renderCapCutLogo();
-                saveState('CapCut logo updated');
-              } catch (err) {
-                showToast('Could not load logo');
-              } finally {
-                e.target.value = '';
-              }
-            });
-          }
-
-          if (capcutRemoveBtn) {
-            capcutRemoveBtn.addEventListener('click', () => {
-              state.profile.capcutLogo = '';
-              if (capcutPreview) capcutPreview.src = FALLBACK_SVG;
-              renderCapCutLogo();
-              saveState('CapCut logo reset to default');
-            });
-          }
-
-          const form = document.getElementById('admin-profile-form');
-          if (form) {
-            form.addEventListener('submit', (e) => {
-              e.preventDefault();
-              const data = Object.fromEntries(new FormData(e.target).entries());
-              state.brand = data.brand || state.brand;
-              state.profile = Object.assign({}, state.profile, {
-                statusText: data.statusText,
-                nameLine1: data.nameLine1,
-                nameLine2: data.nameLine2,
-                heroRole: data.heroRole,
-                heroBio: data.heroBio,
-                aboutBio: data.aboutBio,
-              });
-              saveState('Profile & Hero updated');
-            });
-          }
-        } else if (activeAdminTab === 'works') {
-          let pendingWorkImage = '';
-          body.innerHTML = `
-            <form id="admin-add-work-form" class="mb-6 grid grid-cols-1 gap-3 rounded-2xl border border-white/10 bg-[#050505] p-4 sm:grid-cols-2">
-              ${field('Project Title', 'title', '')}
-              ${field('Category', 'category', 'Poster Design')}
-              ${field('Description', 'description', '')}
-              <div class="flex flex-wrap items-center gap-3 sm:col-span-2">
-                <div class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0E0E0E]">
-                  <img id="admin-new-work-preview" src="${FALLBACK_SVG}" alt="New Project Preview" class="h-full w-full object-cover" />
-                </div>
-                <label class="cursor-pointer rounded-xl border border-white/15 bg-[#0E0E0E] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition hover:border-[#FF5500]">
-                  Upload Project Image
-                  <input id="admin-new-work-file-input" type="file" accept="image/*" class="hidden" />
-                </label>
-                <button id="admin-new-work-remove-btn" type="button" class="rounded-xl border border-white/15 bg-[#0E0E0E] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] transition hover:border-red-500 hover:text-red-400">
-                  Remove Image
-                </button>
-              </div>
-              <div class="sm:col-span-2">
-                <button type="submit" class="rounded-xl bg-[#FF5500] px-5 py-2 text-xs font-semibold uppercase tracking-wider text-white">+ Add Project</button>
-              </div>
-            </form>
-            <div class="space-y-2">
-              ${state.works
-                .map(
-                  (w, i) => `
-                  <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#050505] px-4 py-3">
-                    <div class="flex items-center gap-3">
-                      <img src="${escapeHtml(w.image || FALLBACK_SVG)}" alt="${escapeHtml(w.title)}" onerror="this.onerror=null;this.src='${FALLBACK_SVG}'" class="h-12 w-12 shrink-0 rounded-lg border border-white/10 object-cover" />
-                      <div>
-                        <div class="text-sm font-semibold text-white">${escapeHtml(w.title)}</div>
-                        <div class="text-[11px] uppercase tracking-wider text-[#FF5500]">${escapeHtml(w.category)}</div>
-                      </div>
-                    </div>
-                    <div class="flex items-center gap-2">
-                      <label class="cursor-pointer rounded-full border border-white/15 px-3 py-1 text-[11px] text-white transition hover:border-[#FF5500]">
-                        Replace
-                        <input type="file" accept="image/*" data-replace-work="${i}" class="hidden" />
-                      </label>
-                      <button type="button" data-remove-work-img="${i}" class="rounded-full border border-white/10 px-3 py-1 text-[11px] text-[#A1A1AA] hover:border-red-500 hover:text-red-400">Clear Img</button>
-                      <button type="button" data-del-work="${i}" class="rounded-full border border-white/10 px-3 py-1 text-[11px] text-red-400 hover:border-red-500">Delete</button>
-                    </div>
-                  </div>`
-                )
-                .join('')}
-            </div>`;
-
-          const newWorkFile = document.getElementById('admin-new-work-file-input');
-          const newWorkPreview = document.getElementById('admin-new-work-preview');
-          const newWorkRemove = document.getElementById('admin-new-work-remove-btn');
-
-          if (newWorkFile) {
-            newWorkFile.addEventListener('change', async (e) => {
-              const file = e.target.files && e.target.files[0];
-              if (!file) return;
-              try {
-                pendingWorkImage = await compressImageFile(file, 960, 0.78);
-                if (newWorkPreview) newWorkPreview.src = pendingWorkImage;
-              } catch (err) {
-                showToast('Could not load image');
-              } finally {
-                e.target.value = '';
-              }
-            });
-          }
-
-          if (newWorkRemove) {
-            newWorkRemove.addEventListener('click', () => {
-              pendingWorkImage = '';
-              if (newWorkPreview) newWorkPreview.src = FALLBACK_SVG;
-            });
-          }
-
-          const addForm = document.getElementById('admin-add-work-form');
-          if (addForm) {
-            addForm.addEventListener('submit', (e) => {
-              e.preventDefault();
-              const data = Object.fromEntries(new FormData(e.target).entries());
-              if (!data.title) return;
-              state.works.unshift({
-                id: 'w_' + Date.now(),
-                title: data.title,
-                category: data.category || 'Poster Design',
-                aspect: 'aspect-[4/5]',
-                image: pendingWorkImage || FALLBACK_SVG,
-                description: data.description || '',
-              });
-              pendingWorkImage = '';
-              saveState('Project added');
-              renderAdminPanel();
-            });
-          }
-
-          body.querySelectorAll('input[data-replace-work]').forEach((input) => {
-            input.addEventListener('change', async (e) => {
-              const idx = Number(input.getAttribute('data-replace-work'));
-              const file = e.target.files && e.target.files[0];
-              if (!file || !state.works[idx]) return;
-              try {
-                state.works[idx].image = await compressImageFile(file, 960, 0.78);
-                saveState('Project image updated');
-                renderAdminPanel();
-              } catch (err) {
-                showToast('Could not load image');
-              } finally {
-                e.target.value = '';
-              }
-            });
-          });
-
-          body.querySelectorAll('button[data-remove-work-img]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              const idx = Number(btn.getAttribute('data-remove-work-img'));
-              if (!state.works[idx]) return;
-              state.works[idx].image = FALLBACK_SVG;
-              saveState('Project image cleared');
-              renderAdminPanel();
-            });
-          });
-
-          body.querySelectorAll('button[data-del-work]').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              const idx = Number(btn.getAttribute('data-del-work'));
-              state.works.splice(idx, 1);
-              saveState('Project removed');
-              renderAdminPanel();
-            });
-          });
-        } else {
-          const c = state.contact;
-          body.innerHTML = `
-            <form id="admin-contact-form" class="space-y-4">
-              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                ${field('WhatsApp Number (digits)', 'whatsapp', c.whatsapp)}
-                ${field('Display Phone', 'phoneDisplay', c.phoneDisplay)}
-                ${field('Email Address', 'email', c.email)}
-                ${field('Instagram Handle', 'igHandle', c.igHandle)}
-                ${field('Instagram URL', 'igUrl', c.igUrl)}
-                ${field('Behance URL', 'behanceUrl', c.behanceUrl)}
-              </div>
-              ${field('Footer Copyright', 'copyright', c.copyright)}
-              <button type="submit" class="rounded-xl bg-[#FF5500] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white">Save Contact Settings</button>
-            </form>`;
-
-          const cForm = document.getElementById('admin-contact-form');
-          if (cForm) {
-            cForm.addEventListener('submit', (e) => {
-              e.preventDefault();
-              const data = Object.fromEntries(new FormData(e.target).entries());
-              state.contact = Object.assign({}, state.contact, data);
-              saveState('Contact settings updated');
-            });
-          }
-        }
-      }
-
-      function init() {
-        if (initialized) return;
-        initialized = true;
-
-        renderAll();
-
-        const navLogo = document.getElementById('nav-brand-logo-btn');
-        if (navLogo) navLogo.addEventListener('click', handleSecretLogoClick);
-
-        const footerLogo = document.getElementById('footer-brand-logo-btn');
-        if (footerLogo) footerLogo.addEventListener('click', handleSecretLogoClick);
-
-        const lbClose = document.getElementById('lightbox-close-btn');
-        if (lbClose) lbClose.addEventListener('click', closeLightbox);
-
-        const lbPrev = document.getElementById('lightbox-prev-btn');
-        if (lbPrev) {
-          lbPrev.addEventListener('click', () => {
-            if (!currentLightboxList.length) return;
-            lightboxIndex = (lightboxIndex - 1 + currentLightboxList.length) % currentLightboxList.length;
-            updateLightbox();
-          });
-        }
-
-        const lbNext = document.getElementById('lightbox-next-btn');
-        if (lbNext) {
-          lbNext.addEventListener('click', () => {
-            if (!currentLightboxList.length) return;
-            lightboxIndex = (lightboxIndex + 1) % currentLightboxList.length;
-            updateLightbox();
-          });
-        }
-
-        const loginClose = document.getElementById('admin-login-close-btn');
-        if (loginClose) loginClose.addEventListener('click', closeAdminLoginModal);
-
-        const panelClose = document.getElementById('admin-panel-close-btn');
-        if (panelClose) panelClose.addEventListener('click', closeAdminPanel);
-
-        const logoutBtn = document.getElementById('admin-logout-btn');
-        if (logoutBtn) {
-          logoutBtn.addEventListener('click', () => {
-            sessionStorage.removeItem(SESSION_KEY);
-            closeAdminPanel();
-            showToast('Admin panel locked');
-          });
-        }
-
-        const resetBtn = document.getElementById('admin-reset-btn');
-        if (resetBtn) {
-          resetBtn.addEventListener('click', () => {
-            state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-            saveState('Reset to defaults');
-            renderAdminPanel();
-          });
-        }
-
-        document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            activeAdminTab = btn.getAttribute('data-admin-tab');
-            renderAdminPanel();
-          });
-        });
-
-        const loginForm = document.getElementById('admin-login-form');
-        if (loginForm) {
-          loginForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            try {
-              const input = document.getElementById('admin-passcode-input');
-              const errEl = document.getElementById('admin-login-error');
-              const card = document.getElementById('admin-login-card');
-              const ok = await verifyAdminPasscode(input ? input.value : '');
-              if (ok) {
-                sessionStorage.setItem(SESSION_KEY, 'true');
-                if (errEl) {
-                  errEl.textContent = '';
-                  errEl.classList.add('hidden');
-                }
-                closeAdminLoginModal();
-                openAdminPanel();
-              } else {
-                if (errEl) {
-                  errEl.textContent = 'Incorrect passcode';
-                  errEl.classList.remove('hidden');
-                }
-                if (card) {
-                  card.classList.remove('shake');
-                  void card.offsetWidth;
-                  card.classList.add('shake');
-                }
-              }
-            } catch (err) {
-              const errEl = document.getElementById('admin-login-error');
-              if (errEl) {
-                errEl.textContent = 'Unable to verify passcode';
-                errEl.classList.remove('hidden');
-              }
-            }
-          });
-        }
-
-        window.addEventListener('keydown', (e) => {
-          if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
-            e.preventDefault();
-            if (sessionStorage.getItem(SESSION_KEY) === 'true') {
-              openAdminPanel();
+            if (window.innerWidth < 768) {
+              const wasExpanded = row.classList.contains('is-expanded');
+              rows.forEach((r) => r.classList.remove('is-expanded'));
+              if (!wasExpanded) row.classList.add('is-expanded');
             } else {
-              openAdminLoginModal();
-            }
-          }
-          if (e.key === 'Escape') {
-            closeLightbox();
-            closeAdminLoginModal();
-          }
-        });
-
-        initCursorAndParallax();
-        initSkillBarsObserver();
-      }
-
-      function initSkillBarsObserver() {
-        const cards = Array.from(document.querySelectorAll('#skills-grid .skill-card'));
-        if (!cards.length) return;
-
-        // Toggle active state on tap/click for mobile & touch devices
-        cards.forEach((card) => {
-          card.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const isActive = card.classList.contains('active');
-            cards.forEach((c) => c.classList.remove('active'));
-            if (!isActive) {
-              card.classList.add('active');
+              openLightbox(filtered, idx);
             }
           });
-        });
 
-        // Tapping outside any card closes the active card on mobile
-        document.addEventListener('click', (e) => {
-          if (!e.target.closest('#skills-grid .skill-card')) {
-            cards.forEach((c) => c.classList.remove('active'));
+          if (isDesktopHover && floatingPreview && floatingImg) {
+            row.addEventListener('mouseenter', (e) => {
+              floatingImg.onerror = function () {
+                this.onerror = null;
+                this.src = FALLBACK_SVG;
+              };
+              floatingImg.src = imgSrc;
+              previewActive = true;
+              floatingPreview.classList.add('is-visible');
+              targetX = e.clientX;
+              targetY = e.clientY;
+              if (curX < -500) {
+                curX = targetX;
+                curY = targetY;
+              }
+              if (!rafId) rafId = requestAnimationFrame(animateFloatingPreview);
+            });
+
+            row.addEventListener('mousemove', (e) => {
+              targetX = e.clientX;
+              targetY = e.clientY;
+              if (!rafId) rafId = requestAnimationFrame(animateFloatingPreview);
+            });
+
+            row.addEventListener('mouseleave', () => {
+              previewActive = false;
+              floatingPreview.classList.remove('is-visible');
+            });
           }
         });
       }
@@ -2228,6 +1635,273 @@
             portfolioWord.style.transform = 'translate3d(0px, 0px, 0)';
           });
         }
+      }
+
+      function renderToolkitAndServices() {
+        const toolkitEl = document.getElementById('toolkit-badges');
+        if (toolkitEl) {
+          const items = Array.isArray(state.toolkit) ? state.toolkit : DEFAULT_STATE.toolkit;
+          toolkitEl.innerHTML = items
+            .map(
+              (t) =>
+                `<span class="rounded-full border border-[#27272A] bg-[#121215] px-3.5 py-1.5 text-xs font-medium text-white/90">${escapeHtml(t)}</span>`
+            )
+            .join('');
+        }
+
+        const servicesEl = document.getElementById('services-grid');
+        if (servicesEl) {
+          const items = Array.isArray(state.services) ? state.services : DEFAULT_STATE.services;
+          servicesEl.innerHTML = items
+            .map(
+              (s, i) => `
+              <div class="rounded-2xl border border-[#27272A] bg-[#111114]/90 p-6 transition hover:border-[#CCFF00]/60">
+                <span class="font-display text-xs font-bold tracking-widest text-[#CCFF00]">0${i + 1}</span>
+                <h3 class="mt-3 font-display text-lg font-bold text-white">${escapeHtml(s.title)}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-[#A1A1AA]">${escapeHtml(s.desc)}</p>
+              </div>`
+            )
+            .join('');
+        }
+      }
+
+      function renderContact() {
+        const c = state.contact || DEFAULT_STATE.contact;
+        const waHref = `https://wa.me/${String(c.whatsapp || '').replace(/\D/g, '')}`;
+        const mailHref = `mailto:${c.email || 'hello@irfan.design'}`;
+
+        const setHref = (id, href) => {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute('href', href);
+        };
+        const setText = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = val;
+        };
+
+        setHref('about-whatsapp-btn', waHref);
+        setHref('contact-whatsapp-btn', waHref);
+        setHref('footer-wa-icon', waHref);
+        setHref('footer-phone-text', waHref);
+        setText('footer-phone-text', c.phoneDisplay || '+91 98765 43210');
+
+        setHref('about-email-btn', mailHref);
+        setHref('contact-email-btn', mailHref);
+        setHref('footer-email-icon', mailHref);
+        setHref('footer-email-text', mailHref);
+        setText('footer-email-text', c.email || 'hello@irfan.design');
+        setText('contact-email-btn', `${String(c.email || 'hello@irfan.design').toUpperCase()} ↗`);
+
+        setHref('about-ig-btn', c.igUrl || 'https://instagram.com/raw.cutting');
+        setHref('footer-ig-icon', c.igUrl || 'https://instagram.com/raw.cutting');
+        setHref('footer-ig-text', c.igUrl || 'https://instagram.com/raw.cutting');
+        setText('footer-ig-text', c.igHandle || '@raw.cutting');
+
+        setHref('footer-behance-icon', c.behanceUrl || 'https://behance.net');
+        setText('footer-copyright', c.copyright || DEFAULT_STATE.contact.copyright);
+      }
+
+      function renderAll() {
+        renderProfileAndHero();
+        renderMarquee();
+        renderCategoriesAndWorks();
+        renderToolkitAndServices();
+        renderContact();
+      }
+
+      let currentLightboxList = [];
+
+      function openLightbox(list, idx) {
+        currentLightboxList = Array.isArray(list) ? list : state.works;
+        if (!currentLightboxList.length) return;
+        lightboxIndex = (idx + currentLightboxList.length) % currentLightboxList.length;
+        const w = currentLightboxList[lightboxIndex];
+        const modal = document.getElementById('lightbox-modal');
+        if (!modal || !w) return;
+
+        const imgEl = document.getElementById('lightbox-img');
+        if (imgEl) {
+          imgEl.onerror = function () {
+            this.onerror = null;
+            this.src = FALLBACK_SVG;
+          };
+          imgEl.src = w.image || FALLBACK_SVG;
+          imgEl.alt = w.title || '';
+        }
+
+        const setText = (id, val) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = val;
+        };
+        setText('lightbox-category', w.category || '');
+        setText('lightbox-title', w.title || '');
+        setText('lightbox-desc', w.description || '');
+
+        const toolsEl = document.getElementById('lightbox-tools');
+        if (toolsEl) {
+          const toolsArr = Array.isArray(w.tools) && w.tools.length ? w.tools : ['Ps', 'Pr'];
+          toolsEl.innerHTML = toolsArr
+            .map(
+              (t) =>
+                `<span class="rounded border border-white/15 bg-[#121215] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/90">${escapeHtml(t)}</span>`
+            )
+            .join('');
+        }
+
+        const waBtn = document.getElementById('lightbox-whatsapp-btn');
+        if (waBtn) {
+          const num = String((state.contact && state.contact.whatsapp) || '919876543210').replace(/\D/g, '');
+          const text = encodeURIComponent(`Hi Irfan, I saw "${w.title}" on your portfolio and would like to inquire about a similar project.`);
+          waBtn.setAttribute('href', `https://wa.me/${num}?text=${text}`);
+        }
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeLightbox() {
+        const modal = document.getElementById('lightbox-modal');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function initLightbox() {
+        const closeBtn = document.getElementById('lightbox-close-btn');
+        const prevBtn = document.getElementById('lightbox-prev-btn');
+        const nextBtn = document.getElementById('lightbox-next-btn');
+        const modal = document.getElementById('lightbox-modal');
+
+        if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+        if (prevBtn) prevBtn.addEventListener('click', () => openLightbox(currentLightboxList, lightboxIndex - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => openLightbox(currentLightboxList, lightboxIndex + 1));
+        if (modal) {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeLightbox();
+          });
+        }
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeLightbox();
+        });
+      }
+
+      function initSkillCards() {
+        const cards = document.querySelectorAll('.skill-card');
+        cards.forEach((card) => {
+          card.addEventListener('click', () => {
+            const wasActive = card.classList.contains('active');
+            cards.forEach((c) => c.classList.remove('active'));
+            if (!wasActive) card.classList.add('active');
+          });
+        });
+      }
+
+      function initAdminTriggers() {
+        const navLogo = document.getElementById('nav-brand-logo-btn');
+        const footerLogo = document.getElementById('footer-brand-logo-btn');
+        const loginModal = document.getElementById('admin-login-modal');
+        const loginClose = document.getElementById('admin-login-close-btn');
+        const loginForm = document.getElementById('admin-login-form');
+        const passInput = document.getElementById('admin-passcode-input');
+        const loginErr = document.getElementById('admin-login-error');
+        const loginCard = document.getElementById('admin-login-card');
+        const panelModal = document.getElementById('admin-panel-modal');
+        const panelClose = document.getElementById('admin-panel-close-btn');
+        const logoutBtn = document.getElementById('admin-logout-btn');
+        const resetBtn = document.getElementById('admin-reset-btn');
+
+        const openAdmin = () => {
+          if (sessionStorage.getItem(SESSION_KEY) === 'true' && panelModal) {
+            panelModal.classList.remove('hidden');
+            panelModal.classList.add('flex');
+          } else if (loginModal) {
+            loginModal.classList.remove('hidden');
+            loginModal.classList.add('flex');
+            if (passInput) passInput.focus();
+          }
+        };
+
+        const handleTripleClick = () => {
+          secretClicks += 1;
+          clearTimeout(secretTimer);
+          secretTimer = setTimeout(() => {
+            secretClicks = 0;
+          }, 600);
+          if (secretClicks >= 3) {
+            secretClicks = 0;
+            openAdmin();
+          }
+        };
+
+        if (navLogo) navLogo.addEventListener('click', handleTripleClick);
+        if (footerLogo) footerLogo.addEventListener('click', handleTripleClick);
+
+        if (loginClose && loginModal) {
+          loginClose.addEventListener('click', () => {
+            loginModal.classList.add('hidden');
+            loginModal.classList.remove('flex');
+          });
+        }
+        if (panelClose && panelModal) {
+          panelClose.addEventListener('click', () => {
+            panelModal.classList.add('hidden');
+            panelModal.classList.remove('flex');
+          });
+        }
+        if (logoutBtn && panelModal) {
+          logoutBtn.addEventListener('click', () => {
+            sessionStorage.removeItem(SESSION_KEY);
+            panelModal.classList.add('hidden');
+            panelModal.classList.remove('flex');
+            showToast('Admin panel locked');
+          });
+        }
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            saveState('Defaults restored');
+          });
+        }
+        if (loginForm) {
+          loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = (passInput && passInput.value.trim()) || '';
+            if (val === FALLBACK_ADMIN_PASSCODE) {
+              sessionStorage.setItem(SESSION_KEY, 'true');
+              if (loginErr) loginErr.classList.add('hidden');
+              if (loginModal) {
+                loginModal.classList.add('hidden');
+                loginModal.classList.remove('flex');
+              }
+              if (passInput) passInput.value = '';
+              if (panelModal) {
+                panelModal.classList.remove('hidden');
+                panelModal.classList.add('flex');
+              }
+              showToast('Admin unlocked');
+            } else {
+              if (loginErr) {
+                loginErr.textContent = 'Incorrect passcode.';
+                loginErr.classList.remove('hidden');
+              }
+              if (loginCard) {
+                loginCard.classList.remove('shake');
+                void loginCard.offsetWidth;
+                loginCard.classList.add('shake');
+              }
+            }
+          });
+        }
+      }
+
+      function init() {
+        if (initialized) return;
+        initialized = true;
+        renderAll();
+        initCursorAndParallax();
+        initLightbox();
+        initSkillCards();
+        initAdminTriggers();
       }
 
       if (document.readyState === 'loading') {
