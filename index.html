@@ -14,13 +14,13 @@
   <meta property="og:image" content="https://irfaneeeeyy.vercel.app/favicon.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="IRFAN.DESIGN — Muhammed Irfan | Graphic Designer & Video Editor" />
-  <meta name="twitter:description" content="Turning visuals into high-impact stories. Explore selected posters, brand identities, and video edits." />
-  <meta name="twitter:image" content="https://irfaneeeeyy.vercel.app/favicon.png" />
-
-  <!-- Favicon & Mobile Home Screen Icons -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=6" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=6" />
+  <!-- Favicon & Mobile Home Screen Icons (Self-contained inline assets) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%2309090B'/%3E%3Cpath d='M38 40h46l20 20v16l-20 20H58v44H38V40zm20 18v20h22l8-8v-4l-8-8H58z' fill='%23CCFF00'/%3E%3Cpath d='M98 40h44v18h-26v18h22v18h-22v46H98V40z' fill='%23CCFF00'/%3E%3C/svg%3E"
+  />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="180x180" href="" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="PORTFOLIO" />
@@ -620,10 +620,15 @@
       <button
         id="nav-brand-logo-btn"
         type="button"
-        class="flex items-center gap-1 font-display text-lg font-bold tracking-wider text-white transition hover:opacity-90"
+        class="flex items-center gap-2 font-display text-lg font-bold tracking-wider text-white transition hover:opacity-90"
         title="IRFAN.DESIGN"
       >
-        <span id="nav-brand-text">IRFAN</span><span class="text-[#CCFF00]">.DESIGN</span>
+        <svg class="h-7 w-7 shrink-0 rounded-md border border-white/10" viewBox="0 0 180 180" aria-hidden="true">
+          <rect width="180" height="180" fill="#09090B" />
+          <path d="M38 40h46l20 20v16l-20 20H58v44H38V40zm20 18v20h22l8-8v-4l-8-8H58z" fill="#CCFF00" />
+          <path d="M98 40h44v18h-26v18h22v18h-22v46H98V40z" fill="#CCFF00" />
+        </svg>
+        <span><span id="nav-brand-text">IRFAN</span><span class="text-[#CCFF00]">.DESIGN</span></span>
       </button>
 
       <nav class="hidden items-center gap-7 text-xs font-medium uppercase tracking-widest text-[#A1A1AA] md:flex">
@@ -2089,21 +2094,21 @@
             if (val === FALLBACK_ADMIN_PASSCODE) {
               sessionStorage.setItem(SESSION_KEY, 'true');
               if (loginErr) loginErr.classList.add('hidden');
+              if (passInput) passInput.value = '';
               if (loginModal) {
                 loginModal.classList.add('hidden');
                 loginModal.classList.remove('flex');
               }
-              if (passInput) passInput.value = '';
+              activeAdminTab = 'profile';
+              renderAdminTab();
               if (panelModal) {
-                activeAdminTab = 'profile';
-                renderAdminTab();
                 panelModal.classList.remove('hidden');
                 panelModal.classList.add('flex');
               }
-              showToast('Admin unlocked');
+              showToast('Admin panel unlocked');
             } else {
               if (loginErr) {
-                loginErr.textContent = 'Incorrect passcode.';
+                loginErr.textContent = 'Incorrect passcode. Please try again.';
                 loginErr.classList.remove('hidden');
               }
               if (loginCard) {
@@ -2116,9 +2121,37 @@
         }
       }
 
+      function initInlineMonogramIcons() {
+        const appleLink = document.getElementById('apple-touch-icon-link');
+        if (!appleLink) return;
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = 180;
+          canvas.height = 180;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+
+          // Matte Charcoal (#09090B) square background
+          ctx.fillStyle = '#09090B';
+          ctx.fillRect(0, 0, 180, 180);
+
+          // Cyber Lime (#CCFF00) geometric interlocked PF monogram with safe padding
+          ctx.fillStyle = '#CCFF00';
+          const pPath = new Path2D('M38 40h46l20 20v16l-20 20H58v44H38V40zm20 18v20h22l8-8v-4l-8-8H58z');
+          const fPath = new Path2D('M98 40h44v18h-26v18h22v18h-22v46H98V40z');
+          ctx.fill(pPath);
+          ctx.fill(fPath);
+
+          appleLink.setAttribute('href', canvas.toDataURL('image/png'));
+        } catch (err) {
+          // Ignore canvas errors in restricted environments
+        }
+      }
+
       function init() {
         if (initialized) return;
         initialized = true;
+        initInlineMonogramIcons();
         renderAll();
         initCursorAndParallax();
         initLightbox();
