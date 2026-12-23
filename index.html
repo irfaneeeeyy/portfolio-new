@@ -903,10 +903,10 @@
     <div id="admin-login-card" class="w-full max-w-sm rounded-3xl border border-white/10 bg-[#0E0E0E] p-7 shadow-2xl">
       <div class="mb-6 flex items-center justify-between">
         <div>
-          <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#FF5500]">Protected Route</span>
+          <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">Protected Route</span>
           <h3 class="font-display text-xl font-bold text-white">Admin Access</h3>
         </div>
-        <button id="admin-login-close-btn" type="button" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-[#A1A1AA] hover:border-[#FF5500] hover:text-white">✕</button>
+        <button id="admin-login-close-btn" type="button" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-[#A1A1AA] hover:border-[#CCFF00] hover:text-white">✕</button>
       </div>
       <form id="admin-login-form" class="space-y-4">
         <div>
@@ -916,14 +916,43 @@
             type="password"
             placeholder="Enter admin passcode"
             autocomplete="current-password"
-            class="w-full rounded-xl border border-white/10 bg-[#050505] px-4 py-3 text-sm text-white placeholder-[#A1A1AA]/50 focus:border-[#FF5500] focus:outline-none"
+            class="w-full rounded-xl border border-white/10 bg-[#050505] px-4 py-3 text-sm text-white placeholder-[#A1A1AA]/50 focus:border-[#CCFF00] focus:outline-none"
           />
         </div>
         <p id="admin-login-error" class="hidden text-xs font-medium text-red-400" role="alert"></p>
-        <button type="submit" class="w-full rounded-xl bg-[#FF5500] py-3 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#ff661a]">
+        <button type="submit" class="w-full rounded-xl bg-[#CCFF00] py-3 text-xs font-bold uppercase tracking-wider text-[#09090B] transition hover:bg-[#d4ff33]">
           Unlock Admin Panel
         </button>
       </form>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal -->
+  <div id="admin-panel-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-3 backdrop-blur-md sm:p-6">
+    <div class="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0E0E0E] shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 px-6 py-4">
+        <div>
+          <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">Site-Wide CMS</span>
+          <h3 class="font-display text-lg font-bold text-white">IRFAN.DESIGN Admin Panel</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="admin-reset-btn" type="button" class="rounded-full border border-white/15 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA] transition hover:border-red-500 hover:text-red-400">
+            Reset Defaults
+          </button>
+          <button id="admin-logout-btn" type="button" class="rounded-full border border-white/15 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white transition hover:border-[#CCFF00]">
+            Lock / Logout
+          </button>
+          <button id="admin-panel-close-btn" type="button" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-[#A1A1AA] hover:border-[#CCFF00] hover:text-white">✕</button>
+        </div>
+      </div>
+
+      <div class="flex gap-2 overflow-x-auto border-b border-white/10 bg-[#090909] px-6 py-3">
+        <button data-admin-tab="profile" type="button" class="admin-tab-btn rounded-full bg-[#CCFF00] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#09090B]">Profile & Hero</button>
+        <button data-admin-tab="works" type="button" class="admin-tab-btn rounded-full border border-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">Works</button>
+        <button data-admin-tab="contact" type="button" class="admin-tab-btn rounded-full border border-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">Contact</button>
+      </div>
+
+      <div id="admin-panel-body" class="max-h-[75vh] flex-1 overflow-y-auto p-6"></div>
     </div>
   </div>
 
@@ -1534,12 +1563,233 @@
         const loginErr = document.getElementById('admin-login-error');
         const loginCard = document.getElementById('admin-login-card');
         const panelModal = document.getElementById('admin-panel-modal');
+        const panelBody = document.getElementById('admin-panel-body');
         const panelClose = document.getElementById('admin-panel-close-btn');
         const logoutBtn = document.getElementById('admin-logout-btn');
         const resetBtn = document.getElementById('admin-reset-btn');
+        const tabButtons = document.querySelectorAll('.admin-tab-btn');
+
+        const updateTabStyles = () => {
+          tabButtons.forEach((btn) => {
+            const isActive = btn.getAttribute('data-admin-tab') === activeAdminTab;
+            btn.className = isActive
+              ? 'admin-tab-btn rounded-full bg-[#CCFF00] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#09090B]'
+              : 'admin-tab-btn rounded-full border border-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] hover:border-[#CCFF00] hover:text-white';
+          });
+        };
+
+        const renderAdminTab = () => {
+          if (!panelBody) return;
+          updateTabStyles();
+
+          const inputCls =
+            'w-full rounded-xl border border-white/10 bg-[#050505] px-3.5 py-2.5 text-sm text-white placeholder-[#A1A1AA]/50 focus:border-[#CCFF00] focus:outline-none';
+          const labelCls =
+            'mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A1A1AA]';
+
+          if (activeAdminTab === 'profile') {
+            const p = state.profile || DEFAULT_STATE.profile;
+            panelBody.innerHTML = `
+              <form id="admin-profile-form" class="space-y-5">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label class="${labelCls}" for="adm-brand">Brand Name</label>
+                    <input id="adm-brand" type="text" class="${inputCls}" value="${escapeHtml(state.brand || 'IRFAN')}" />
+                  </div>
+                  <div>
+                    <label class="${labelCls}" for="adm-status">Availability Status</label>
+                    <input id="adm-status" type="text" class="${inputCls}" value="${escapeHtml(p.statusText || '')}" />
+                  </div>
+                  <div>
+                    <label class="${labelCls}" for="adm-name1">Hero Name Line 1</label>
+                    <input id="adm-name1" type="text" class="${inputCls}" value="${escapeHtml(p.nameLine1 || '')}" />
+                  </div>
+                  <div>
+                    <label class="${labelCls}" for="adm-name2">Hero Name Line 2 (Accent)</label>
+                    <input id="adm-name2" type="text" class="${inputCls}" value="${escapeHtml(p.nameLine2 || '')}" />
+                  </div>
+                  <div>
+                    <label class="${labelCls}" for="adm-role">Hero Role</label>
+                    <input id="adm-role" type="text" class="${inputCls}" value="${escapeHtml(p.heroRole || '')}" />
+                  </div>
+                  <div>
+                    <label class="${labelCls}" for="adm-display-name">About Display Name</label>
+                    <input id="adm-display-name" type="text" class="${inputCls}" value="${escapeHtml(p.displayName || '')}" />
+                  </div>
+                </div>
+                <div>
+                  <label class="${labelCls}" for="adm-callout">Hero Callout</label>
+                  <input id="adm-callout" type="text" class="${inputCls}" value="${escapeHtml(p.heroCallout || '')}" />
+                </div>
+                <div>
+                  <label class="${labelCls}" for="adm-hero-bio">Hero Bio</label>
+                  <textarea id="adm-hero-bio" rows="2" class="${inputCls}">${escapeHtml(p.heroBio || '')}</textarea>
+                </div>
+                <div>
+                  <label class="${labelCls}" for="adm-about-bio">About Bio</label>
+                  <textarea id="adm-about-bio" rows="3" class="${inputCls}">${escapeHtml(p.aboutBio || '')}</textarea>
+                </div>
+                <div class="flex justify-end pt-2">
+                  <button type="submit" class="rounded-full bg-[#CCFF00] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#09090B] transition hover:bg-[#d4ff33]">
+                    Save Profile & Hero
+                  </button>
+                </div>
+              </form>`;
+
+            const form = document.getElementById('admin-profile-form');
+            if (form) {
+              form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                state.brand = document.getElementById('adm-brand').value.trim() || 'IRFAN';
+                state.profile.statusText = document.getElementById('adm-status').value.trim();
+                state.profile.nameLine1 = document.getElementById('adm-name1').value.trim();
+                state.profile.nameLine2 = document.getElementById('adm-name2').value.trim();
+                state.profile.heroRole = document.getElementById('adm-role').value.trim();
+                state.profile.displayName = document.getElementById('adm-display-name').value.trim();
+                state.profile.heroCallout = document.getElementById('adm-callout').value.trim();
+                state.profile.heroBio = document.getElementById('adm-hero-bio').value.trim();
+                state.profile.aboutBio = document.getElementById('adm-about-bio').value.trim();
+                saveState('Profile & Hero saved');
+              });
+            }
+          } else if (activeAdminTab === 'works') {
+            const worksList = Array.isArray(state.works) ? state.works : [];
+            panelBody.innerHTML = `
+              <div class="space-y-6">
+                <form id="admin-add-work-form" class="space-y-4 rounded-2xl border border-white/10 bg-[#090909] p-4">
+                  <h4 class="font-display text-sm font-bold uppercase tracking-wider text-[#CCFF00]">Add New Project</h4>
+                  <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <input id="adm-work-title" type="text" placeholder="Project Title" required class="${inputCls}" />
+                    <input id="adm-work-category" type="text" placeholder="Category (Posters, Brand Identity...)" class="${inputCls}" />
+                    <input id="adm-work-year" type="text" placeholder="Year (2026)" value="2026" class="${inputCls}" />
+                  </div>
+                  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <input id="adm-work-image" type="text" placeholder="Image URL or ./path.jpg" class="${inputCls}" />
+                    <input id="adm-work-tools" type="text" placeholder="Tools (Ps, Ai, Pr, CapCut)" class="${inputCls}" />
+                  </div>
+                  <textarea id="adm-work-desc" rows="2" placeholder="Short description" class="${inputCls}"></textarea>
+                  <button type="submit" class="rounded-full bg-[#CCFF00] px-5 py-2 text-xs font-bold uppercase tracking-wider text-[#09090B] transition hover:bg-[#d4ff33]">
+                    + Add Project
+                  </button>
+                </form>
+
+                <div class="space-y-3">
+                  <h4 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">Existing Projects (${worksList.length})</h4>
+                  ${worksList
+                    .map(
+                      (w, idx) => `
+                    <div class="flex flex-col justify-between gap-3 rounded-2xl border border-white/10 bg-[#050505] p-4 sm:flex-row sm:items-center">
+                      <div>
+                        <p class="font-display text-sm font-bold text-white">${escapeHtml(w.title || 'Untitled')}</p>
+                        <p class="text-[11px] uppercase tracking-wider text-[#A1A1AA]">${escapeHtml(w.category || 'Creative')} · ${escapeHtml(w.year || '2026')}</p>
+                      </div>
+                      <button type="button" data-del-work="${idx}" class="rounded-full border border-red-500/40 px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-red-400 transition hover:bg-red-500/10">
+                        Delete
+                      </button>
+                    </div>`
+                    )
+                    .join('')}
+                </div>
+              </div>`;
+
+            const addForm = document.getElementById('admin-add-work-form');
+            if (addForm) {
+              addForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const title = document.getElementById('adm-work-title').value.trim();
+                if (!title) return;
+                const toolsRaw = document.getElementById('adm-work-tools').value.trim();
+                state.works.unshift({
+                  title,
+                  category: document.getElementById('adm-work-category').value.trim() || 'Posters',
+                  year: document.getElementById('adm-work-year').value.trim() || '2026',
+                  accent: '#CCFF00',
+                  image: document.getElementById('adm-work-image').value.trim(),
+                  description: document.getElementById('adm-work-desc').value.trim(),
+                  tools: toolsRaw ? toolsRaw.split(',').map((t) => t.trim()).filter(Boolean) : ['Ps'],
+                });
+                saveState('Project added');
+                renderAdminTab();
+              });
+            }
+
+            panelBody.querySelectorAll('[data-del-work]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const idx = Number(btn.getAttribute('data-del-work'));
+                state.works.splice(idx, 1);
+                saveState('Project deleted');
+                renderAdminTab();
+              });
+            });
+          } else if (activeAdminTab === 'contact') {
+            const c = state.contact || DEFAULT_STATE.contact;
+            panelBody.innerHTML = `
+              <form id="admin-contact-form" class="space-y-5">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label class="${labelCls}" for="adm-wa">WhatsApp Number (digits only)</label>
+                    <input id="adm-wa" type="text" class="${inputCls}" value="${escapeHtml(c.whatsapp || '')}" />
+                  </div>
+                  <div>
+                    <label class="${labelCls}" for="adm-phone">Phone Display</label>
+                    <input id="adm-phone" type="text" class="${inputCls}" value="${escapeHtml(c.phoneDisplay || '')}" />
+                  </div>
+                  <div>
+                    <label class="${labelCls}" for="adm-email">Email Address</label>
+                    <input id="adm-email" type="email" class="${inputCls}" value="${escapeHtml(c.email || '')}" />
+                  </div>
+                  <div>
+                    <label class="${labelCls}" for="adm-ig-handle">Instagram Handle</label>
+                    <input id="adm-ig-handle" type="text" class="${inputCls}" value="${escapeHtml(c.igHandle || '')}" />
+                  </div>
+                  <div>
+                    <label class="${labelCls}" for="adm-ig-url">Instagram URL</label>
+                    <input id="adm-ig-url" type="url" class="${inputCls}" value="${escapeHtml(c.igUrl || '')}" />
+                  </div>
+                  <div>
+                    <label class="${labelCls}" for="adm-behance">Behance URL</label>
+                    <input id="adm-behance" type="url" class="${inputCls}" value="${escapeHtml(c.behanceUrl || '')}" />
+                  </div>
+                </div>
+                <div>
+                  <label class="${labelCls}" for="adm-copyright">Footer Copyright</label>
+                  <input id="adm-copyright" type="text" class="${inputCls}" value="${escapeHtml(c.copyright || '')}" />
+                </div>
+                <div class="flex justify-end pt-2">
+                  <button type="submit" class="rounded-full bg-[#CCFF00] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#09090B] transition hover:bg-[#d4ff33]">
+                    Save Contact
+                  </button>
+                </div>
+              </form>`;
+
+            const form = document.getElementById('admin-contact-form');
+            if (form) {
+              form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                state.contact.whatsapp = document.getElementById('adm-wa').value.trim();
+                state.contact.phoneDisplay = document.getElementById('adm-phone').value.trim();
+                state.contact.email = document.getElementById('adm-email').value.trim();
+                state.contact.igHandle = document.getElementById('adm-ig-handle').value.trim();
+                state.contact.igUrl = document.getElementById('adm-ig-url').value.trim();
+                state.contact.behanceUrl = document.getElementById('adm-behance').value.trim();
+                state.contact.copyright = document.getElementById('adm-copyright').value.trim();
+                saveState('Contact details saved');
+              });
+            }
+          }
+        };
+
+        tabButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeAdminTab = btn.getAttribute('data-admin-tab') || 'profile';
+            renderAdminTab();
+          });
+        });
 
         const openAdmin = () => {
           if (sessionStorage.getItem(SESSION_KEY) === 'true' && panelModal) {
+            activeAdminTab = 'profile';
+            renderAdminTab();
             panelModal.classList.remove('hidden');
             panelModal.classList.add('flex');
           } else if (loginModal) {
@@ -1618,6 +1868,7 @@
           resetBtn.addEventListener('click', () => {
             state = JSON.parse(JSON.stringify(DEFAULT_STATE));
             saveState('Defaults restored');
+            renderAdminTab();
           });
         }
         if (loginForm) {
@@ -1633,6 +1884,8 @@
               }
               if (passInput) passInput.value = '';
               if (panelModal) {
+                activeAdminTab = 'profile';
+                renderAdminTab();
                 panelModal.classList.remove('hidden');
                 panelModal.classList.add('flex');
               }
