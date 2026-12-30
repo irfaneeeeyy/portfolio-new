@@ -117,14 +117,13 @@
       animation: shake 0.35s ease-in-out;
     }
 
-    /* Hero Portrait Frame: Matte Charcoal (#09090B) rounded studio card with #CCFF00/30 border */
     /* Hero Portrait Cutout: Seamless blend into #09090B with radial & bottom vignette */
     #hero-portrait-wrapper {
       position: relative;
       z-index: 2;
-      align-self: flex-end;
-      margin-top: 12px;
-      margin-bottom: 16px;
+      align-self: center;
+      margin-top: 0;
+      margin-bottom: 0;
       perspective: 1000px;
       transform-style: preserve-3d;
       will-change: transform;
@@ -133,7 +132,7 @@
     .hero-portrait-frame {
       position: relative;
       width: 100%;
-      max-width: 340px;
+      max-width: 320px;
       aspect-ratio: 3 / 4;
       background: transparent;
       overflow: hidden;
@@ -162,11 +161,11 @@
 
     @media (min-width: 768px) {
       #hero-portrait-wrapper {
-        margin-top: -54px;
-        margin-bottom: 24px;
+        margin-top: 0;
+        margin-bottom: 0;
       }
       .hero-portrait-frame {
-        max-width: 390px;
+        max-width: 350px;
       }
     }
 
@@ -267,10 +266,10 @@
     #hero-portfolio-word {
       position: relative;
       z-index: 1;
-      padding-top: 0.18em;
-      padding-bottom: 0.06em;
-      margin-top: 8px;
-      margin-bottom: -24px;
+      padding-top: 0.14em;
+      padding-bottom: 0.04em;
+      margin-top: 0;
+      margin-bottom: 0;
       background-color: transparent !important;
       background-image: linear-gradient(to bottom, #F4F4F5 32%, rgba(244, 244, 245, 0.08) 100%);
       -webkit-background-clip: text;
@@ -280,8 +279,8 @@
 
     @media (min-width: 768px) {
       #hero-portfolio-word {
-        margin-top: 12px;
-        margin-bottom: -48px;
+        margin-top: 0;
+        margin-bottom: 0;
       }
     }
 
@@ -382,7 +381,7 @@
 
   <main class="relative z-10">
     <!-- Hero Section -->
-    <section id="home" class="relative min-h-[92vh] border-b border-[#27272A] bg-transparent pb-0 pt-24 sm:pt-28" style="overflow: visible;">
+    <section id="home" class="relative border-b border-[#27272A] bg-transparent pb-12 pt-8 sm:pb-16 sm:pt-10" style="overflow: visible;">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A1A1AA] sm:text-[11px] sm:tracking-[0.2em]">
           <div>
@@ -399,79 +398,18 @@
           </div>
         </div>
 
-        <div class="relative flex flex-col gap-6 lg:block">
+        <div class="flex flex-col gap-6 sm:gap-8">
           <div class="pointer-events-none relative z-[1] select-none overflow-visible bg-transparent text-center">
             <h1
               id="hero-portfolio-word"
-              class="font-display text-[clamp(2.85rem,13.5vw,11.5rem)] font-bold uppercase leading-[0.94] tracking-[-0.035em] opacity-100"
+              class="font-display text-[clamp(2.85rem,13.5vw,10.5rem)] font-bold uppercase leading-[0.94] tracking-[-0.035em] opacity-100"
             >
               PORTFOLIO
             </h1>
           </div>
 
-          <!-- Framed Hero Portrait Card (Matte Charcoal #09090B + subtle Cyber Lime #CCFF00/30 border + bottom vignette) -->
-          <div
-            id="hero-portrait-wrapper"
-            class="relative z-[2] mx-auto flex w-full max-w-[390px] flex-col items-center gap-3 self-end bg-transparent opacity-100"
-          >
-            <div class="hero-portrait-frame">
-              <div
-                id="hero-portrait-placeholder"
-                class="hidden h-full w-full flex-col items-center justify-center gap-4 bg-[#09090B] p-6 text-center"
-              >
-                <div class="flex h-20 w-20 items-center justify-center rounded-2xl border border-[#CCFF00]/35 bg-[#121215] shadow-fiery-glow">
-                  <span class="font-display text-3xl font-bold tracking-tight text-[#CCFF00]">MI</span>
-          <!-- Seamless Hero Portrait Cutout (no border or placeholder card) -->
-          <div
-            id="hero-portrait-wrapper"
-            class="relative z-[2] mx-auto flex w-full max-w-[390px] flex-col items-center gap-3 self-end bg-transparent opacity-100"
-          >
-            <div class="hero-portrait-frame">
-              <img
-                id="hero-portrait-img"
-                src="/portrait.jpg"
-                alt="Muhammed Irfan Portrait"
-                class="h-full w-full object-cover object-top opacity-100"
-              />
-              <div class="hero-portrait-vignette" aria-hidden="true"></div>
-            </div>
-
-            <!-- Compact Canvas Preview Portrait Controls -->
-            <div class="flex w-full flex-wrap items-center justify-center gap-2 rounded-full border border-white/10 bg-[#111113]/95 px-3 py-1.5 backdrop-blur-md">
-              <label
-                for="hero-quick-upload"
-                class="cursor-pointer rounded-full bg-[#CCFF00] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#09090B] transition hover:bg-[#d4ff33]"
-              >
-                Upload Portrait
-              </label>
-              <input id="hero-quick-upload" type="file" accept="image/*" class="hidden" />
-              <button
-                id="hero-quick-url-btn"
-                type="button"
-                class="rounded-full border border-white/15 bg-[#18181B] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#F4F4F5] transition hover:border-[#CCFF00] hover:text-[#CCFF00]"
-              >
-                Paste Image URL
-              </button>
-              <div id="hero-quick-url-popover" class="hidden w-full items-center gap-1.5 pt-1">
-                <input
-                  id="hero-quick-url-input"
-                  type="url"
-                  placeholder="https://example.com/portrait.jpg"
-                  class="min-w-0 flex-1 rounded-full border border-white/15 bg-[#09090B] px-3 py-1 text-[11px] text-white placeholder-[#71717A] focus:border-[#CCFF00] focus:outline-none"
-                />
-                <button
-                  id="hero-quick-url-apply"
-                  type="button"
-                  class="rounded-full bg-[#CCFF00] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#09090B]"
-                >
-                  Apply
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="pointer-events-none relative z-20 grid grid-cols-1 items-end gap-8 pb-12 sm:pb-16 lg:absolute lg:inset-x-0 lg:bottom-0 lg:grid-cols-12 lg:gap-10 lg:pb-24">
-            <div class="pointer-events-auto space-y-5 lg:col-span-5">
+          <div class="relative z-20 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
+            <div class="space-y-5 lg:col-span-4">
               <div>
                 <p class="font-script text-xl italic text-[#CCFF00] sm:text-2xl">Hello, I'm</p>
                 <h2 class="mt-1 font-display text-3xl font-bold uppercase leading-[0.98] tracking-tight text-white sm:text-5xl lg:text-6xl">
@@ -501,9 +439,23 @@
               </div>
             </div>
 
-            <div class="hidden lg:col-span-3 lg:block"></div>
+            <!-- Seamless Hero Portrait Cutout (no border or placeholder card) -->
+            <div
+              id="hero-portrait-wrapper"
+              class="relative z-[2] mx-auto flex w-full max-w-[350px] flex-col items-center bg-transparent opacity-100 lg:col-span-4"
+            >
+              <div class="hero-portrait-frame">
+                <img
+                  id="hero-portrait-img"
+                  src="/portrait.jpg"
+                  alt="Muhammed Irfan Portrait"
+                  class="h-full w-full object-cover object-top opacity-100"
+                />
+                <div class="hero-portrait-vignette" aria-hidden="true"></div>
+              </div>
+            </div>
 
-            <div class="pointer-events-auto flex flex-col items-start gap-6 lg:col-span-4 lg:items-end lg:justify-self-end lg:text-right">
+            <div class="flex flex-col items-start gap-6 lg:col-span-4 lg:items-end lg:justify-self-end lg:text-right">
               <p id="hero-callout" class="max-w-xs font-script text-lg italic text-white/90 sm:text-xl">
                 Turning visuals into high-impact stories.
               </p>
@@ -1643,87 +1595,10 @@
         }
       }
 
-      function initQuickPortraitControls() {
-        const fileInput = document.getElementById('hero-quick-upload');
-        const urlBtn = document.getElementById('hero-quick-url-btn');
-        const popover = document.getElementById('hero-quick-url-popover');
-        const urlInput = document.getElementById('hero-quick-url-input');
-        const applyBtn = document.getElementById('hero-quick-url-apply');
-
-        if (urlBtn && popover && urlInput) {
-          urlBtn.addEventListener('click', () => {
-            popover.classList.toggle('hidden');
-            popover.classList.toggle('flex');
-            if (!popover.classList.contains('hidden')) urlInput.focus();
-          });
-        }
-
-        const applyUrl = () => {
-          if (!urlInput) return;
-          const safe = sanitizeUrl(urlInput.value.trim());
-          if (!safe) {
-            showToast('Enter a valid https:// or /path image URL');
-            return;
-          }
-          state.profile.profilePhoto = safe;
-          state.profile.aboutPhoto = safe;
-          saveState('Hero portrait updated');
-          if (popover) {
-            popover.classList.add('hidden');
-            popover.classList.remove('flex');
-          }
-        };
-
-        if (applyBtn) applyBtn.addEventListener('click', applyUrl);
-        if (urlInput) {
-          urlInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-              e.preventDefault();
-              applyUrl();
-            }
-          });
-        }
-
-        if (fileInput) {
-          fileInput.addEventListener('change', (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-              const img = new Image();
-              img.onload = () => {
-                const maxDim = 900;
-                let w = img.width;
-                let h = img.height;
-                if (w > maxDim || h > maxDim) {
-                  const ratio = Math.min(maxDim / w, maxDim / h);
-                  w = Math.round(w * ratio);
-                  h = Math.round(h * ratio);
-                }
-                const canvas = document.createElement('canvas');
-                canvas.width = w;
-                canvas.height = h;
-                const ctx = canvas.getContext('2d');
-                if (ctx) {
-                  ctx.drawImage(img, 0, 0, w, h);
-                  const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
-                  state.profile.profilePhoto = dataUrl;
-                  state.profile.aboutPhoto = dataUrl;
-                  saveState('Portrait uploaded to preview');
-                }
-              };
-              img.src = ev.target.result;
-            };
-            reader.readAsDataURL(file);
-          });
-        }
-      }
-
       function init() {
         if (initialized) return;
         initialized = true;
         renderAll();
-        initQuickPortraitControls();
         initCursorAndParallax();
         initLightbox();
         init3DTilt();
