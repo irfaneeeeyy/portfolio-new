@@ -122,7 +122,7 @@
       position: relative;
       z-index: 2;
       align-self: flex-end;
-      margin-top: 12px;
+      margin-top: 8px;
       margin-bottom: 0;
       padding-bottom: 0;
       perspective: 1000px;
@@ -159,19 +159,19 @@
       object-fit: cover;
       object-position: top center;
       display: block;
-      filter: contrast(1.06) brightness(0.98);
+      filter: grayscale(1) contrast(1.08) brightness(0.96);
     }
 
     @media (min-width: 768px) {
       #hero-portrait-wrapper {
-        margin-top: -70px;
+        margin-top: -54px;
       }
       .hero-portrait-frame {
         max-width: 390px;
       }
     }
 
-    /* Interactive Cursor, Spotlight & Magnetic CTA Effects (Desktop only) */
+    /* Interactive Cursor, Spotlight & Magnetic CTA Effects (Desktop only; standard cursor preserved) */
     #cursor-spotlight {
       position: fixed;
       top: 0;
@@ -185,10 +185,6 @@
       transform: translate3d(-999px, -999px, 0) translate(-50%, -50%);
       opacity: 0;
       transition: opacity 0.35s ease;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      body, a, button, .project-card { cursor: none !important; }
     }
 
     #cursor-dot {
@@ -272,10 +268,12 @@
     #hero-portfolio-word {
       position: relative;
       z-index: 1;
-      margin-top: 12px;
-      margin-bottom: -25px;
+      padding-top: 0.18em;
+      padding-bottom: 0.06em;
+      margin-top: 8px;
+      margin-bottom: -24px;
       background-color: transparent !important;
-      background-image: linear-gradient(to bottom, #F4F4F5 30%, rgba(244, 244, 245, 0.06) 100%);
+      background-image: linear-gradient(to bottom, #F4F4F5 32%, rgba(244, 244, 245, 0.08) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -283,8 +281,8 @@
 
     @media (min-width: 768px) {
       #hero-portfolio-word {
-        margin-top: 20px;
-        margin-bottom: -55px;
+        margin-top: 12px;
+        margin-bottom: -48px;
       }
     }
 
@@ -385,9 +383,9 @@
 
   <main class="relative z-10">
     <!-- Hero Section -->
-    <section id="home" class="relative min-h-[92vh] border-b border-[#27272A] bg-transparent pb-0 pt-4 sm:pt-6" style="overflow-x: clip;">
+    <section id="home" class="relative min-h-[92vh] border-b border-[#27272A] bg-transparent pb-0 pt-24 sm:pt-28" style="overflow: visible;">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A1A1AA] sm:text-[11px] sm:tracking-[0.2em]">
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A1A1AA] sm:text-[11px] sm:tracking-[0.2em]">
           <div>
             <span class="text-white">GRAPHIC DESIGNER</span>
             <span class="mx-1.5 text-[#CCFF00] sm:mx-2">/</span>
@@ -403,10 +401,10 @@
         </div>
 
         <div class="relative flex flex-col gap-6 lg:block">
-          <div class="pointer-events-none relative z-[1] select-none bg-transparent text-center">
+          <div class="pointer-events-none relative z-[1] select-none overflow-visible bg-transparent text-center">
             <h1
               id="hero-portfolio-word"
-              class="font-display text-[clamp(3.2rem,16vw,13.8rem)] font-bold uppercase leading-[0.86] tracking-[-0.04em] opacity-100 lg:leading-[0.82]"
+              class="font-display text-[clamp(2.85rem,13.5vw,11.5rem)] font-bold uppercase leading-[0.94] tracking-[-0.035em] opacity-100"
             >
               PORTFOLIO
             </h1>
@@ -540,90 +538,119 @@
           </div>
         </div>
       </div>
-  <!-- MY SKILLS / Tools I Master (Minimalist 3-Column Progress Grid) -->
-  <section id="skills" class="relative z-10 border-t border-white/[0.08] bg-[#09090B] py-20 sm:py-24">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mb-12">
-        <p class="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">MY SKILLS</p>
-        <h2 class="font-display text-3xl font-bold tracking-[-0.03em] text-[#F4F4F5] sm:text-4xl">
-          Tools I Master
-        </h2>
-        <div class="mt-3 h-1 w-14 rounded-full bg-[#CCFF00]"></div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="border-t border-white/[0.08] bg-[#09090B] py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <p class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">What I Do</p>
+          <h2 class="font-display text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">Services</h2>
+        </div>
+        <div id="services-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
       </div>
+    </section>
 
-      <div class="grid grid-cols-1 gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-        <!-- 1. Adobe Photoshop -->
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-[#141417] font-display text-xs font-bold text-[#CCFF00]">Ps</span>
-              <span class="text-sm font-medium text-[#F4F4F5]">Adobe Photoshop</span>
-            </div>
-            <span class="font-mono text-xs font-semibold text-[#A1A1AA]">95%</span>
-          </div>
-          <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C20]">
-            <div class="h-full rounded-full bg-[#CCFF00]" style="width: 95%;"></div>
-          </div>
+    <!-- MY SKILLS / Tools I Master (Minimalist 5-Tool Grid) -->
+    <section id="skills" class="relative z-10 border-t border-white/[0.08] bg-[#09090B] py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-12">
+          <p class="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">MY SKILLS</p>
+          <h2 class="font-display text-3xl font-bold tracking-[-0.03em] text-[#F4F4F5] sm:text-4xl">
+            Tools I Master
+          </h2>
+          <div class="mt-3 h-1 w-14 rounded-full bg-[#CCFF00]"></div>
         </div>
 
-        <!-- 2. Adobe Premiere Pro -->
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-[#141417] font-display text-xs font-bold text-[#CCFF00]">Pr</span>
-              <span class="text-sm font-medium text-[#F4F4F5]">Adobe Premiere Pro</span>
+        <div class="grid grid-cols-1 gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-[#141417] font-display text-xs font-bold text-[#CCFF00]">Ps</span>
+                <span class="text-sm font-medium text-[#F4F4F5]">Adobe Photoshop</span>
+              </div>
+              <span class="font-mono text-xs font-semibold text-[#A1A1AA]">95%</span>
             </div>
-            <span class="font-mono text-xs font-semibold text-[#A1A1AA]">95%</span>
+            <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C20]">
+              <div class="h-full rounded-full bg-[#CCFF00]" style="width: 95%;"></div>
+            </div>
           </div>
-          <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C20]">
-            <div class="h-full rounded-full bg-[#CCFF00]" style="width: 95%;"></div>
-          </div>
-        </div>
 
-        <!-- 3. Adobe Lightroom -->
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-[#141417] font-display text-xs font-bold text-[#CCFF00]">Lr</span>
-              <span class="text-sm font-medium text-[#F4F4F5]">Adobe Lightroom</span>
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-[#141417] font-display text-xs font-bold text-[#CCFF00]">Pr</span>
+                <span class="text-sm font-medium text-[#F4F4F5]">Adobe Premiere Pro</span>
+              </div>
+              <span class="font-mono text-xs font-semibold text-[#A1A1AA]">95%</span>
             </div>
-            <span class="font-mono text-xs font-semibold text-[#A1A1AA]">90%</span>
+            <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C20]">
+              <div class="h-full rounded-full bg-[#CCFF00]" style="width: 95%;"></div>
+            </div>
           </div>
-          <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C20]">
-            <div class="h-full rounded-full bg-[#CCFF00]" style="width: 90%;"></div>
-          </div>
-        </div>
 
-        <!-- 4. CapCut -->
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-[#141417] font-display text-xs font-bold text-[#CCFF00]">Cc</span>
-              <span class="text-sm font-medium text-[#F4F4F5]">CapCut</span>
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-[#141417] font-display text-xs font-bold text-[#CCFF00]">Lr</span>
+                <span class="text-sm font-medium text-[#F4F4F5]">Adobe Lightroom</span>
+              </div>
+              <span class="font-mono text-xs font-semibold text-[#A1A1AA]">90%</span>
             </div>
-            <span class="font-mono text-xs font-semibold text-[#A1A1AA]">90%</span>
+            <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C20]">
+              <div class="h-full rounded-full bg-[#CCFF00]" style="width: 90%;"></div>
+            </div>
           </div>
-          <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C20]">
-            <div class="h-full rounded-full bg-[#CCFF00]" style="width: 90%;"></div>
-          </div>
-        </div>
 
-        <!-- 5. Canva -->
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-[#141417] font-display text-xs font-bold text-[#CCFF00]">Cv</span>
-              <span class="text-sm font-medium text-[#F4F4F5]">Canva</span>
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-[#141417] font-display text-xs font-bold text-[#CCFF00]">Cc</span>
+                <span class="text-sm font-medium text-[#F4F4F5]">CapCut</span>
+              </div>
+              <span class="font-mono text-xs font-semibold text-[#A1A1AA]">90%</span>
             </div>
-            <span class="font-mono text-xs font-semibold text-[#A1A1AA]">90%</span>
+            <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C20]">
+              <div class="h-full rounded-full bg-[#CCFF00]" style="width: 90%;"></div>
+            </div>
           </div>
-          <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C20]">
-            <div class="h-full rounded-full bg-[#CCFF00]" style="width: 90%;"></div>
+
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-[#141417] font-display text-xs font-bold text-[#CCFF00]">Cv</span>
+                <span class="text-sm font-medium text-[#F4F4F5]">Canva</span>
+              </div>
+              <span class="font-mono text-xs font-semibold text-[#A1A1AA]">90%</span>
+            </div>
+            <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C20]">
+              <div class="h-full rounded-full bg-[#CCFF00]" style="width: 90%;"></div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="border-t border-white/[0.08] bg-[#0B0B0E] py-20 sm:py-24">
+      <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+        <div>
+          <p class="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">Let's Collaborate</p>
+          <h2 class="font-display text-3xl font-bold uppercase tracking-[-0.03em] text-white sm:text-5xl">
+            Have a project in mind?
+          </h2>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a id="contact-whatsapp-btn" href="https://wa.me/918086921358" target="_blank" rel="noopener noreferrer" class="rounded-full bg-[#CCFF00] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#09090B] transition hover:bg-[#d4ff33]">
+            WhatsApp Now ↗
+          </a>
+          <a id="contact-email-btn" href="mailto:irfandesign.in@gmail.com" class="rounded-full border border-white/15 bg-[#121215] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white transition hover:border-[#CCFF00] hover:text-[#CCFF00]">
+            IRFANDESIGN.IN@GMAIL.COM ↗
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- Balanced 3-Column Footer -->
   <footer class="relative z-10 border-t border-white/[0.08] bg-[#09090B] pt-14 pb-8">
@@ -769,8 +796,6 @@
 
       const STORAGE_KEY = 'irfan_design_portfolio_state_v1';
       const SESSION_KEY = 'irfan_admin_authed';
-      // NOTE: Client-side passcodes are UI convenience gates only.
-      // Protect real mutations/uploads server-side or via Vercel Deployment Protection.
       const FALLBACK_ADMIN_PASSCODE = 'irfan2026';
 
       const FALLBACK_SVG =
@@ -811,7 +836,7 @@
         },
         categories: ['All', 'Posters', 'Brand Identity', 'Video Edits'],
         marquee: ['GRAPHIC DESIGN', 'POSTER CAMPAIGNS', 'BRAND IDENTITY', 'REEL EDITING', 'MOTION GRAPHICS', 'PHOTO MANIPULATION'],
-        toolkit: ['Photoshop', 'Premiere Pro', 'After Effects', 'Illustrator', 'Lightroom', 'CapCut'],
+        toolkit: ['Photoshop', 'Premiere Pro', 'Lightroom', 'CapCut', 'Canva'],
         services: [
           { title: 'Poster Campaigns', desc: 'High-impact social media posters, event flyers, and promotional visuals built to stop the scroll.' },
           { title: 'Brand Identity', desc: 'Cohesive logos, typography systems, and visual guidelines for modern creators and businesses.' },
@@ -819,9 +844,9 @@
           { title: 'Motion Graphics', desc: 'Clean kinetic typography, logo reveals, and animated campaign assets tailored for digital feeds.' },
         ],
         works: [
-          { title: 'Neon Pulse Festival', category: 'Posters', year: '2026', accent: '#CCFF00', image: '', description: 'High-contrast key visual and social media poster campaign for a live electronic music night.', tools: ['Ps', 'Ai'] },
-          { title: 'Kochi Roasters Identity', category: 'Brand Identity', year: '2026', accent: '#FF5500', image: '', description: 'Complete minimalist brand identity system, packaging direction, and launch graphics.', tools: ['Ai', 'Ps'] },
-          { title: 'Apex Streetwear Reel', category: 'Video Edits', year: '2026', accent: '#E11D48', image: '', description: 'Fast-paced 30-second launch reel featuring speed ramps, sound design, and bold title cards.', tools: ['Pr', 'Ae', 'CapCut'] },
+          { title: 'Neon Pulse Festival', category: 'Posters', year: '2026', accent: '#CCFF00', image: '', description: 'High-contrast key visual and social media poster campaign for a live electronic music night.', tools: ['Ps', 'Lr'] },
+          { title: 'Kochi Roasters Identity', category: 'Brand Identity', year: '2026', accent: '#FF5500', image: '', description: 'Complete minimalist brand identity system, packaging direction, and launch graphics.', tools: ['Ps', 'Cv'] },
+          { title: 'Apex Streetwear Reel', category: 'Video Edits', year: '2026', accent: '#E11D48', image: '', description: 'Fast-paced 30-second launch reel featuring speed ramps, sound design, and bold title cards.', tools: ['Pr', 'CapCut'] },
           { title: 'Monochrome Editorial Series', category: 'Posters', year: '2026', accent: '#2563EB', image: '', description: 'Minimalist typographic poster series exploring contrast, grid balance, and visual rhythm.', tools: ['Ps', 'Lr'] },
         ],
         contact: {
@@ -1304,7 +1329,7 @@
                     <div class="flex-1 space-y-3">
                       <div>
                         <label class="${labelCls}" for="adm-hero-file">Upload Image (auto-compressed for storage)</label>
-                        <input id="adm-hero-file" type="file" accept="image/*" class="block w-full cursor-pointer rounded-xl border border-white/10 bg-[#050505] px-3 py-2 text-xs text-[#A1A1AA] file:mr-3 file:rounded-lg file:border-0 file:bg-[#CCFF00] file:px-3 file:py-1 file:text-[10px] file:font-bold file:uppercase file:tracking-wider file:text-[#09090B] hover:file:bg-[#d4ff33]" />
+                        <input id="adm-hero-file" type="file" accept="image/*" class="block w-full cursor-pointer rounded-xl border border-white/10 bg-[#050505] px-3 py-2 text-xs text-[#A1A1AA] file:mr-3 file:rounded-lg file:border-0 file:bg-[#CCFF00] file:px-3 py-1 file:text-[10px] file:font-bold file:uppercase file:tracking-wider file:text-[#09090B] hover:file:bg-[#d4ff33]" />
                       </div>
                       <div>
                         <label class="${labelCls}" for="adm-hero-url">Or Direct Image URL / Path</label>
@@ -1349,9 +1374,7 @@
               }
             };
 
-            if (previewImg) {
-              previewImg.onerror = () => updatePreview('');
-            }
+            if (previewImg) previewImg.onerror = () => updatePreview('');
             if (urlInput) {
               urlInput.addEventListener('input', () => {
                 pendingPhoto = urlInput.value.trim();
@@ -1435,7 +1458,7 @@
                   </div>
                   <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <input id="adm-work-image" type="text" placeholder="Image URL or ./path.jpg" class="${inputCls}" />
-                    <input id="adm-work-tools" type="text" placeholder="Tools (Ps, Ai, Pr, CapCut)" class="${inputCls}" />
+                    <input id="adm-work-tools" type="text" placeholder="Tools (Ps, Pr, Lr, CapCut, Cv)" class="${inputCls}" />
                   </div>
                   <textarea id="adm-work-desc" rows="2" placeholder="Short description" class="${inputCls}"></textarea>
                   <button type="submit" class="rounded-full bg-[#CCFF00] px-5 py-2 text-xs font-bold uppercase tracking-wider text-[#09090B] transition hover:bg-[#d4ff33]">+ Add Project</button>
