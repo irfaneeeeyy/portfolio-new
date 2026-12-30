@@ -6,7 +6,6 @@
   <title>IRFAN.DESIGN — Muhammed Irfan | Graphic Designer & Video Editor</title>
 
   <!-- SEO, Open Graph & Twitter Card Share Meta Tags -->
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="description" content="Graphic Designer & Video Editor crafting bold visuals, social media posters, brand identities, and dynamic video edits." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://irfaneeeeyy.vercel.app/" />
@@ -1153,9 +1152,6 @@
 
       const STORAGE_KEY = 'irfan_design_portfolio_state_v1';
       const SESSION_KEY = 'irfan_admin_authed';
-      // NOTE: Client-side passcodes are UI gates only — do NOT store real API keys, tokens,
-      // or sensitive credentials here. Protect real mutations/uploads server-side or via
-      // Vercel Deployment Protection / authenticated API routes.
       const FALLBACK_ADMIN_PASSCODE = 'irfan2026';
 
       const FALLBACK_SVG =
@@ -1293,22 +1289,6 @@
           .replace(/'/g, '&#39;');
       }
 
-      // Strictly allow https:, mailto:, relative paths, or our internal image data URI fallback
-      function sanitizeUrl(raw, allowMailto = false) {
-        const val = String(raw == null ? '' : raw).trim();
-        if (!val) return '';
-        if (val.startsWith('./') || val.startsWith('/') || val.startsWith('#')) return val;
-        if (val === FALLBACK_SVG) return val;
-        try {
-          const parsed = new URL(val, window.location.origin);
-          if (parsed.protocol === 'https:') return parsed.href;
-          if (allowMailto && parsed.protocol === 'mailto:') return val;
-        } catch (err) {
-          return '';
-        }
-        return '';
-      }
-
       function renderProfileAndHero() {
         const p = state.profile || DEFAULT_STATE.profile;
         const setText = (id, val) => {
@@ -1364,7 +1344,7 @@
               heroPlaceholder.classList.add('flex');
             }
           };
-          heroImg.src = sanitizeUrl(p.profilePhoto) || FALLBACK_SVG;
+          heroImg.src = p.profilePhoto;
         }
 
         const aboutImg = document.getElementById('about-photo-img');
@@ -1377,7 +1357,7 @@
               aboutPlaceholder.classList.add('flex');
             }
           };
-          aboutImg.src = sanitizeUrl(p.aboutPhoto) || FALLBACK_SVG;
+          aboutImg.src = p.aboutPhoto;
         }
       }
 
@@ -1449,7 +1429,7 @@
 
           gridEl.innerHTML = filtered
             .map((w, idx) => {
-              const imgSrc = sanitizeUrl(w.image) || FALLBACK_SVG;
+              const imgSrc = w.image || FALLBACK_SVG;
               return `
                 <article
                   class="poster-card project-card group flex cursor-pointer flex-col"
@@ -1537,9 +1517,7 @@
       function renderContact() {
         const c = state.contact || DEFAULT_STATE.contact;
         const waHref = `https://wa.me/${String(c.whatsapp || '').replace(/\D/g, '')}`;
-        const mailHref = sanitizeUrl(`mailto:${c.email || 'hello@irfan.design'}`, true) || 'mailto:hello@irfan.design';
-        const igHref = sanitizeUrl(c.igUrl) || 'https://instagram.com/raw.cutting';
-        const behanceHref = sanitizeUrl(c.behanceUrl) || 'https://behance.net';
+        const mailHref = `mailto:${c.email || 'hello@irfan.design'}`;
 
         const setHref = (id, href) => {
           const el = document.getElementById(id);
@@ -1563,12 +1541,12 @@
         setText('footer-email-text', c.email || 'hello@irfan.design');
         setText('contact-email-btn', `${String(c.email || 'hello@irfan.design').toUpperCase()} ↗`);
 
-        setHref('about-ig-btn', igHref);
-        setHref('footer-ig-icon', igHref);
-        setHref('footer-ig-text', igHref);
+        setHref('about-ig-btn', c.igUrl || 'https://instagram.com/raw.cutting');
+        setHref('footer-ig-icon', c.igUrl || 'https://instagram.com/raw.cutting');
+        setHref('footer-ig-text', c.igUrl || 'https://instagram.com/raw.cutting');
         setText('footer-ig-text', c.igHandle || '@raw.cutting');
 
-        setHref('footer-behance-icon', behanceHref);
+        setHref('footer-behance-icon', c.behanceUrl || 'https://behance.net');
         setText('footer-copyright', c.copyright || DEFAULT_STATE.contact.copyright);
       }
 
@@ -1596,7 +1574,7 @@
             this.onerror = null;
             this.src = FALLBACK_SVG;
           };
-          imgEl.src = sanitizeUrl(w.image) || FALLBACK_SVG;
+          imgEl.src = w.image || FALLBACK_SVG;
           imgEl.alt = w.title || '';
         }
 
@@ -1960,7 +1938,7 @@
                   category: document.getElementById('adm-work-category').value.trim() || 'Posters',
                   year: document.getElementById('adm-work-year').value.trim() || '2026',
                   accent: '#CCFF00',
-                  image: sanitizeUrl(document.getElementById('adm-work-image').value.trim()),
+                  image: document.getElementById('adm-work-image').value.trim(),
                   description: document.getElementById('adm-work-desc').value.trim(),
                   tools: toolsRaw ? toolsRaw.split(',').map((t) => t.trim()).filter(Boolean) : ['Ps'],
                 });
