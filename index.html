@@ -117,14 +117,14 @@
       animation: shake 0.35s ease-in-out;
     }
 
-    /* Hero Portrait Frame: Matte Charcoal (#09090B) with subtle Cyber Lime (#CCFF00) border */
+    /* Hero Portrait Frame: Matte Charcoal (#09090B) rounded studio card with #CCFF00/30 border */
+    /* Hero Portrait Cutout: Seamless blend into #09090B with radial & bottom vignette */
     #hero-portrait-wrapper {
       position: relative;
       z-index: 2;
       align-self: flex-end;
-      margin-top: 8px;
-      margin-bottom: 0;
-      padding-bottom: 0;
+      margin-top: 12px;
+      margin-bottom: 16px;
       perspective: 1000px;
       transform-style: preserve-3d;
       will-change: transform;
@@ -135,12 +135,10 @@
       width: 100%;
       max-width: 340px;
       aspect-ratio: 3 / 4;
-      border-radius: 24px 24px 0 0;
-      border: 1px solid rgba(204, 255, 0, 0.28);
-      border-bottom: none;
-      background: #09090B;
+      background: transparent;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 24px rgba(204, 255, 0, 0.06);
+      -webkit-mask-image: radial-gradient(ellipse 74% 78% at 50% 42%, #000 58%, transparent 100%);
+      mask-image: radial-gradient(ellipse 74% 78% at 50% 42%, #000 58%, transparent 100%);
     }
 
     .hero-portrait-vignette {
@@ -149,8 +147,8 @@
       pointer-events: none;
       z-index: 3;
       background:
-        radial-gradient(ellipse at 50% 38%, transparent 38%, rgba(9, 9, 11, 0.72) 100%),
-        linear-gradient(to bottom, rgba(9, 9, 11, 0.25) 0%, transparent 20%, transparent 68%, #09090B 100%);
+        radial-gradient(ellipse at 50% 42%, transparent 45%, rgba(9, 9, 11, 0.72) 100%),
+        linear-gradient(to bottom, transparent 52%, #09090B 100%);
     }
 
     #hero-portrait-img {
@@ -159,12 +157,13 @@
       object-fit: cover;
       object-position: top center;
       display: block;
-      filter: grayscale(1) contrast(1.08) brightness(0.96);
+      filter: grayscale(1) contrast(1.25);
     }
 
     @media (min-width: 768px) {
       #hero-portrait-wrapper {
         margin-top: -54px;
+        margin-bottom: 24px;
       }
       .hero-portrait-frame {
         max-width: 390px;
@@ -410,10 +409,10 @@
             </h1>
           </div>
 
-          <!-- Clean Framed Hero Portrait (Matte Charcoal #09090B + subtle Cyber Lime #CCFF00 border + safe initials fallback) -->
+          <!-- Framed Hero Portrait Card (Matte Charcoal #09090B + subtle Cyber Lime #CCFF00/30 border + bottom vignette) -->
           <div
             id="hero-portrait-wrapper"
-            class="pointer-events-none relative z-[2] mx-auto flex w-full justify-center self-end bg-transparent pb-0 mb-0 opacity-100"
+            class="relative z-[2] mx-auto flex w-full max-w-[390px] flex-col items-center gap-3 self-end bg-transparent opacity-100"
           >
             <div class="hero-portrait-frame">
               <div
@@ -422,19 +421,52 @@
               >
                 <div class="flex h-20 w-20 items-center justify-center rounded-2xl border border-[#CCFF00]/35 bg-[#121215] shadow-fiery-glow">
                   <span class="font-display text-3xl font-bold tracking-tight text-[#CCFF00]">MI</span>
-                </div>
-                <div>
-                  <p class="font-display text-sm font-bold uppercase tracking-[0.2em] text-[#F4F4F5]">Muhammed Irfan</p>
-                  <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#A1A1AA]">IRFAN.DESIGN // 2026</p>
-                </div>
-              </div>
+          <!-- Seamless Hero Portrait Cutout (no border or placeholder card) -->
+          <div
+            id="hero-portrait-wrapper"
+            class="relative z-[2] mx-auto flex w-full max-w-[390px] flex-col items-center gap-3 self-end bg-transparent opacity-100"
+          >
+            <div class="hero-portrait-frame">
               <img
                 id="hero-portrait-img"
-                src="./profile.png"
+                src="/portrait.jpg"
                 alt="Muhammed Irfan Portrait"
-                class="opacity-100"
+                class="h-full w-full object-cover object-top opacity-100"
               />
               <div class="hero-portrait-vignette" aria-hidden="true"></div>
+            </div>
+
+            <!-- Compact Canvas Preview Portrait Controls -->
+            <div class="flex w-full flex-wrap items-center justify-center gap-2 rounded-full border border-white/10 bg-[#111113]/95 px-3 py-1.5 backdrop-blur-md">
+              <label
+                for="hero-quick-upload"
+                class="cursor-pointer rounded-full bg-[#CCFF00] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#09090B] transition hover:bg-[#d4ff33]"
+              >
+                Upload Portrait
+              </label>
+              <input id="hero-quick-upload" type="file" accept="image/*" class="hidden" />
+              <button
+                id="hero-quick-url-btn"
+                type="button"
+                class="rounded-full border border-white/15 bg-[#18181B] px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#F4F4F5] transition hover:border-[#CCFF00] hover:text-[#CCFF00]"
+              >
+                Paste Image URL
+              </button>
+              <div id="hero-quick-url-popover" class="hidden w-full items-center gap-1.5 pt-1">
+                <input
+                  id="hero-quick-url-input"
+                  type="url"
+                  placeholder="https://example.com/portrait.jpg"
+                  class="min-w-0 flex-1 rounded-full border border-white/15 bg-[#09090B] px-3 py-1 text-[11px] text-white placeholder-[#71717A] focus:border-[#CCFF00] focus:outline-none"
+                />
+                <button
+                  id="hero-quick-url-apply"
+                  type="button"
+                  class="rounded-full bg-[#CCFF00] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#09090B]"
+                >
+                  Apply
+                </button>
+              </div>
             </div>
           </div>
 
@@ -823,8 +855,8 @@
           nameLine2: 'IRFAN',
           heroRole: 'GRAPHIC DESIGNER & VIDEO EDITOR',
           heroCallout: 'Turning visuals into high-impact stories.',
-          profilePhoto: './profile.png',
-          aboutPhoto: './profile.png',
+          profilePhoto: '/portrait.jpg',
+          aboutPhoto: '/portrait.jpg',
           displayName: 'MUHAMMED IRFAN',
           heroBio: 'Crafting bold visuals, social media posters, brand identities, and dynamic video edits built to stop the scroll.',
           aboutBio: "I'm a Kerala-based Graphic Designer & Video Editor specializing in scroll-stopping social media posters, bold brand identities, and high-energy reel edits that help creators and brands stand out.",
@@ -944,37 +976,26 @@
         }
 
         const heroImg = document.getElementById('hero-portrait-img');
-        const heroPlaceholder = document.getElementById('hero-portrait-placeholder');
         if (heroImg) {
-          const heroSrc = sanitizeUrl(p.profilePhoto);
-          if (!heroSrc) {
-            heroImg.classList.add('hidden');
-            if (heroPlaceholder) {
-              heroPlaceholder.classList.remove('hidden');
-              heroPlaceholder.classList.add('flex');
+          const cmsPhoto = sanitizeUrl(p.profilePhoto);
+          const candidateSrc = cmsPhoto || '/portrait.jpg';
+          heroImg.onerror = () => {
+            if (heroImg.getAttribute('data-tried-default') !== '1' && candidateSrc !== '/portrait.jpg') {
+              heroImg.setAttribute('data-tried-default', '1');
+              heroImg.src = '/portrait.jpg';
+              return;
             }
-          } else {
-            heroImg.onerror = () => {
-              heroImg.classList.add('hidden');
-              if (heroPlaceholder) {
-                heroPlaceholder.classList.remove('hidden');
-                heroPlaceholder.classList.add('flex');
-              }
-            };
-            heroImg.onload = () => {
-              heroImg.classList.remove('hidden');
-              if (heroPlaceholder) {
-                heroPlaceholder.classList.add('hidden');
-                heroPlaceholder.classList.remove('flex');
-              }
-            };
-            heroImg.src = heroSrc;
-          }
+            heroImg.onerror = null;
+            heroImg.src = FALLBACK_SVG;
+          };
+          heroImg.removeAttribute('data-tried-default');
+          heroImg.src = candidateSrc;
         }
 
         const aboutImg = document.getElementById('about-photo-img');
         const aboutPlaceholder = document.getElementById('about-photo-placeholder');
-        if (aboutImg && p.aboutPhoto) {
+        if (aboutImg) {
+          const aboutSrc = sanitizeUrl(p.aboutPhoto) || sanitizeUrl(p.profilePhoto) || '/portrait.jpg';
           aboutImg.onerror = () => {
             aboutImg.classList.add('hidden');
             if (aboutPlaceholder) {
@@ -982,7 +1003,14 @@
               aboutPlaceholder.classList.add('flex');
             }
           };
-          aboutImg.src = sanitizeUrl(p.aboutPhoto) || './profile.png';
+          aboutImg.onload = () => {
+            aboutImg.classList.remove('hidden');
+            if (aboutPlaceholder) {
+              aboutPlaceholder.classList.add('hidden');
+              aboutPlaceholder.classList.remove('flex');
+            }
+          };
+          aboutImg.src = aboutSrc;
         }
       }
 
@@ -1320,11 +1348,7 @@
                   </div>
                   <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
                     <div class="relative h-28 w-24 shrink-0 overflow-hidden rounded-xl border border-[#CCFF00]/30 bg-[#09090B]">
-                      <div id="adm-hero-preview-fallback" class="${currentHeroSrc ? 'hidden' : 'flex'} h-full w-full flex-col items-center justify-center text-center">
-                        <span class="font-display text-lg font-bold text-[#CCFF00]">MI</span>
-                        <span class="text-[8px] uppercase tracking-widest text-[#A1A1AA]">No Photo</span>
-                      </div>
-                      <img id="adm-hero-preview-img" src="${escapeHtml(currentHeroSrc)}" alt="Hero preview" class="${currentHeroSrc ? '' : 'hidden'} h-full w-full object-cover object-top" />
+                      <img id="adm-hero-preview-img" src="${escapeHtml(currentHeroSrc || FALLBACK_SVG)}" alt="Hero preview" class="h-full w-full object-cover object-top" />
                     </div>
                     <div class="flex-1 space-y-3">
                       <div>
@@ -1352,7 +1376,6 @@
               </form>`;
 
             const previewImg = document.getElementById('adm-hero-preview-img');
-            const previewFallback = document.getElementById('adm-hero-preview-fallback');
             const urlInput = document.getElementById('adm-hero-url');
             const fileInput = document.getElementById('adm-hero-file');
             const removeBtn = document.getElementById('adm-hero-remove-btn');
@@ -1361,16 +1384,8 @@
 
             const updatePreview = (src) => {
               const safe = sanitizeUrl(src);
-              if (safe && previewImg && previewFallback) {
-                previewImg.src = safe;
-                previewImg.classList.remove('hidden');
-                previewFallback.classList.add('hidden');
-                previewFallback.classList.remove('flex');
-              } else if (previewImg && previewFallback) {
-                previewImg.src = '';
-                previewImg.classList.add('hidden');
-                previewFallback.classList.remove('hidden');
-                previewFallback.classList.add('flex');
+              if (previewImg) {
+                previewImg.src = safe || FALLBACK_SVG;
               }
             };
 
@@ -1546,88 +1561,169 @@
         const handleTripleClick = () => {
           secretClicks += 1;
           clearTimeout(secretTimer);
-          secretTimer = setTimeout(() => { secretClicks = 0; }, 600);
-          if (secretClicks >= 3) { secretClicks = 0; openAdmin(); }
+          secretTimer = setTimeout(() => { secretClicks = 0; }, 500);
+          if (secretClicks >= 3) {
+            secretClicks = 0;
+            openAdmin();
+          }
         };
 
         if (navLogo) navLogo.addEventListener('click', handleTripleClick);
         if (footerLogo) footerLogo.addEventListener('click', handleTripleClick);
-        document.addEventListener('keydown', (e) => {
-          if ((e.ctrlKey || e.metaKey) && e.shiftKey && String(e.key).toLowerCase() === 'a') {
-            e.preventDefault();
-            openAdmin();
-          }
-        });
 
-        if (loginClose && loginModal) loginClose.addEventListener('click', () => { loginModal.classList.add('hidden'); loginModal.classList.remove('flex'); });
-        if (panelClose && panelModal) panelClose.addEventListener('click', () => { panelModal.classList.add('hidden'); panelModal.classList.remove('flex'); });
-        if (exportBtn) exportBtn.addEventListener('click', () => {
-          try {
-            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'irfan-portfolio-config.json';
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast('Config exported as JSON');
-          } catch (err) {
-            showToast('Export failed');
-          }
-        });
-        if (logoutBtn && panelModal) logoutBtn.addEventListener('click', () => {
-          sessionStorage.removeItem(SESSION_KEY);
-          panelModal.classList.add('hidden'); panelModal.classList.remove('flex');
-          showToast('Admin panel locked');
-        });
-        if (resetBtn) resetBtn.addEventListener('click', () => {
-          state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-          saveState('Defaults restored');
-          renderAdminTab();
-        });
-        if (loginForm) loginForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const val = (passInput && passInput.value.trim()) || '';
-          if (val === FALLBACK_ADMIN_PASSCODE) {
-            sessionStorage.setItem(SESSION_KEY, 'true');
-            if (loginErr) loginErr.classList.add('hidden');
-            if (passInput) passInput.value = '';
-            if (loginModal) { loginModal.classList.add('hidden'); loginModal.classList.remove('flex'); }
-            activeAdminTab = 'profile';
+        if (loginClose && loginModal) {
+          loginClose.addEventListener('click', () => {
+            loginModal.classList.add('hidden');
+            loginModal.classList.remove('flex');
+          });
+        }
+
+        if (loginForm) {
+          loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const entered = (passInput && passInput.value || '').trim();
+            if (entered === FALLBACK_ADMIN_PASSCODE) {
+              sessionStorage.setItem(SESSION_KEY, 'true');
+              if (loginErr) loginErr.classList.add('hidden');
+              if (passInput) passInput.value = '';
+              if (loginModal) {
+                loginModal.classList.add('hidden');
+                loginModal.classList.remove('flex');
+              }
+              openAdmin();
+            } else if (loginErr && loginCard) {
+              loginErr.textContent = 'Invalid passcode. Try again.';
+              loginErr.classList.remove('hidden');
+              loginCard.classList.remove('shake');
+              void loginCard.offsetWidth;
+              loginCard.classList.add('shake');
+            }
+          });
+        }
+
+        if (panelClose && panelModal) {
+          panelClose.addEventListener('click', () => {
+            panelModal.classList.add('hidden');
+            panelModal.classList.remove('flex');
+          });
+        }
+
+        if (logoutBtn && panelModal) {
+          logoutBtn.addEventListener('click', () => {
+            sessionStorage.removeItem(SESSION_KEY);
+            panelModal.classList.add('hidden');
+            panelModal.classList.remove('flex');
+            showToast('Admin locked');
+          });
+        }
+
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            saveState('Defaults restored');
             renderAdminTab();
-            if (panelModal) { panelModal.classList.remove('hidden'); panelModal.classList.add('flex'); }
-            showToast('Admin panel unlocked');
-          } else {
-            if (loginErr) { loginErr.textContent = 'Incorrect passcode. Please try again.'; loginErr.classList.remove('hidden'); }
-            if (loginCard) { loginCard.classList.remove('shake'); void loginCard.offsetWidth; loginCard.classList.add('shake'); }
-          }
-        });
+          });
+        }
+
+        if (exportBtn) {
+          exportBtn.addEventListener('click', () => {
+            try {
+              const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = 'irfan-portfolio-config.json';
+              a.click();
+              URL.revokeObjectURL(url);
+              showToast('Config exported');
+            } catch (err) {
+              showToast('Export failed');
+            }
+          });
+        }
       }
 
-      function initInlineMonogramIcons() {
-        const appleLink = document.getElementById('apple-touch-icon-link');
-        if (!appleLink) return;
-        try {
-          const canvas = document.createElement('canvas');
-          canvas.width = 180; canvas.height = 180;
-          const ctx = canvas.getContext('2d');
-          if (!ctx) return;
-          ctx.fillStyle = '#09090B';
-          ctx.fillRect(0, 0, 180, 180);
-          ctx.fillStyle = '#CCFF00';
-          ctx.fill(new Path2D('M38 40h46l20 20v16l-20 20H58v44H38V40zm20 18v20h22l8-8v-4l-8-8H58z'));
-          ctx.fill(new Path2D('M98 40h44v18h-26v18h22v18h-22v46H98V40z'));
-          appleLink.setAttribute('href', canvas.toDataURL('image/png'));
-        } catch (err) {}
+      function initQuickPortraitControls() {
+        const fileInput = document.getElementById('hero-quick-upload');
+        const urlBtn = document.getElementById('hero-quick-url-btn');
+        const popover = document.getElementById('hero-quick-url-popover');
+        const urlInput = document.getElementById('hero-quick-url-input');
+        const applyBtn = document.getElementById('hero-quick-url-apply');
+
+        if (urlBtn && popover && urlInput) {
+          urlBtn.addEventListener('click', () => {
+            popover.classList.toggle('hidden');
+            popover.classList.toggle('flex');
+            if (!popover.classList.contains('hidden')) urlInput.focus();
+          });
+        }
+
+        const applyUrl = () => {
+          if (!urlInput) return;
+          const safe = sanitizeUrl(urlInput.value.trim());
+          if (!safe) {
+            showToast('Enter a valid https:// or /path image URL');
+            return;
+          }
+          state.profile.profilePhoto = safe;
+          state.profile.aboutPhoto = safe;
+          saveState('Hero portrait updated');
+          if (popover) {
+            popover.classList.add('hidden');
+            popover.classList.remove('flex');
+          }
+        };
+
+        if (applyBtn) applyBtn.addEventListener('click', applyUrl);
+        if (urlInput) {
+          urlInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              applyUrl();
+            }
+          });
+        }
+
+        if (fileInput) {
+          fileInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              const img = new Image();
+              img.onload = () => {
+                const maxDim = 900;
+                let w = img.width;
+                let h = img.height;
+                if (w > maxDim || h > maxDim) {
+                  const ratio = Math.min(maxDim / w, maxDim / h);
+                  w = Math.round(w * ratio);
+                  h = Math.round(h * ratio);
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                if (ctx) {
+                  ctx.drawImage(img, 0, 0, w, h);
+                  const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+                  state.profile.profilePhoto = dataUrl;
+                  state.profile.aboutPhoto = dataUrl;
+                  saveState('Portrait uploaded to preview');
+                }
+              };
+              img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+          });
+        }
       }
 
       function init() {
         if (initialized) return;
         initialized = true;
-        initInlineMonogramIcons();
         renderAll();
+        initQuickPortraitControls();
         initCursorAndParallax();
         initLightbox();
         init3DTilt();
