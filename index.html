@@ -117,27 +117,12 @@
       animation: shake 0.35s ease-in-out;
     }
 
-    #hero-portrait-img {
-      height: 85vh;
-      max-height: 95vh;
-      width: auto;
-      object-fit: contain;
-      object-position: bottom center;
-      margin-bottom: 0;
-      padding-bottom: 0;
-      display: block;
-      background: transparent !important;
-      filter: contrast(1.12) brightness(1.03) saturate(0);
-      mix-blend-mode: lighten;
-      -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
-      mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
-    }
-
+    /* Hero Portrait Frame: Matte Charcoal (#09090B) with subtle Cyber Lime (#CCFF00) border */
     #hero-portrait-wrapper {
       position: relative;
       z-index: 2;
       align-self: flex-end;
-      margin-top: 16px;
+      margin-top: 12px;
       margin-bottom: 0;
       padding-bottom: 0;
       perspective: 1000px;
@@ -145,27 +130,44 @@
       will-change: transform;
     }
 
-    @media (max-width: 767px) {
-      #hero-portrait-img {
-        height: auto;
-        max-height: 46vh;
-        width: auto;
-        max-width: 100%;
-      }
-      #hero-portfolio-word {
-        margin-top: 8px;
-        margin-bottom: 0;
-      }
+    .hero-portrait-frame {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 3 / 4;
+      border-radius: 24px 24px 0 0;
+      border: 1px solid rgba(204, 255, 0, 0.28);
+      border-bottom: none;
+      background: #09090B;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 24px rgba(204, 255, 0, 0.06);
+    }
+
+    .hero-portrait-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      background:
+        radial-gradient(ellipse at 50% 38%, transparent 38%, rgba(9, 9, 11, 0.72) 100%),
+        linear-gradient(to bottom, rgba(9, 9, 11, 0.25) 0%, transparent 20%, transparent 68%, #09090B 100%);
+    }
+
+    #hero-portrait-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      filter: contrast(1.06) brightness(0.98);
     }
 
     @media (min-width: 768px) {
       #hero-portrait-wrapper {
-        margin-top: -85px;
+        margin-top: -70px;
       }
-      #hero-portrait-img {
-        height: 92vh;
-        max-height: 95vh;
-        width: auto;
+      .hero-portrait-frame {
+        max-width: 390px;
       }
     }
 
@@ -410,22 +412,32 @@
             </h1>
           </div>
 
+          <!-- Clean Framed Hero Portrait (Matte Charcoal #09090B + subtle Cyber Lime #CCFF00 border + safe initials fallback) -->
           <div
             id="hero-portrait-wrapper"
-            class="pointer-events-none relative z-[2] mx-auto flex justify-center self-end bg-transparent pb-0 mb-0 opacity-100"
+            class="pointer-events-none relative z-[2] mx-auto flex w-full justify-center self-end bg-transparent pb-0 mb-0 opacity-100"
           >
-            <div
-              id="hero-portrait-placeholder"
-              class="hidden h-[40vh] w-[240px] items-end justify-center bg-transparent pb-8 text-center lg:h-[60vh] lg:w-[280px] lg:pb-12"
-            >
-              <span class="font-display text-lg font-bold tracking-widest text-[#CCFF00]/70">IRFAN.DESIGN</span>
+            <div class="hero-portrait-frame">
+              <div
+                id="hero-portrait-placeholder"
+                class="hidden h-full w-full flex-col items-center justify-center gap-4 bg-[#09090B] p-6 text-center"
+              >
+                <div class="flex h-20 w-20 items-center justify-center rounded-2xl border border-[#CCFF00]/35 bg-[#121215] shadow-fiery-glow">
+                  <span class="font-display text-3xl font-bold tracking-tight text-[#CCFF00]">MI</span>
+                </div>
+                <div>
+                  <p class="font-display text-sm font-bold uppercase tracking-[0.2em] text-[#F4F4F5]">Muhammed Irfan</p>
+                  <p class="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[#A1A1AA]">IRFAN.DESIGN // 2026</p>
+                </div>
+              </div>
+              <img
+                id="hero-portrait-img"
+                src="./profile.png"
+                alt="Muhammed Irfan Portrait"
+                class="opacity-100"
+              />
+              <div class="hero-portrait-vignette" aria-hidden="true"></div>
             </div>
-            <img
-              id="hero-portrait-img"
-              src="./profile.png"
-              alt="Muhammed Irfan Portrait"
-              class="block bg-transparent opacity-100"
-            />
           </div>
 
           <div class="pointer-events-none relative z-20 grid grid-cols-1 items-end gap-8 pb-12 sm:pb-16 lg:absolute lg:inset-x-0 lg:bottom-0 lg:grid-cols-12 lg:gap-10 lg:pb-24">
@@ -497,9 +509,12 @@
     <section id="about" class="border-t border-white/[0.08] bg-[#0B0B0E] py-24 sm:py-28">
       <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div class="lg:col-span-5">
-          <div class="relative mx-auto aspect-[4/5] max-w-sm overflow-hidden rounded-3xl border border-[#27272A] bg-[#121215] p-2">
-            <div id="about-photo-placeholder" class="hidden h-full w-full items-center justify-center rounded-2xl bg-[#09090B]">
-              <span class="font-display text-lg font-bold tracking-wider text-[#CCFF00]">IRFAN.DESIGN</span>
+          <div class="relative mx-auto aspect-[4/5] max-w-sm overflow-hidden rounded-3xl border border-[#CCFF00]/25 bg-[#09090B] p-2">
+            <div id="about-photo-placeholder" class="hidden h-full w-full flex-col items-center justify-center gap-3 rounded-2xl bg-[#09090B]">
+              <div class="flex h-16 w-16 items-center justify-center rounded-xl border border-[#CCFF00]/35 bg-[#121215]">
+                <span class="font-display text-2xl font-bold text-[#CCFF00]">MI</span>
+              </div>
+              <span class="font-display text-sm font-bold tracking-widest text-[#CCFF00]">IRFAN.DESIGN</span>
             </div>
             <img id="about-photo-img" src="./profile.png" alt="Muhammed Irfan About" class="h-full w-full rounded-2xl object-cover object-top" />
           </div>
@@ -582,7 +597,7 @@
     </a>
   </main>
 
-  <!-- Compact CTA Strip & 3 Showcase Cards -->
+  <!-- Compact CTA Strip & 3 Showcase Cards (with inline SVG artwork) -->
   <section class="relative z-10 border-t border-white/[0.08] bg-[#09090B] py-16 sm:py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mb-10 flex flex-col items-start justify-between gap-5 border-b border-white/[0.08] pb-8 md:flex-row md:items-end">
@@ -609,25 +624,69 @@
       </div>
 
       <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
-        <a href="#works" class="group flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111113] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#CCFF00]/60">
-          <span class="mb-6 font-mono text-xs font-semibold tracking-widest text-[#A1A1AA] transition group-hover:text-[#CCFF00]">01</span>
-          <div>
+        <a href="#works" class="group flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-[#111113] transition duration-300 hover:-translate-y-1 hover:border-[#CCFF00]/60">
+          <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.06] bg-[#0B0B0E]">
+            <svg viewBox="0 0 640 400" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" aria-hidden="true">
+              <rect width="640" height="400" fill="#0E0E11"/>
+              <defs><pattern id="pGrid1" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/></pattern></defs>
+              <rect width="640" height="400" fill="url(#pGrid1)"/>
+              <circle cx="510" cy="95" r="78" fill="#CCFF00" fill-opacity="0.14"/>
+              <rect x="44" y="44" width="120" height="24" rx="12" fill="rgba(204,255,0,0.12)" stroke="rgba(204,255,0,0.4)"/>
+              <text x="104" y="60" text-anchor="middle" fill="#CCFF00" font-family="monospace" font-size="11" font-weight="700" letter-spacing="2">01 / PRINT</text>
+              <text x="44" y="210" fill="#F4F4F5" font-family="sans-serif" font-size="56" font-weight="800" letter-spacing="-2">POSTER</text>
+              <text x="44" y="264" fill="#CCFF00" font-family="sans-serif" font-size="56" font-weight="800" letter-spacing="-2">DESIGN</text>
+              <line x1="44" y1="305" x2="596" y2="305" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <text x="44" y="335" fill="#A1A1AA" font-family="monospace" font-size="12" letter-spacing="2">KEY VISUALS • CAMPAIGNS • 2026</text>
+            </svg>
+          </div>
+          <div class="p-6">
             <h3 class="font-display text-xl font-bold uppercase tracking-tight text-[#F4F4F5] transition group-hover:text-[#CCFF00]">Poster Design</h3>
             <p class="mt-2 text-sm leading-relaxed text-[#A1A1AA]">Scroll-stopping campaign posters, event flyers, and high-contrast key visuals tailored for digital feeds.</p>
           </div>
         </a>
 
-        <a href="#works" class="group flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111113] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#CCFF00]/60">
-          <span class="mb-6 font-mono text-xs font-semibold tracking-widest text-[#A1A1AA] transition group-hover:text-[#CCFF00]">02</span>
-          <div>
+        <a href="#works" class="group flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-[#111113] transition duration-300 hover:-translate-y-1 hover:border-[#CCFF00]/60">
+          <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.06] bg-[#0B0B0E]">
+            <svg viewBox="0 0 640 400" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" aria-hidden="true">
+              <rect width="640" height="400" fill="#0E0E11"/>
+              <defs><pattern id="pGrid2" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/></pattern></defs>
+              <rect width="640" height="400" fill="url(#pGrid2)"/>
+              <rect x="44" y="44" width="128" height="24" rx="12" fill="rgba(204,255,0,0.12)" stroke="rgba(204,255,0,0.4)"/>
+              <text x="108" y="60" text-anchor="middle" fill="#CCFF00" font-family="monospace" font-size="11" font-weight="700" letter-spacing="2">02 / MOTION</text>
+              <rect x="44" y="135" width="552" height="12" rx="6" fill="rgba(255,255,255,0.06)"/>
+              <rect x="44" y="135" width="320" height="12" rx="6" fill="#CCFF00" fill-opacity="0.85"/>
+              <rect x="44" y="165" width="552" height="12" rx="6" fill="rgba(255,255,255,0.06)"/>
+              <rect x="160" y="165" width="240" height="12" rx="6" fill="rgba(255,255,255,0.28)"/>
+              <text x="44" y="255" fill="#F4F4F5" font-family="sans-serif" font-size="52" font-weight="800" letter-spacing="-2">VIDEO REEL</text>
+              <text x="380" y="255" fill="#CCFF00" font-family="sans-serif" font-size="52" font-weight="800" letter-spacing="-2">4K</text>
+              <line x1="44" y1="305" x2="596" y2="305" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <text x="44" y="335" fill="#A1A1AA" font-family="monospace" font-size="12" letter-spacing="2">CUTS • COLOR GRADE • SOUND • 60FPS</text>
+            </svg>
+          </div>
+          <div class="p-6">
             <h3 class="font-display text-xl font-bold uppercase tracking-tight text-[#F4F4F5] transition group-hover:text-[#CCFF00]">Video Reel 4K</h3>
             <p class="mt-2 text-sm leading-relaxed text-[#A1A1AA]">Rhythmic short-form edits, crisp color grading, kinetic titles, and sound design built for high retention.</p>
           </div>
         </a>
 
-        <a href="#works" class="group flex flex-col justify-between rounded-xl border border-white/[0.08] bg-[#111113] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#CCFF00]/60">
-          <span class="mb-6 font-mono text-xs font-semibold tracking-widest text-[#A1A1AA] transition group-hover:text-[#CCFF00]">03</span>
-          <div>
+        <a href="#works" class="group flex flex-col overflow-hidden rounded-xl border border-white/[0.08] bg-[#111113] transition duration-300 hover:-translate-y-1 hover:border-[#CCFF00]/60">
+          <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.06] bg-[#0B0B0E]">
+            <svg viewBox="0 0 640 400" class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" aria-hidden="true">
+              <rect width="640" height="400" fill="#0E0E11"/>
+              <defs><pattern id="pGrid3" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/></pattern></defs>
+              <rect width="640" height="400" fill="url(#pGrid3)"/>
+              <rect x="44" y="44" width="136" height="24" rx="12" fill="rgba(204,255,0,0.12)" stroke="rgba(204,255,0,0.4)"/>
+              <text x="112" y="60" text-anchor="middle" fill="#CCFF00" font-family="monospace" font-size="11" font-weight="700" letter-spacing="2">03 / IDENTITY</text>
+              <rect x="430" y="96" width="144" height="144" rx="24" fill="#09090B" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+              <path d="M460 124h36l16 16v12l-16 16h-20v36h-16v-80zm16 14v16h18l6-6v-4l-6-6h-18z" fill="#CCFF00"/>
+              <path d="M512 124h36v14h-22v14h18v14h-18v38h-14v-80z" fill="#CCFF00"/>
+              <text x="44" y="210" fill="#F4F4F5" font-family="sans-serif" font-size="52" font-weight="800" letter-spacing="-2">BRAND</text>
+              <text x="44" y="264" fill="#CCFF00" font-family="sans-serif" font-size="52" font-weight="800" letter-spacing="-2">SYSTEMS</text>
+              <line x1="44" y1="305" x2="596" y2="305" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+              <text x="44" y="335" fill="#A1A1AA" font-family="monospace" font-size="12" letter-spacing="2">LOGOS • TYPOGRAPHY • GUIDELINES</text>
+            </svg>
+          </div>
+          <div class="p-6">
             <h3 class="font-display text-xl font-bold uppercase tracking-tight text-[#F4F4F5] transition group-hover:text-[#CCFF00]">Branding</h3>
             <p class="mt-2 text-sm leading-relaxed text-[#A1A1AA]">Architectural logos, cohesive typography systems, and visual guidelines for modern brands and creators.</p>
           </div>
@@ -760,6 +819,7 @@
           <h3 class="font-display text-lg font-bold text-white">IRFAN.DESIGN Admin Panel</h3>
         </div>
         <div class="flex items-center gap-2">
+          <button id="admin-export-btn" type="button" class="rounded-full border border-[#CCFF00]/40 bg-[#CCFF00]/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#CCFF00] transition hover:bg-[#CCFF00] hover:text-[#09090B]">Export Config (JSON)</button>
           <button id="admin-reset-btn" type="button" class="rounded-full border border-white/15 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA] transition hover:border-red-500 hover:text-red-400">Reset Defaults</button>
           <button id="admin-logout-btn" type="button" class="rounded-full border border-white/15 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white transition hover:border-[#CCFF00]">Lock / Logout</button>
           <button id="admin-panel-close-btn" type="button" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-[#A1A1AA] hover:border-[#CCFF00] hover:text-white">✕</button>
@@ -797,6 +857,7 @@
         if (!url || typeof url !== 'string') return '';
         const trimmed = url.trim();
         if (trimmed === FALLBACK_SVG) return trimmed;
+        if (/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(trimmed)) return trimmed;
         if (/^(\.\/|\/[^/]|#)/.test(trimmed)) return trimmed;
         if (/^https:\/\//i.test(trimmed)) return trimmed;
         if (allowMailto && /^mailto:/i.test(trimmed)) return trimmed;
@@ -879,6 +940,30 @@
           .replace(/'/g, '&#39;');
       }
 
+      function buildPosterFallbackSvg(w) {
+        const title = escapeHtml((w && w.title) || 'IRFAN.DESIGN').toUpperCase();
+        const cat = escapeHtml((w && w.category) || 'CREATIVE').toUpperCase();
+        const year = escapeHtml((w && w.year) || '2026');
+        const accent = escapeHtml((w && w.accent) || '#CCFF00');
+        const words = title.split(/\s+/);
+        const line1 = words.slice(0, 2).join(' ');
+        const line2 = words.slice(2).join(' ');
+        const svg =
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">` +
+          `<rect width="800" height="1000" fill="#0E0E11"/>` +
+          `<defs><pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/></pattern></defs>` +
+          `<rect width="800" height="1000" fill="url(#g)"/>` +
+          `<circle cx="640" cy="210" r="190" fill="${accent}" fill-opacity="0.14"/>` +
+          `<rect x="56" y="56" width="220" height="40" rx="20" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)"/>` +
+          `<text x="166" y="81" text-anchor="middle" fill="${accent}" font-family="monospace" font-size="16" font-weight="700" letter-spacing="3">${cat}</text>` +
+          `<text x="56" y="640" fill="#F4F4F5" font-family="sans-serif" font-size="74" font-weight="800" letter-spacing="-2">${line1}</text>` +
+          (line2 ? `<text x="56" y="726" fill="${accent}" font-family="sans-serif" font-size="74" font-weight="800" letter-spacing="-2">${line2}</text>` : '') +
+          `<line x1="56" y1="810" x2="744" y2="810" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>` +
+          `<text x="56" y="860" fill="#A1A1AA" font-family="monospace" font-size="20" letter-spacing="4">IRFAN.DESIGN // ${year}</text>` +
+          `</svg>`;
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
       function renderProfileAndHero() {
         const p = state.profile || DEFAULT_STATE.profile;
         const setText = (id, val) => {
@@ -909,13 +994,32 @@
 
         const heroImg = document.getElementById('hero-portrait-img');
         const heroPlaceholder = document.getElementById('hero-portrait-placeholder');
-        if (heroImg && p.profilePhoto) {
-          heroImg.onerror = () => {
+        if (heroImg) {
+          const heroSrc = sanitizeUrl(p.profilePhoto);
+          if (!heroSrc) {
             heroImg.classList.add('hidden');
             if (heroPlaceholder) {
               heroPlaceholder.classList.remove('hidden');
               heroPlaceholder.classList.add('flex');
             }
+          } else {
+            heroImg.onerror = () => {
+              heroImg.classList.add('hidden');
+              if (heroPlaceholder) {
+                heroPlaceholder.classList.remove('hidden');
+                heroPlaceholder.classList.add('flex');
+              }
+            };
+            heroImg.onload = () => {
+              heroImg.classList.remove('hidden');
+              if (heroPlaceholder) {
+                heroPlaceholder.classList.add('hidden');
+                heroPlaceholder.classList.remove('flex');
+              }
+            };
+            heroImg.src = heroSrc;
+          }
+        }
           };
           heroImg.src = sanitizeUrl(p.profilePhoto) || './profile.png';
         }
@@ -972,7 +1076,7 @@
           }
 
           gridEl.innerHTML = filtered.map((w, idx) => {
-            const imgSrc = sanitizeUrl(w.image) || FALLBACK_SVG;
+            const imgSrc = sanitizeUrl(w.image) || buildPosterFallbackSvg(w);
             return `
               <article class="poster-card project-card group flex cursor-pointer flex-col" data-poster-idx="${idx}" role="button" tabindex="0">
                 <div class="relative aspect-[4/5] w-full overflow-hidden bg-[#0B0B0E]">
@@ -989,10 +1093,10 @@
               </article>`;
           }).join('');
 
-          gridEl.querySelectorAll('img').forEach((img) => {
+          gridEl.querySelectorAll('img').forEach((img, i) => {
             img.onerror = function () {
               this.onerror = null;
-              this.src = FALLBACK_SVG;
+              this.src = buildPosterFallbackSvg(filtered[i]);
             };
           });
 
@@ -1079,8 +1183,8 @@
 
         const imgEl = document.getElementById('lightbox-img');
         if (imgEl) {
-          imgEl.onerror = function () { this.onerror = null; this.src = FALLBACK_SVG; };
-          imgEl.src = sanitizeUrl(w.image) || FALLBACK_SVG;
+          imgEl.onerror = function () { this.onerror = null; this.src = buildPosterFallbackSvg(w); };
+          imgEl.src = sanitizeUrl(w.image) || buildPosterFallbackSvg(w);
           imgEl.alt = w.title || '';
         }
 
@@ -1236,6 +1340,7 @@
         const panelModal = document.getElementById('admin-panel-modal');
         const panelClose = document.getElementById('admin-panel-close-btn');
         const panelBody = document.getElementById('admin-panel-body');
+        const exportBtn = document.getElementById('admin-export-btn');
         const logoutBtn = document.getElementById('admin-logout-btn');
         const resetBtn = document.getElementById('admin-reset-btn');
         const tabButtons = document.querySelectorAll('.admin-tab-btn');
@@ -1254,8 +1359,37 @@
 
           if (activeAdminTab === 'profile') {
             const p = state.profile || DEFAULT_STATE.profile;
+            const currentHeroSrc = sanitizeUrl(p.profilePhoto);
             panelBody.innerHTML = `
               <form id="admin-profile-form" class="space-y-5">
+                <div class="rounded-2xl border border-white/10 bg-[#090909] p-4 sm:p-5">
+                  <div class="mb-3 flex items-center justify-between gap-2">
+                    <h4 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">Hero Portrait Photo</h4>
+                    <div class="flex items-center gap-2">
+                      <button id="adm-hero-default-btn" type="button" class="rounded-full border border-white/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#A1A1AA] transition hover:border-[#CCFF00] hover:text-white">Use Default</button>
+                      <button id="adm-hero-remove-btn" type="button" class="rounded-full border border-red-500/40 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-red-400 transition hover:bg-red-500/10">Remove Photo</button>
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+                    <div class="relative h-28 w-24 shrink-0 overflow-hidden rounded-xl border border-[#CCFF00]/30 bg-[#09090B]">
+                      <div id="adm-hero-preview-fallback" class="${currentHeroSrc ? 'hidden' : 'flex'} h-full w-full flex-col items-center justify-center text-center">
+                        <span class="font-display text-lg font-bold text-[#CCFF00]">MI</span>
+                        <span class="text-[8px] uppercase tracking-widest text-[#A1A1AA]">No Photo</span>
+                      </div>
+                      <img id="adm-hero-preview-img" src="${escapeHtml(currentHeroSrc)}" alt="Hero preview" class="${currentHeroSrc ? '' : 'hidden'} h-full w-full object-cover object-top" />
+                    </div>
+                    <div class="flex-1 space-y-3">
+                      <div>
+                        <label class="${labelCls}" for="adm-hero-file">Upload Image (auto-compressed for storage)</label>
+                        <input id="adm-hero-file" type="file" accept="image/*" class="block w-full cursor-pointer rounded-xl border border-white/10 bg-[#050505] px-3 py-2 text-xs text-[#A1A1AA] file:mr-3 file:rounded-lg file:border-0 file:bg-[#CCFF00] file:px-3 file:py-1 file:text-[10px] file:font-bold file:uppercase file:tracking-wider file:text-[#09090B] hover:file:bg-[#d4ff33]" />
+                      </div>
+                      <div>
+                        <label class="${labelCls}" for="adm-hero-url">Or Direct Image URL / Path</label>
+                        <input id="adm-hero-url" type="text" placeholder="./profile.png or https://..." class="${inputCls}" value="${escapeHtml(p.profilePhoto || '')}" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div><label class="${labelCls}" for="adm-brand">Brand Text</label><input id="adm-brand" type="text" class="${inputCls}" value="${escapeHtml(state.brand || 'IRFAN')}" /></div>
                   <div><label class="${labelCls}" for="adm-status">Availability Status</label><input id="adm-status" type="text" class="${inputCls}" value="${escapeHtml(p.statusText || '')}" /></div>
@@ -1268,10 +1402,94 @@
                 <div><label class="${labelCls}" for="adm-about-bio">About Bio</label><textarea id="adm-about-bio" rows="3" class="${inputCls}">${escapeHtml(p.aboutBio || '')}</textarea></div>
                 <div class="flex justify-end pt-2"><button type="submit" class="rounded-full bg-[#CCFF00] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#09090B] transition hover:bg-[#d4ff33]">Save Profile &amp; Hero</button></div>
               </form>`;
+
+            const previewImg = document.getElementById('adm-hero-preview-img');
+            const previewFallback = document.getElementById('adm-hero-preview-fallback');
+            const urlInput = document.getElementById('adm-hero-url');
+            const fileInput = document.getElementById('adm-hero-file');
+            const removeBtn = document.getElementById('adm-hero-remove-btn');
+            const defaultBtn = document.getElementById('adm-hero-default-btn');
+            let pendingPhoto = p.profilePhoto || '';
+
+            const updatePreview = (src) => {
+              const safe = sanitizeUrl(src);
+              if (safe && previewImg && previewFallback) {
+                previewImg.src = safe;
+                previewImg.classList.remove('hidden');
+                previewFallback.classList.add('hidden');
+                previewFallback.classList.remove('flex');
+              } else if (previewImg && previewFallback) {
+                previewImg.src = '';
+                previewImg.classList.add('hidden');
+                previewFallback.classList.remove('hidden');
+                previewFallback.classList.add('flex');
+              }
+            };
+
+            if (previewImg) {
+              previewImg.onerror = () => updatePreview('');
+            }
+            if (urlInput) {
+              urlInput.addEventListener('input', () => {
+                pendingPhoto = urlInput.value.trim();
+                updatePreview(pendingPhoto);
+              });
+            }
+            if (removeBtn) {
+              removeBtn.addEventListener('click', () => {
+                pendingPhoto = '';
+                if (urlInput) urlInput.value = '';
+                if (fileInput) fileInput.value = '';
+                updatePreview('');
+              });
+            }
+            if (defaultBtn) {
+              defaultBtn.addEventListener('click', () => {
+                pendingPhoto = DEFAULT_STATE.profile.profilePhoto;
+                if (urlInput) urlInput.value = pendingPhoto;
+                if (fileInput) fileInput.value = '';
+                updatePreview(pendingPhoto);
+              });
+            }
+            if (fileInput) {
+              fileInput.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                  const img = new Image();
+                  img.onload = () => {
+                    const maxDim = 900;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                      const ratio = Math.min(maxDim / w, maxDim / h);
+                      w = Math.round(w * ratio);
+                      h = Math.round(h * ratio);
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    if (ctx) {
+                      ctx.drawImage(img, 0, 0, w, h);
+                      pendingPhoto = canvas.toDataURL('image/jpeg', 0.85);
+                      if (urlInput) urlInput.value = pendingPhoto;
+                      updatePreview(pendingPhoto);
+                    }
+                  };
+                  img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+              });
+            }
+
             const form = document.getElementById('admin-profile-form');
             if (form) form.addEventListener('submit', (e) => {
               e.preventDefault();
               state.brand = document.getElementById('adm-brand').value.trim() || 'IRFAN';
+              state.profile.profilePhoto = sanitizeUrl(pendingPhoto);
+              state.profile.aboutPhoto = state.profile.profilePhoto || DEFAULT_STATE.profile.aboutPhoto;
               state.profile.statusText = document.getElementById('adm-status').value.trim();
               state.profile.nameLine1 = document.getElementById('adm-name1').value.trim();
               state.profile.nameLine2 = document.getElementById('adm-name2').value.trim();
@@ -1397,6 +1615,22 @@
 
         if (loginClose && loginModal) loginClose.addEventListener('click', () => { loginModal.classList.add('hidden'); loginModal.classList.remove('flex'); });
         if (panelClose && panelModal) panelClose.addEventListener('click', () => { panelModal.classList.add('hidden'); panelModal.classList.remove('flex'); });
+        if (exportBtn) exportBtn.addEventListener('click', () => {
+          try {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'irfan-portfolio-config.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Config exported as JSON');
+          } catch (err) {
+            showToast('Export failed');
+          }
+        });
         if (logoutBtn && panelModal) logoutBtn.addEventListener('click', () => {
           sessionStorage.removeItem(SESSION_KEY);
           panelModal.classList.add('hidden'); panelModal.classList.remove('flex');
