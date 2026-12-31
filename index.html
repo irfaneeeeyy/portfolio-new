@@ -133,7 +133,7 @@
       position: relative;
       width: 100%;
       max-width: 440px;
-      aspect-ratio: 3 / 4.15;
+      height: 100%;
       background: transparent;
       overflow: hidden;
       -webkit-mask-image: radial-gradient(ellipse 76% 80% at 50% 42%, #000 58%, transparent 100%);
@@ -266,8 +266,8 @@
     #hero-portfolio-word {
       position: relative;
       z-index: 1;
-      padding-top: 0.14em;
-      padding-bottom: 0.04em;
+      padding-top: 0.08em;
+      padding-bottom: 0;
       margin-top: 0;
       margin-bottom: 0;
       background-color: transparent !important;
@@ -381,9 +381,9 @@
 
   <main class="relative z-10">
     <!-- Hero Section -->
-    <section id="home" class="relative border-b border-[#27272A] bg-transparent pb-12 pt-8 sm:pb-16 sm:pt-10" style="overflow: visible;">
+    <section id="home" class="relative border-b border-[#27272A] bg-transparent pb-10 pt-5 sm:pb-12 sm:pt-6" style="overflow: visible;">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A1A1AA] sm:text-[11px] sm:tracking-[0.2em]">
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A1A1AA] sm:text-[11px] sm:tracking-[0.2em]">
           <div>
             <span class="text-white">GRAPHIC DESIGNER</span>
             <span class="mx-1.5 text-[#CCFF00] sm:mx-2">/</span>
@@ -398,18 +398,18 @@
           </div>
         </div>
 
-        <div class="flex flex-col gap-6 sm:gap-8">
+        <div class="flex flex-col gap-2 sm:gap-3">
           <div class="pointer-events-none relative z-[1] select-none overflow-visible bg-transparent text-center">
             <h1
               id="hero-portfolio-word"
-              class="font-display text-[clamp(2.85rem,13.5vw,10.5rem)] font-bold uppercase leading-[0.94] tracking-[-0.035em] opacity-100"
+              class="font-display text-[clamp(2.85rem,12.5vw,9.5rem)] font-bold uppercase leading-[0.9] tracking-[-0.035em] opacity-100"
             >
               PORTFOLIO
             </h1>
           </div>
 
-          <div class="relative z-20 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-8">
-            <div class="space-y-5 lg:col-span-4">
+          <div class="relative z-20 -mt-1 grid grid-cols-1 items-center gap-6 sm:-mt-2 lg:grid-cols-12 lg:gap-8">
+            <div class="space-y-4 lg:col-span-4">
               <div>
                 <p class="font-script text-xl italic text-[#CCFF00] sm:text-2xl">Hello, I'm</p>
                 <h2 class="mt-1 font-display text-3xl font-bold uppercase leading-[0.98] tracking-tight text-white sm:text-5xl lg:text-6xl">
@@ -442,7 +442,7 @@
             <!-- Seamless Hero Portrait Cutout (no border or placeholder card) -->
             <div
               id="hero-portrait-wrapper"
-              class="relative z-[2] mx-auto flex w-full max-w-[440px] flex-col items-center bg-transparent opacity-100 md:max-w-[520px] lg:col-span-4"
+              class="relative z-[2] mx-auto flex h-[340px] w-full max-w-[440px] flex-col items-center bg-transparent opacity-100 sm:h-[420px] md:max-w-[520px] lg:col-span-4 lg:h-[460px]"
             >
               <div class="hero-portrait-frame">
                 <img
