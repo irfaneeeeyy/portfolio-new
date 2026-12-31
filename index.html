@@ -694,7 +694,21 @@
 
       <div class="flex flex-col items-start justify-between gap-2 border-t border-white/[0.08] pt-6 text-[10px] font-medium uppercase tracking-[0.14em] text-[#A1A1AA] sm:flex-row sm:items-center">
         <p id="footer-copyright">© 2026 IRFAN.DESIGN — ALL RIGHTS RESERVED.</p>
-        <p class="font-mono text-[10px] text-[#71717A]">MADE WITH PRECISION // KERALA, IN</p>
+        <div class="flex items-center gap-3">
+          <p class="font-mono text-[10px] text-[#71717A]">MADE WITH PRECISION // KERALA, IN</p>
+          <button
+            id="footer-admin-lock-btn"
+            type="button"
+            aria-label="Open Admin Panel"
+            title="Admin Access"
+            class="text-[#71717A]/60 transition hover:text-[#CCFF00]"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   </footer>
@@ -730,7 +744,7 @@
   </div>
 
   <!-- Admin Login Modal -->
-  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-md">
+  <div id="admin-login-modal" class="pointer-events-auto fixed inset-0 z-[9999] hidden items-center justify-center bg-black/85 p-4 backdrop-blur-md">
     <div id="admin-login-card" class="w-full max-w-sm rounded-3xl border border-white/10 bg-[#0E0E0E] p-7 shadow-2xl">
       <div class="mb-6 flex items-center justify-between">
         <div>
@@ -748,7 +762,7 @@
   </div>
 
   <!-- Admin Panel Modal -->
-  <div id="admin-panel-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-3 backdrop-blur-md sm:p-6">
+  <div id="admin-panel-modal" class="pointer-events-auto fixed inset-0 z-[9999] hidden items-center justify-center bg-black/90 p-3 backdrop-blur-md sm:p-6">
     <div class="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0E0E0E] shadow-2xl">
       <div class="flex items-center justify-between border-b border-white/10 px-6 py-4">
         <div>
@@ -1259,6 +1273,7 @@
       function initAdminTriggers() {
         const navLogo = document.getElementById('nav-brand-logo-btn');
         const footerLogo = document.getElementById('footer-brand-logo-btn');
+        const footerLockBtn = document.getElementById('footer-admin-lock-btn');
         const loginModal = document.getElementById('admin-login-modal');
         const loginCard = document.getElementById('admin-login-card');
         const loginForm = document.getElementById('admin-login-form');
@@ -1522,6 +1537,29 @@
 
         if (navLogo) navLogo.addEventListener('click', handleTripleClick);
         if (footerLogo) footerLogo.addEventListener('click', handleTripleClick);
+        if (footerLockBtn) footerLockBtn.addEventListener('click', openAdmin);
+
+        document.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
+            e.preventDefault();
+            openAdmin();
+          } else if (e.key === 'Escape') {
+            if (panelModal && !panelModal.classList.contains('hidden')) {
+              panelModal.classList.add('hidden');
+              panelModal.classList.remove('flex');
+            }
+            if (loginModal && !loginModal.classList.contains('hidden')) {
+              loginModal.classList.add('hidden');
+              loginModal.classList.remove('flex');
+            }
+          }
+        });
+
+        try {
+          if (new URLSearchParams(window.location.search).get('admin') === 'true') {
+            openAdmin();
+          }
+        } catch (err) {}
 
         if (loginClose && loginModal) {
           loginClose.addEventListener('click', () => {
