@@ -132,12 +132,12 @@
     .hero-portrait-frame {
       position: relative;
       width: 100%;
-      max-width: 320px;
-      aspect-ratio: 3 / 4;
+      max-width: 440px;
+      aspect-ratio: 3 / 4.15;
       background: transparent;
       overflow: hidden;
-      -webkit-mask-image: radial-gradient(ellipse 74% 78% at 50% 42%, #000 58%, transparent 100%);
-      mask-image: radial-gradient(ellipse 74% 78% at 50% 42%, #000 58%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 76% 80% at 50% 42%, #000 58%, transparent 100%);
+      mask-image: radial-gradient(ellipse 76% 80% at 50% 42%, #000 58%, transparent 100%);
     }
 
     .hero-portrait-vignette {
@@ -146,8 +146,8 @@
       pointer-events: none;
       z-index: 3;
       background:
-        radial-gradient(ellipse at 50% 42%, transparent 45%, rgba(9, 9, 11, 0.72) 100%),
-        linear-gradient(to bottom, transparent 52%, #09090B 100%);
+        radial-gradient(ellipse at 50% 42%, transparent 46%, rgba(9, 9, 11, 0.72) 100%),
+        linear-gradient(to bottom, transparent 54%, #09090B 100%);
     }
 
     #hero-portrait-img {
@@ -165,7 +165,7 @@
         margin-bottom: 0;
       }
       .hero-portrait-frame {
-        max-width: 350px;
+        max-width: 520px;
       }
     }
 
@@ -442,7 +442,7 @@
             <!-- Seamless Hero Portrait Cutout (no border or placeholder card) -->
             <div
               id="hero-portrait-wrapper"
-              class="relative z-[2] mx-auto flex w-full max-w-[350px] flex-col items-center bg-transparent opacity-100 lg:col-span-4"
+              class="relative z-[2] mx-auto flex w-full max-w-[440px] flex-col items-center bg-transparent opacity-100 md:max-w-[520px] lg:col-span-4"
             >
               <div class="hero-portrait-frame">
                 <img
