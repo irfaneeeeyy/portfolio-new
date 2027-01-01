@@ -776,10 +776,10 @@
           <button id="admin-panel-close-btn" type="button" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-[#A1A1AA] hover:border-[#CCFF00] hover:text-white">✕</button>
         </div>
       </div>
-      <div class="flex gap-2 overflow-x-auto border-b border-white/10 bg-[#090909] px-6 py-3">
-        <button data-admin-tab="profile" type="button" class="admin-tab-btn rounded-full bg-[#CCFF00] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#09090B]">Profile &amp; Hero</button>
-        <button data-admin-tab="works" type="button" class="admin-tab-btn rounded-full border border-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">Works</button>
-        <button data-admin-tab="contact" type="button" class="admin-tab-btn rounded-full border border-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA]">Contact</button>
+      <div class="flex shrink-0 items-center gap-2.5 overflow-x-auto border-b border-white/10 bg-[#090909] px-6 py-3.5">
+        <button data-admin-tab="profile" type="button" class="admin-tab-btn inline-flex min-h-[40px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#CCFF00] px-5 py-2.5 text-xs font-bold leading-none uppercase tracking-wider text-[#09090B]">Profile &amp; Hero</button>
+        <button data-admin-tab="works" type="button" class="admin-tab-btn inline-flex min-h-[40px] shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-white/15 px-5 py-2.5 text-xs font-semibold leading-none uppercase tracking-wider text-[#F4F4F5]/80 transition hover:border-[#CCFF00] hover:text-white">Works</button>
+        <button data-admin-tab="contact" type="button" class="admin-tab-btn inline-flex min-h-[40px] shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-white/15 px-5 py-2.5 text-xs font-semibold leading-none uppercase tracking-wider text-[#F4F4F5]/80 transition hover:border-[#CCFF00] hover:text-white">Contact</button>
       </div>
       <div id="admin-panel-body" class="max-h-[75vh] flex-1 overflow-y-auto p-6"></div>
     </div>
@@ -1296,13 +1296,14 @@
           tabButtons.forEach((btn) => {
             const tab = btn.getAttribute('data-admin-tab');
             btn.className = tab === activeAdminTab
-              ? 'admin-tab-btn rounded-full bg-[#CCFF00] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#09090B]'
-              : 'admin-tab-btn rounded-full border border-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#A1A1AA] hover:border-[#CCFF00] hover:text-white';
+              ? 'admin-tab-btn inline-flex min-h-[40px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#CCFF00] px-5 py-2.5 text-xs font-bold leading-none uppercase tracking-wider text-[#09090B]'
+              : 'admin-tab-btn inline-flex min-h-[40px] shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-white/15 px-5 py-2.5 text-xs font-semibold leading-none uppercase tracking-wider text-[#F4F4F5]/80 transition hover:border-[#CCFF00] hover:text-white';
           });
 
           if (activeAdminTab === 'profile') {
             const p = state.profile || DEFAULT_STATE.profile;
             const currentHeroSrc = sanitizeUrl(p.profilePhoto);
+            const currentAboutSrc = sanitizeUrl(p.aboutPhoto) || currentHeroSrc;
             panelBody.innerHTML = `
               <form id="admin-profile-form" class="space-y-5">
                 <div class="rounded-2xl border border-white/10 bg-[#090909] p-4 sm:p-5">
@@ -1329,6 +1330,31 @@
                     </div>
                   </div>
                 </div>
+
+                <div class="rounded-2xl border border-white/10 bg-[#090909] p-4 sm:p-5">
+                  <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">About Section Photo</h4>
+                    <button id="adm-about-default-btn" type="button" class="rounded-full border border-white/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#A1A1AA] transition hover:border-[#CCFF00] hover:text-white">Reset to Default</button>
+                  </div>
+                  <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+                    <div class="relative h-28 w-24 shrink-0 overflow-hidden rounded-xl border border-[#CCFF00]/30 bg-[#09090B]">
+                      <img id="adm-about-preview-img" src="${escapeHtml(currentAboutSrc || FALLBACK_SVG)}" alt="About section preview" class="h-full w-full object-cover object-top" />
+                    </div>
+                    <div class="flex-1 space-y-3">
+                      <div>
+                        <label class="${labelCls}" for="adm-about-file">Upload Photo (auto-compressed &amp; saved)</label>
+                        <input id="adm-about-file" type="file" accept="image/*" class="block w-full cursor-pointer rounded-xl border border-white/10 bg-[#050505] px-3 py-2 text-xs text-[#A1A1AA] file:mr-3 file:rounded-lg file:border-0 file:bg-[#CCFF00] file:px-3 py-1 file:text-[10px] file:font-bold file:uppercase file:tracking-wider file:text-[#09090B] hover:file:bg-[#d4ff33]" />
+                      </div>
+                      <div>
+                        <label class="${labelCls}" for="adm-about-url">Image URL / Path</label>
+                        <div class="flex flex-col gap-2 sm:flex-row">
+                          <input id="adm-about-url" type="text" placeholder="/portrait.jpg or https://..." class="${inputCls}" value="${escapeHtml(p.aboutPhoto || '')}" />
+                          <button id="adm-about-save-btn" type="button" class="shrink-0 rounded-xl bg-[#CCFF00] px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-[#09090B] transition hover:bg-[#d4ff33]">Save</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div><label class="${labelCls}" for="adm-brand">Brand Text</label><input id="adm-brand" type="text" class="${inputCls}" value="${escapeHtml(state.brand || 'IRFAN')}" /></div>
                   <div><label class="${labelCls}" for="adm-status">Availability Status</label><input id="adm-status" type="text" class="${inputCls}" value="${escapeHtml(p.statusText || '')}" /></div>
@@ -1349,6 +1375,13 @@
             const defaultBtn = document.getElementById('adm-hero-default-btn');
             let pendingPhoto = p.profilePhoto || '';
 
+            const aboutPreviewImg = document.getElementById('adm-about-preview-img');
+            const aboutUrlInput = document.getElementById('adm-about-url');
+            const aboutFileInput = document.getElementById('adm-about-file');
+            const aboutSaveBtn = document.getElementById('adm-about-save-btn');
+            const aboutDefaultBtn = document.getElementById('adm-about-default-btn');
+            let pendingAboutPhoto = p.aboutPhoto || '';
+
             const updatePreview = (src) => {
               const safe = sanitizeUrl(src);
               if (previewImg) {
@@ -1356,7 +1389,15 @@
               }
             };
 
+            const updateAboutPreview = (src) => {
+              const safe = sanitizeUrl(src);
+              if (aboutPreviewImg) {
+                aboutPreviewImg.src = safe || FALLBACK_SVG;
+              }
+            };
+
             if (previewImg) previewImg.onerror = () => updatePreview('');
+            if (aboutPreviewImg) aboutPreviewImg.onerror = () => updateAboutPreview('');
             if (urlInput) {
               urlInput.addEventListener('input', () => {
                 pendingPhoto = urlInput.value.trim();
@@ -1412,12 +1453,69 @@
               });
             }
 
+            if (aboutUrlInput) {
+              aboutUrlInput.addEventListener('input', () => {
+                pendingAboutPhoto = aboutUrlInput.value.trim();
+                updateAboutPreview(pendingAboutPhoto);
+              });
+            }
+            if (aboutSaveBtn) {
+              aboutSaveBtn.addEventListener('click', () => {
+                state.profile.aboutPhoto = sanitizeUrl(pendingAboutPhoto);
+                saveState('About section photo saved');
+              });
+            }
+            if (aboutDefaultBtn) {
+              aboutDefaultBtn.addEventListener('click', () => {
+                pendingAboutPhoto = DEFAULT_STATE.profile.aboutPhoto;
+                if (aboutUrlInput) aboutUrlInput.value = pendingAboutPhoto;
+                if (aboutFileInput) aboutFileInput.value = '';
+                updateAboutPreview(pendingAboutPhoto);
+                state.profile.aboutPhoto = pendingAboutPhoto;
+                saveState('About photo reset to default');
+              });
+            }
+            if (aboutFileInput) {
+              aboutFileInput.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                  const img = new Image();
+                  img.onload = () => {
+                    const maxDim = 900;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                      const ratio = Math.min(maxDim / w, maxDim / h);
+                      w = Math.round(w * ratio);
+                      h = Math.round(h * ratio);
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    if (ctx) {
+                      ctx.drawImage(img, 0, 0, w, h);
+                      pendingAboutPhoto = canvas.toDataURL('image/jpeg', 0.85);
+                      if (aboutUrlInput) aboutUrlInput.value = pendingAboutPhoto;
+                      updateAboutPreview(pendingAboutPhoto);
+                      state.profile.aboutPhoto = pendingAboutPhoto;
+                      saveState('About section photo uploaded');
+                    }
+                  };
+                  img.src = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+              });
+            }
+
             const form = document.getElementById('admin-profile-form');
             if (form) form.addEventListener('submit', (e) => {
               e.preventDefault();
               state.brand = document.getElementById('adm-brand').value.trim() || 'IRFAN';
               state.profile.profilePhoto = sanitizeUrl(pendingPhoto);
-              state.profile.aboutPhoto = state.profile.profilePhoto || DEFAULT_STATE.profile.aboutPhoto;
+              state.profile.aboutPhoto = sanitizeUrl(pendingAboutPhoto);
               state.profile.statusText = document.getElementById('adm-status').value.trim();
               state.profile.nameLine1 = document.getElementById('adm-name1').value.trim();
               state.profile.nameLine2 = document.getElementById('adm-name2').value.trim();
