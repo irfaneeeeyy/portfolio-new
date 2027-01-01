@@ -342,6 +342,53 @@
         transition: none !important;
       }
     }
+
+    @keyframes skillBarFill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    @keyframes skillBarShimmer {
+      0% { transform: translateX(-120%) skewX(-22deg); opacity: 0; }
+      20% { opacity: 0.7; }
+      100% { transform: translateX(220%) skewX(-22deg); opacity: 0; }
+    }
+
+    .skill-card {
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background-color: rgba(18, 18, 21, 0.45);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(204, 255, 0, 0.4);
+      background-color: rgba(18, 18, 21, 0.75);
+    }
+
+    .skill-bar-fill {
+      position: relative;
+      overflow: hidden;
+      width: 0%;
+      opacity: 1;
+      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: width;
+    }
+
+    .skill-bar-fill.is-animated::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      animation: skillBarShimmer 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.15s 1 forwards;
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .skill-bar-fill { transition: none !important; }
+      .skill-bar-fill.is-animated::after { animation: none !important; }
+    }
   </style>
 </head>
 <body class="bg-[#09090B] text-white antialiased selection:bg-[#CCFF00] selection:text-[#09090B]">
@@ -374,6 +421,7 @@
         <a href="#works" class="transition hover:text-white">Works</a>
         <a href="#about" class="transition hover:text-white">About</a>
         <a href="#services" class="transition hover:text-white">Services</a>
+        <a href="#skills" class="transition hover:text-white">Skills</a>
         <a href="#contact" class="transition hover:text-white">Contact</a>
       </nav>
     </div>
@@ -381,93 +429,97 @@
 
   <main class="relative z-10">
     <!-- Hero Section -->
-    <section id="home" class="relative border-b border-[#27272A] bg-transparent pb-10 pt-5 sm:pb-12 sm:pt-6" style="overflow: visible;">
+    <section id="home" class="relative z-10 overflow-visible bg-transparent pt-6 pb-8 sm:pt-8 sm:pb-10">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-2.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A1A1AA] sm:text-[11px] sm:tracking-[0.2em]">
-          <div>
-            <span class="text-white">GRAPHIC DESIGNER</span>
-            <span class="mx-1.5 text-[#CCFF00] sm:mx-2">/</span>
-            <span>VIDEO EDITOR</span>
-          </div>
-          <div class="flex items-center gap-2 text-white">
-            <span class="relative flex h-2 w-2">
-              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#CCFF00] opacity-75"></span>
-              <span class="relative inline-flex h-2 w-2 rounded-full bg-[#CCFF00]"></span>
-            </span>
+        <!-- Top Meta Row -->
+        <div class="mb-2 flex flex-wrap items-center justify-between gap-3">
+          <p id="hero-role" class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">
+            GRAPHIC DESIGNER &amp; VIDEO EDITOR
+          </p>
+          <span class="inline-flex items-center gap-2 rounded-full border border-[#CCFF00]/30 bg-[#CCFF00]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#CCFF00]">
+            <span class="inline-block h-1.5 w-1.5 rounded-full bg-[#CCFF00]"></span>
             <span id="hero-status-text">AVAILABLE FOR FREELANCE</span>
-          </div>
+          </span>
         </div>
 
-        <div class="flex flex-col gap-2 sm:gap-3">
-          <div class="pointer-events-none relative z-[1] select-none overflow-visible bg-transparent text-center">
-            <h1
-              id="hero-portfolio-word"
-              class="font-display text-[clamp(2.85rem,12.5vw,9.5rem)] font-bold uppercase leading-[0.9] tracking-[-0.035em] opacity-100"
-            >
-              PORTFOLIO
-            </h1>
+        <!-- Unclipped Oversized Display Heading -->
+        <div class="relative z-0 overflow-visible text-center">
+          <h1
+            id="hero-portfolio-word"
+            class="select-none font-display font-bold uppercase leading-[0.94] tracking-[-0.04em]"
+            style="font-size: clamp(2.85rem, 13.5vw, 11.5rem);"
+          >
+            PORTFOLIO
+          </h1>
+        </div>
+
+        <!-- 3-Column Hero Content Row -->
+        <div class="relative z-10 -mt-1 grid grid-cols-1 items-center gap-8 sm:-mt-2 lg:grid-cols-12 lg:gap-6">
+          <!-- Left Column: Intro, Name, Bio & CTAs -->
+          <div class="order-2 space-y-5 text-center lg:order-1 lg:col-span-4 lg:text-left">
+            <div>
+              <p class="font-script text-lg italic text-[#CCFF00] sm:text-xl">Hello, I'm</p>
+              <h2 class="mt-1 font-display text-3xl font-bold uppercase leading-[0.98] tracking-[-0.03em] text-[#F4F4F5] sm:text-4xl xl:text-5xl">
+                <span id="hero-name-line1" class="block">MUHAMMED</span>
+                <span id="hero-name-line2" class="block text-[#CCFF00]">IRFAN</span>
+              </h2>
+            </div>
+            <p id="hero-bio" class="mx-auto max-w-sm text-sm leading-relaxed text-[#A1A1AA] lg:mx-0">
+              Crafting bold visuals, social media posters, brand identities, and dynamic video edits built to stop the scroll.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-1 lg:justify-start">
+              <a
+                href="#works"
+                class="magnetic-cta inline-flex items-center gap-2 rounded-full bg-[#CCFF00] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#09090B]"
+              >
+                VIEW SELECTED WORKS <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="#contact"
+                class="magnetic-cta inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#121215] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white hover:text-[#CCFF00]"
+              >
+                GET IN TOUCH
+              </a>
+            </div>
           </div>
 
-          <div class="relative z-20 -mt-1 grid grid-cols-1 items-center gap-6 sm:-mt-2 lg:grid-cols-12 lg:gap-8">
-            <div class="space-y-4 lg:col-span-4">
-              <div>
-                <p class="font-script text-xl italic text-[#CCFF00] sm:text-2xl">Hello, I'm</p>
-                <h2 class="mt-1 font-display text-3xl font-bold uppercase leading-[0.98] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                  <span id="hero-name-line1" class="block">MUHAMMED</span>
-                  <span id="hero-name-line2" class="block text-[#CCFF00]">IRFAN</span>
-                </h2>
-                <p id="hero-role" class="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">
-                  GRAPHIC DESIGNER &amp; VIDEO EDITOR
-                </p>
-              </div>
-              <p id="hero-bio" class="max-w-md text-sm leading-relaxed text-[#A1A1AA]">
-                Crafting bold visuals, social media posters, brand identities, and dynamic video edits built to stop the scroll.
-              </p>
-              <div class="flex flex-wrap gap-3 pt-2">
-                <a
-                  href="#works"
-                  class="magnetic-cta inline-flex items-center gap-2 rounded-full border border-[#CCFF00] bg-[#CCFF00] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[#09090B] shadow-fiery-glow transition hover:bg-[#d4ff33]"
-                >
-                  View Selected Works <span aria-hidden="true">→</span>
-                </a>
-                <a
-                  href="#contact"
-                  class="magnetic-cta inline-flex items-center gap-2 rounded-full border border-[#27272A] bg-[#121215]/90 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white transition hover:border-[#CCFF00]"
-                >
-                  Get In Touch
-                </a>
-              </div>
-            </div>
-
-            <!-- Seamless Hero Portrait Cutout (no border or placeholder card) -->
+          <!-- Center Column: Seamless B&W Portrait Cutout -->
+          <div class="order-1 flex justify-center lg:order-2 lg:col-span-4">
             <div
               id="hero-portrait-wrapper"
-              class="relative z-[2] mx-auto flex h-[340px] w-full max-w-[440px] flex-col items-center bg-transparent opacity-100 sm:h-[420px] md:max-w-[520px] lg:col-span-4 lg:h-[460px]"
+              class="flex h-[340px] w-full max-w-[440px] items-end justify-center sm:h-[420px] lg:h-[460px] lg:max-w-[520px]"
             >
               <div class="hero-portrait-frame">
                 <img
                   id="hero-portrait-img"
                   src="/portrait.jpg"
                   alt="Muhammed Irfan Portrait"
-                  class="h-full w-full object-cover object-top opacity-100"
+                  class="h-full w-full object-cover object-top grayscale contrast-125"
                 />
                 <div class="hero-portrait-vignette" aria-hidden="true"></div>
               </div>
             </div>
+          </div>
 
-            <div class="flex flex-col items-start gap-6 lg:col-span-4 lg:items-end lg:justify-self-end lg:text-right">
-              <p id="hero-callout" class="max-w-xs font-script text-lg italic text-white/90 sm:text-xl">
-                Turning visuals into high-impact stories.
-              </p>
-              <div id="hero-stats-stack" class="flex flex-wrap gap-8 lg:flex-col lg:gap-5"></div>
-            </div>
+          <!-- Right Column: Callout & Stats Stack -->
+          <div class="order-3 space-y-6 text-center lg:col-span-4 lg:text-right">
+            <p
+              id="hero-callout"
+              class="mx-auto max-w-xs font-display text-xl font-semibold leading-snug tracking-[-0.02em] text-[#F4F4F5] sm:text-2xl lg:ml-auto lg:mr-0"
+            >
+              Turning visuals into high-impact stories.
+            </p>
+            <div
+              id="hero-stats-stack"
+              class="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 lg:flex-col lg:items-end lg:gap-y-5"
+            ></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Scrolling Services Marquee -->
-    <div class="marquee-wrapper marquee-fade relative z-10 w-full overflow-hidden border-b border-[#27272A] bg-[#0B0B0E]/80 py-4">
+    <div class="marquee-wrapper marquee-fade relative z-10 w-full overflow-hidden border-y border-[#27272A] bg-[#0B0B0E]/80 py-4">
       <div id="marquee-track" class="marquee-track"></div>
     </div>
 
@@ -535,8 +587,8 @@
       </div>
     </section>
 
-    <!-- MY SKILLS / Tools I Master (Minimalist 5-Tool Grid) -->
-    <section id="skills" class="relative z-10 border-t border-white/[0.08] bg-[#09090B] py-20 sm:py-24">
+    <!-- MY SKILLS / Tools I Master (Clean 6-Tool Grid) -->
+    <section id="skills" class="relative z-10 border-t border-white/[0.08] bg-[#09090B] py-20 sm:py-24 opacity-100">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="mb-12">
           <p class="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">MY SKILLS</p>
@@ -546,69 +598,100 @@
           <div class="mt-3 h-1 w-14 rounded-full bg-[#CCFF00]"></div>
         </div>
 
-        <div class="grid grid-cols-1 gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          <div class="space-y-2.5">
+        <div class="grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="skill-card min-w-0 space-y-2.5 rounded-xl p-4 opacity-100">
             <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-[#141417] font-display text-xs font-bold text-[#CCFF00]">Ps</span>
-                <span class="text-sm font-medium text-[#F4F4F5]">Adobe Photoshop</span>
+              <div class="flex min-w-0 items-center gap-3">
+                <div class="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-transparent">
+                  <img data-skill-icon-img="ps" src="" alt="Adobe Photoshop icon" class="hidden h-9 w-9 rounded-lg bg-transparent object-contain" onerror="this.style.display='none';this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" />
+                  <span data-skill-icon-fallback="ps" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#141417] font-display text-xs font-bold text-[#CCFF00]">Ps</span>
+                </div>
+                <span class="truncate text-sm font-medium text-[#F4F4F5]">Adobe Photoshop</span>
               </div>
-              <span class="font-mono text-xs font-semibold text-[#A1A1AA]">95%</span>
+              <span class="skill-percent shrink-0 whitespace-nowrap font-mono text-xs font-semibold text-[#A1A1AA]" data-target="95">95%</span>
             </div>
             <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C20]">
-              <div class="h-full rounded-full bg-[#CCFF00]" style="width: 95%;"></div>
+              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-target="95" style="width: 95%;"></div>
             </div>
           </div>
 
-          <div class="space-y-2.5">
+          <div class="skill-card min-w-0 space-y-2.5 rounded-xl p-4 opacity-100">
             <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-[#141417] font-display text-xs font-bold text-[#CCFF00]">Pr</span>
-                <span class="text-sm font-medium text-[#F4F4F5]">Adobe Premiere Pro</span>
+              <div class="flex min-w-0 items-center gap-3">
+                <div class="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-transparent">
+                  <img data-skill-icon-img="lr" src="" alt="Adobe Lightroom icon" class="hidden h-9 w-9 rounded-lg bg-transparent object-contain" onerror="this.style.display='none';this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" />
+                  <span data-skill-icon-fallback="lr" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#141417] font-display text-xs font-bold text-[#CCFF00]">Lr</span>
+                </div>
+                <span class="truncate text-sm font-medium text-[#F4F4F5]">Adobe Lightroom</span>
               </div>
-              <span class="font-mono text-xs font-semibold text-[#A1A1AA]">95%</span>
+              <span class="skill-percent shrink-0 whitespace-nowrap font-mono text-xs font-semibold text-[#A1A1AA]" data-target="90">90%</span>
             </div>
             <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C20]">
-              <div class="h-full rounded-full bg-[#CCFF00]" style="width: 95%;"></div>
+              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-target="90" style="width: 90%;"></div>
             </div>
           </div>
 
-          <div class="space-y-2.5">
+          <div class="skill-card min-w-0 space-y-2.5 rounded-xl p-4 opacity-100">
             <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-[#141417] font-display text-xs font-bold text-[#CCFF00]">Lr</span>
-                <span class="text-sm font-medium text-[#F4F4F5]">Adobe Lightroom</span>
+              <div class="flex min-w-0 items-center gap-3">
+                <div class="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-transparent">
+                  <img data-skill-icon-img="ae" src="" alt="Adobe After Effects icon" class="hidden h-9 w-9 rounded-lg bg-transparent object-contain" onerror="this.style.display='none';this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" />
+                  <span data-skill-icon-fallback="ae" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#141417] font-display text-xs font-bold text-[#CCFF00]">Ae</span>
+                </div>
+                <span class="truncate text-sm font-medium text-[#F4F4F5]">Adobe After Effects</span>
               </div>
-              <span class="font-mono text-xs font-semibold text-[#A1A1AA]">90%</span>
+              <span class="skill-percent shrink-0 whitespace-nowrap font-mono text-xs font-semibold text-[#A1A1AA]" data-target="85">85%</span>
             </div>
             <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C20]">
-              <div class="h-full rounded-full bg-[#CCFF00]" style="width: 90%;"></div>
+              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-target="85" style="width: 85%;"></div>
             </div>
           </div>
 
-          <div class="space-y-2.5">
+          <div class="skill-card min-w-0 space-y-2.5 rounded-xl p-4 opacity-100">
             <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-[#141417] font-display text-xs font-bold text-[#CCFF00]">Cc</span>
-                <span class="text-sm font-medium text-[#F4F4F5]">CapCut</span>
+              <div class="flex min-w-0 items-center gap-3">
+                <div class="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-transparent">
+                  <img data-skill-icon-img="pr" src="" alt="Adobe Premiere Pro icon" class="hidden h-9 w-9 rounded-lg bg-transparent object-contain" onerror="this.style.display='none';this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" />
+                  <span data-skill-icon-fallback="pr" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#141417] font-display text-xs font-bold text-[#CCFF00]">Pr</span>
+                </div>
+                <span class="truncate text-sm font-medium text-[#F4F4F5]">Adobe Premiere Pro</span>
               </div>
-              <span class="font-mono text-xs font-semibold text-[#A1A1AA]">90%</span>
+              <span class="skill-percent shrink-0 whitespace-nowrap font-mono text-xs font-semibold text-[#A1A1AA]" data-target="95">95%</span>
             </div>
             <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C20]">
-              <div class="h-full rounded-full bg-[#CCFF00]" style="width: 90%;"></div>
+              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-target="95" style="width: 95%;"></div>
             </div>
           </div>
 
-          <div class="space-y-2.5">
+          <div class="skill-card min-w-0 space-y-2.5 rounded-xl p-4 opacity-100">
             <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-white/10 bg-[#141417] font-display text-xs font-bold text-[#CCFF00]">Cv</span>
-                <span class="text-sm font-medium text-[#F4F4F5]">Canva</span>
+              <div class="flex min-w-0 items-center gap-3">
+                <div class="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-transparent">
+                  <img data-skill-icon-img="cc" src="" alt="CapCut icon" class="hidden h-9 w-9 rounded-lg bg-transparent object-contain" onerror="this.style.display='none';this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" />
+                  <span data-skill-icon-fallback="cc" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#141417] font-display text-xs font-bold text-[#CCFF00]">Cc</span>
+                </div>
+                <span class="truncate text-sm font-medium text-[#F4F4F5]">CapCut</span>
               </div>
-              <span class="font-mono text-xs font-semibold text-[#A1A1AA]">90%</span>
+              <span class="skill-percent shrink-0 whitespace-nowrap font-mono text-xs font-semibold text-[#A1A1AA]" data-target="90">90%</span>
             </div>
             <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C20]">
-              <div class="h-full rounded-full bg-[#CCFF00]" style="width: 90%;"></div>
+              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-target="90" style="width: 90%;"></div>
+            </div>
+          </div>
+
+          <div class="skill-card min-w-0 space-y-2.5 rounded-xl p-4 opacity-100">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex min-w-0 items-center gap-3">
+                <div class="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-transparent">
+                  <img data-skill-icon-img="am" src="" alt="Alight Motion icon" class="hidden h-9 w-9 rounded-lg bg-transparent object-contain" onerror="this.style.display='none';this.classList.add('hidden');this.nextElementSibling.classList.remove('hidden');" />
+                  <span data-skill-icon-fallback="am" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#141417] font-display text-xs font-bold text-[#CCFF00]">Am</span>
+                </div>
+                <span class="truncate text-sm font-medium text-[#F4F4F5]">Alight Motion</span>
+              </div>
+              <span class="skill-percent shrink-0 whitespace-nowrap font-mono text-xs font-semibold text-[#A1A1AA]" data-target="85">85%</span>
+            </div>
+            <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C20]">
+              <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" data-target="85" style="width: 85%;"></div>
             </div>
           </div>
         </div>
@@ -719,102 +802,151 @@
       <button id="lightbox-close-btn" type="button" aria-label="Close modal" class="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-[#09090B]/90 text-sm text-[#F4F4F5] transition hover:border-[#CCFF00] hover:text-[#CCFF00]">✕</button>
       <div class="grid grid-cols-1 md:grid-cols-12">
         <div class="flex items-center justify-center bg-[#0B0B0E] p-4 sm:p-6 md:col-span-7">
-          <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-auto max-w-full rounded-xl object-contain" />
-        </div>
-        <div class="flex flex-col justify-between gap-6 border-t border-white/[0.08] p-6 sm:p-8 md:col-span-5 md:border-l md:border-t-0">
-          <div class="space-y-4">
-            <span id="lightbox-category" class="inline-block rounded-full border border-white/10 bg-[#121215] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#CCFF00]"></span>
-            <h3 id="lightbox-title" class="font-display text-2xl font-bold leading-tight tracking-[-0.03em] text-[#F4F4F5] sm:text-3xl"></h3>
-            <p id="lightbox-desc" class="text-sm leading-relaxed text-[#A1A1AA]"></p>
-            <div id="lightbox-tools-wrap" class="pt-1">
-              <p class="mb-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A1A1AA]">Tools Used</p>
-              <div id="lightbox-tools" class="flex flex-wrap gap-1.5"></div>
-            </div>
-            <a id="lightbox-whatsapp-btn" href="https://wa.me/918086921358" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#CCFF00] px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-[#09090B] transition hover:bg-[#d4ff33]">
-              Inquire on WhatsApp <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <div class="flex items-center justify-between gap-3 border-t border-white/[0.08] pt-5">
-            <button id="lightbox-prev-btn" type="button" class="flex-1 rounded-full border border-white/10 bg-[#121215] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#F4F4F5] transition hover:border-[#CCFF00] hover:text-[#CCFF00]">← Prev</button>
-            <button id="lightbox-next-btn" type="button" class="flex-1 rounded-full border border-white/10 bg-[#121215] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#F4F4F5] transition hover:border-[#CCFF00] hover:text-[#CCFF00]">Next →</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+      const TOOL_ICONS_STORAGE_KEY = 'irfan_tool_icons_v1';
 
-  <!-- Admin Login Modal -->
-  <div id="admin-login-modal" class="pointer-events-auto fixed inset-0 z-[9999] hidden items-center justify-center bg-black/85 p-4 backdrop-blur-md">
-    <div id="admin-login-card" class="w-full max-w-sm rounded-3xl border border-white/10 bg-[#0E0E0E] p-7 shadow-2xl">
-      <div class="mb-6 flex items-center justify-between">
-        <div>
-          <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">Protected Route</span>
-          <h3 class="font-display text-xl font-bold text-white">Admin Access</h3>
-        </div>
-        <button id="admin-login-close-btn" type="button" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-[#A1A1AA] hover:border-[#CCFF00] hover:text-white">✕</button>
-      </div>
-      <form id="admin-login-form" class="space-y-4">
-        <input id="admin-passcode-input" type="password" placeholder="Enter admin passcode" autocomplete="current-password" class="w-full rounded-xl border border-white/10 bg-[#050505] px-4 py-3 text-sm text-white placeholder-[#A1A1AA]/50 focus:border-[#CCFF00] focus:outline-none" />
-        <p id="admin-login-error" class="hidden text-xs font-medium text-red-400" role="alert"></p>
-        <button type="submit" class="w-full rounded-xl bg-[#CCFF00] py-3 text-xs font-bold uppercase tracking-wider text-[#09090B] transition hover:bg-[#d4ff33]">Unlock Admin Panel</button>
-      </form>
-    </div>
-  </div>
+      const DEFAULT_SKILL_ICONS = {
+        ps: '',
+        lr: '',
+        ae: '',
+        pr: '',
+        cc: '',
+        am: '',
+      };
 
-  <!-- Admin Panel Modal -->
-  <div id="admin-panel-modal" class="pointer-events-auto fixed inset-0 z-[9999] hidden items-center justify-center bg-black/90 p-3 backdrop-blur-md sm:p-6">
-    <div class="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#0E0E0E] shadow-2xl">
-      <div class="flex items-center justify-between border-b border-white/10 px-6 py-4">
-        <div>
-          <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">Site-Wide CMS</span>
-          <h3 class="font-display text-lg font-bold text-white">IRFAN.DESIGN Admin Panel</h3>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="admin-export-btn" type="button" class="rounded-full border border-[#CCFF00]/40 bg-[#CCFF00]/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#CCFF00] transition hover:bg-[#CCFF00] hover:text-[#09090B]">Export Config (JSON)</button>
-          <button id="admin-reset-btn" type="button" class="rounded-full border border-white/15 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA] transition hover:border-red-500 hover:text-red-400">Reset Defaults</button>
-          <button id="admin-logout-btn" type="button" class="rounded-full border border-white/15 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white transition hover:border-[#CCFF00]">Lock / Logout</button>
-          <button id="admin-panel-close-btn" type="button" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 text-[#A1A1AA] hover:border-[#CCFF00] hover:text-white">✕</button>
-        </div>
-      </div>
-      <div class="flex shrink-0 items-center gap-2.5 overflow-x-auto border-b border-white/10 bg-[#090909] px-6 py-3.5">
-        <button data-admin-tab="profile" type="button" class="admin-tab-btn inline-flex min-h-[40px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#CCFF00] px-5 py-2.5 text-xs font-bold leading-none uppercase tracking-wider text-[#09090B]">Profile &amp; Hero</button>
-        <button data-admin-tab="works" type="button" class="admin-tab-btn inline-flex min-h-[40px] shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-white/15 px-5 py-2.5 text-xs font-semibold leading-none uppercase tracking-wider text-[#F4F4F5]/80 transition hover:border-[#CCFF00] hover:text-white">Works</button>
-        <button data-admin-tab="contact" type="button" class="admin-tab-btn inline-flex min-h-[40px] shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-white/15 px-5 py-2.5 text-xs font-semibold leading-none uppercase tracking-wider text-[#F4F4F5]/80 transition hover:border-[#CCFF00] hover:text-white">Contact</button>
-      </div>
-      <div id="admin-panel-body" class="max-h-[75vh] flex-1 overflow-y-auto p-6"></div>
-    </div>
-  </div>
+      const SKILL_ICON_META = [
+        { key: 'ps', label: 'Adobe Photoshop', code: 'Ps', percent: 95 },
+        { key: 'lr', label: 'Adobe Lightroom', code: 'Lr', percent: 90 },
+        { key: 'ae', label: 'Adobe After Effects', code: 'Ae', percent: 85 },
+        { key: 'pr', label: 'Adobe Premiere Pro', code: 'Pr', percent: 95 },
+        { key: 'cc', label: 'CapCut', code: 'Cc', percent: 90 },
+        { key: 'am', label: 'Alight Motion', code: 'Am', percent: 85 },
+      ];
 
-  <!-- Toast Notification -->
-  <div id="toast" class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-4 rounded-xl border border-[#CCFF00]/40 bg-[#0E0E0E] px-4 py-2.5 text-xs font-semibold text-white opacity-0 shadow-fiery-glow transition-all duration-300"></div>
-
-  <script>
-    (function () {
-      'use strict';
-
-      const STORAGE_KEY = 'irfan_design_portfolio_state_v1';
-      const SESSION_KEY = 'irfan_admin_authed';
-      const FALLBACK_ADMIN_PASSCODE = 'irfan2026';
-
-      const FALLBACK_SVG =
-        'data:image/svg+xml;charset=UTF-8,' +
-        encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect width="800" height="600" fill="#121215"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#CCFF00" font-family="sans-serif" font-size="36" font-weight="700">IRFAN.DESIGN</text></svg>'
-        );
-
-      function sanitizeUrl(url, allowMailto) {
-        if (!url || typeof url !== 'string') return '';
-        const trimmed = url.trim();
-        if (trimmed === FALLBACK_SVG) return trimmed;
-        if (/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(trimmed)) return trimmed;
-        if (/^(\.\/|\/[^/]|#)/.test(trimmed)) return trimmed;
-        if (/^https:\/\//i.test(trimmed)) return trimmed;
-        if (allowMailto && /^mailto:/i.test(trimmed)) return trimmed;
-        return '';
+      function loadToolIcons() {
+        try {
+          const raw = localStorage.getItem(TOOL_ICONS_STORAGE_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' ? parsed : {};
+        } catch (err) {
+          return {};
+        }
       }
+
+      function saveToolIcons(iconsMap) {
+        try {
+          localStorage.setItem(TOOL_ICONS_STORAGE_KEY, JSON.stringify(iconsMap || {}));
+          window.dispatchEvent(new Event('irfan-icons-updated'));
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function compressIconFile(file, callback) {
+        if (!file) return;
+        const isSvg = file.type === 'image/svg+xml' || /\.svg$/i.test(file.name || '');
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const raw = ev.target && ev.target.result ? String(ev.target.result) : '';
+          if (!raw) return;
+          if (isSvg) {
+            if (raw.length <= 180000) {
+              callback(raw);
+            } else {
+              callback('');
+            }
+            return;
+          }
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 160;
+            let w = img.width || maxDim;
+            let h = img.height || maxDim;
+            if (w > maxDim || h > maxDim) {
+              const ratio = Math.min(maxDim / w, maxDim / h);
+              w = Math.max(1, Math.round(w * ratio));
+              h = Math.max(1, Math.round(h * ratio));
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+            ctx.clearRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            let out = canvas.toDataURL('image/webp', 0.85);
+            if (!out.startsWith('data:image/webp')) {
+              out = canvas.toDataURL('image/png');
+            }
+            callback(out);
+          };
+          img.onerror = () => callback('');
+          img.src = raw;
+        };
+        reader.readAsDataURL(file);
+      }
+
+        // Prime bars & labels to 0% only when JS & IntersectionObserver are ready
+        bars.forEach((bar) => { bar.style.width = '0%'; });
+        labels.forEach((label) => { label.textContent = '0%'; });
+
+        let hasAnimated = false;
+        const duration = 1100;
+        const easeOutQuint = (t) => 1 - Math.pow(1 - t, 3);
+
+        const trigger = () => {
+          if (hasAnimated) return;
+          hasAnimated = true;
+
+          bars.forEach((bar) => {
+            const target = Number(bar.getAttribute('data-target')) || 0;
+            bar.getBoundingClientRect();
+            bar.style.width = `${target}%`;
+            bar.classList.add('is-animated');
+          });
+
+          const startTime = performance.now();
+          const tick = (now) => {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = easeOutQuint(progress);
+
+            labels.forEach((label) => {
+              const target = Number(label.getAttribute('data-target')) || 0;
+              label.textContent = `${Math.round(target * eased)}%`;
+            });
+
+            if (progress < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        };
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              trigger();
+      const DEFAULT_SKILL_ICONS = {
+        ps: '',
+        lr: '',
+        ae: '',
+        pr: '',
+        cc: '',
+        am: '',
+      };
+
+      const SKILL_ICON_META = [
+        { key: 'ps', label: 'Adobe Photoshop', code: 'Ps', percent: 95 },
+        { key: 'lr', label: 'Adobe Lightroom', code: 'Lr', percent: 90 },
+        { key: 'ae', label: 'Adobe After Effects', code: 'Ae', percent: 85 },
+        { key: 'pr', label: 'Adobe Premiere Pro', code: 'Pr', percent: 95 },
+        { key: 'cc', label: 'CapCut', code: 'Cc', percent: 90 },
+        { key: 'am', label: 'Alight Motion', code: 'Am', percent: 85 },
+      ];
 
       const DEFAULT_STATE = {
         brand: 'IRFAN',
+        skillIcons: Object.assign({}, DEFAULT_SKILL_ICONS),
         profile: {
           statusText: 'AVAILABLE FOR FREELANCE',
           nameLine1: 'MUHAMMED',
@@ -861,11 +993,17 @@
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+          const storedIcons = loadToolIcons();
+          if (!raw) {
+            return Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), {
+              skillIcons: Object.assign({}, DEFAULT_SKILL_ICONS, storedIcons),
+            });
+          }
           const parsed = JSON.parse(raw);
           return Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed, {
             profile: Object.assign({}, DEFAULT_STATE.profile, parsed.profile || {}),
             contact: Object.assign({}, DEFAULT_STATE.contact, parsed.contact || {}),
+            skillIcons: Object.assign({}, DEFAULT_SKILL_ICONS, parsed.skillIcons || {}, storedIcons),
           });
         } catch (err) {
           return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -1074,14 +1212,44 @@
         }
       }
 
-      function renderContact() {
-        const c = state.contact || DEFAULT_STATE.contact;
-        const waHref = `https://wa.me/${String(c.whatsapp || '').replace(/\D/g, '')}`;
-        const mailHref = sanitizeUrl(`mailto:${c.email || 'irfandesign.in@gmail.com'}`, true);
+      function renderSkillIcons() {
+        const storedIcons = loadToolIcons();
+        const customIcons = Object.assign({}, DEFAULT_SKILL_ICONS, state.skillIcons || {}, storedIcons);
+        SKILL_ICON_META.forEach(({ key, label, code }) => {
+          const img = document.querySelector(`[data-skill-icon-img="${key}"]`);
+          const fallback = document.querySelector(`[data-skill-icon-fallback="${key}"]`);
+          if (!img) return;
+          const src = sanitizeUrl(customIcons[key]);
+          if (src) {
+            img.alt = label;
+            img.onerror = () => {
+              img.removeAttribute('src');
+              img.style.display = 'none';
+              img.classList.add('hidden');
+              if (fallback) {
+                fallback.textContent = code;
+                fallback.classList.remove('hidden');
+              }
+            };
+            img.onload = () => {
+              img.style.display = 'block';
+              img.classList.remove('hidden');
+              if (fallback) fallback.classList.add('hidden');
+            };
+            img.src = src;
+          } else {
+            img.removeAttribute('src');
+            img.style.display = 'none';
+            img.classList.add('hidden');
+            if (fallback) {
+              fallback.textContent = code;
+              fallback.classList.remove('hidden');
+            }
+          }
+        });
+      }
 
-        const setHref = (id, href) => {
-          const el = document.getElementById(id);
-          if (el && href) el.setAttribute('href', href);
+      window.addEventListener('irfan-icons-updated', renderSkillIcons);
         };
         const setText = (id, val) => {
           const el = document.getElementById(id);
@@ -1111,6 +1279,7 @@
         renderMarquee();
         renderCategoriesAndWorks();
         renderToolkitAndServices();
+        renderSkillIcons();
         renderContact();
       }
 
@@ -1365,6 +1534,34 @@
                 </div>
                 <div><label class="${labelCls}" for="adm-hero-bio">Hero Bio</label><textarea id="adm-hero-bio" rows="2" class="${inputCls}">${escapeHtml(p.heroBio || '')}</textarea></div>
                 <div><label class="${labelCls}" for="adm-about-bio">About Bio</label><textarea id="adm-about-bio" rows="3" class="${inputCls}">${escapeHtml(p.aboutBio || '')}</textarea></div>
+
+                <div class="rounded-2xl border border-white/10 bg-[#090909] p-4 sm:p-5">
+                  <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">Software Icons</h4>
+                    <button id="adm-skill-icons-reset-btn" type="button" class="rounded-full border border-white/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#A1A1AA] transition hover:border-[#CCFF00] hover:text-white">Clear All Icons</button>
+                  </div>
+                  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    ${SKILL_ICON_META.map(({ key, label, code, percent }) => {
+                      const val = (state.skillIcons && state.skillIcons[key]) || '';
+                      const safeVal = sanitizeUrl(val);
+                      return `
+                        <div class="flex items-center gap-3 rounded-xl border border-white/10 bg-[#050505] p-3">
+                          <div class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-transparent">
+                            <img data-adm-skill-preview="${key}" src="${escapeHtml(safeVal)}" alt="${escapeHtml(label)}" class="${safeVal ? '' : 'hidden '}h-9 w-9 rounded-lg bg-transparent object-contain" />
+                            <span data-adm-skill-fallback="${key}" class="${safeVal ? 'hidden ' : ''}flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#141417] font-display text-xs font-bold text-[#CCFF00]">${code}</span>
+                          </div>
+                          <div class="min-w-0 flex-1 space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                              <p class="truncate text-[11px] font-semibold text-white">${escapeHtml(label)} <span class="font-mono text-[10px] text-[#A1A1AA]">${percent}%</span></p>
+                              <button type="button" data-adm-skill-reset="${key}" class="shrink-0 rounded-full border border-white/15 px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[#A1A1AA] transition hover:border-[#CCFF00] hover:text-white">Reset</button>
+                            </div>
+                            <input data-adm-skill-file="${key}" type="file" accept="image/*" class="block w-full cursor-pointer text-[10px] text-[#A1A1AA] file:mr-2 file:rounded file:border-0 file:bg-[#CCFF00] file:px-2 file:py-0.5 file:text-[9px] file:font-bold file:uppercase file:text-[#09090B] hover:file:bg-[#d4ff33]" />
+                          </div>
+                        </div>`;
+                    }).join('')}
+                  </div>
+                </div>
+
                 <div class="flex justify-end pt-2"><button type="submit" class="rounded-full bg-[#CCFF00] px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-[#09090B] transition hover:bg-[#d4ff33]">Save Profile &amp; Hero</button></div>
               </form>`;
 
@@ -1382,27 +1579,79 @@
             const aboutDefaultBtn = document.getElementById('adm-about-default-btn');
             let pendingAboutPhoto = p.aboutPhoto || '';
 
-            const updatePreview = (src) => {
-              const safe = sanitizeUrl(src);
-              if (previewImg) {
-                previewImg.src = safe || FALLBACK_SVG;
-              }
-            };
-
-            const updateAboutPreview = (src) => {
-              const safe = sanitizeUrl(src);
-              if (aboutPreviewImg) {
-                aboutPreviewImg.src = safe || FALLBACK_SVG;
-              }
-            };
-
-            if (previewImg) previewImg.onerror = () => updatePreview('');
-            if (aboutPreviewImg) aboutPreviewImg.onerror = () => updateAboutPreview('');
-            if (urlInput) {
-              urlInput.addEventListener('input', () => {
-                pendingPhoto = urlInput.value.trim();
-                updatePreview(pendingPhoto);
+            // Skill Icon Controls inside Admin Panel
+            const skillIconsResetBtn = document.getElementById('adm-skill-icons-reset-btn');
+            if (skillIconsResetBtn) {
+              skillIconsResetBtn.addEventListener('click', () => {
+                state.skillIcons = Object.assign({}, DEFAULT_SKILL_ICONS);
+                saveToolIcons({});
+                saveState('All custom icons cleared');
+                renderAdminTab();
               });
+            }
+            SKILL_ICON_META.forEach(({ key }) => {
+              const sImg = panelBody.querySelector(`[data-adm-skill-preview="${key}"]`);
+              const sFb = panelBody.querySelector(`[data-adm-skill-fallback="${key}"]`);
+              const sFile = panelBody.querySelector(`[data-adm-skill-file="${key}"]`);
+              const sReset = panelBody.querySelector(`[data-adm-skill-reset="${key}"]`);
+
+              const syncAdmSkillPreview = (src) => {
+                if (!sImg) return;
+                const safe = sanitizeUrl(src);
+                if (!safe) {
+                  sImg.removeAttribute('src');
+                  sImg.classList.add('hidden');
+                  if (sFb) sFb.classList.remove('hidden');
+                  return;
+                }
+                sImg.onerror = () => {
+                  sImg.removeAttribute('src');
+                  sImg.classList.add('hidden');
+                  if (sFb) sFb.classList.remove('hidden');
+                };
+                sImg.onload = () => {
+                  sImg.classList.remove('hidden');
+                  if (sFb) sFb.classList.add('hidden');
+                };
+                sImg.src = safe;
+              };
+
+              if (sReset) {
+                sReset.addEventListener('click', () => {
+                  const stored = loadToolIcons();
+                  delete stored[key];
+                  if (!state.skillIcons) state.skillIcons = Object.assign({}, DEFAULT_SKILL_ICONS);
+                  state.skillIcons[key] = '';
+                  saveToolIcons(stored);
+                  if (sFile) sFile.value = '';
+                  syncAdmSkillPreview('');
+                  saveState(`${key.toUpperCase()} icon reset`);
+                });
+              }
+
+              if (sFile) {
+                sFile.addEventListener('change', (e) => {
+                  const file = e.target.files && e.target.files[0];
+                  if (!file) return;
+                  compressIconFile(file, (dataUrl) => {
+                    if (!dataUrl) {
+                      showToast('Icon too large or invalid');
+                      return;
+                    }
+                    if (!state.skillIcons) state.skillIcons = Object.assign({}, DEFAULT_SKILL_ICONS);
+                    state.skillIcons[key] = dataUrl;
+                    const stored = loadToolIcons();
+                    stored[key] = dataUrl;
+                    if (!saveToolIcons(stored)) {
+                      showToast('Storage quota reached');
+                      return;
+                    }
+                    syncAdmSkillPreview(dataUrl);
+                    saveState(`${key.toUpperCase()} icon updated`);
+                  });
+                });
+              }
+            });
             }
             if (removeBtn) {
               removeBtn.addEventListener('click', () => {
