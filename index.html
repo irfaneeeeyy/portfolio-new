@@ -836,7 +836,6 @@
       function saveToolIcons(iconsMap) {
         try {
           localStorage.setItem(TOOL_ICONS_STORAGE_KEY, JSON.stringify(iconsMap || {}));
-          window.dispatchEvent(new Event('irfan-icons-updated'));
           return true;
         } catch (err) {
           return false;
@@ -1214,42 +1213,42 @@
 
       function renderSkillIcons() {
         const storedIcons = loadToolIcons();
-        const customIcons = Object.assign({}, DEFAULT_SKILL_ICONS, state.skillIcons || {}, storedIcons);
-        SKILL_ICON_META.forEach(({ key, label, code }) => {
+        const icons = Object.assign({}, DEFAULT_SKILL_ICONS, state.skillIcons || {}, storedIcons);
+        SKILL_ICON_META.forEach(({ key }) => {
           const img = document.querySelector(`[data-skill-icon-img="${key}"]`);
           const fallback = document.querySelector(`[data-skill-icon-fallback="${key}"]`);
           if (!img) return;
-          const src = sanitizeUrl(customIcons[key]);
-          if (src) {
-            img.alt = label;
-            img.onerror = () => {
-              img.removeAttribute('src');
-              img.style.display = 'none';
-              img.classList.add('hidden');
-              if (fallback) {
-                fallback.textContent = code;
-                fallback.classList.remove('hidden');
-              }
-            };
-            img.onload = () => {
-              img.style.display = 'block';
-              img.classList.remove('hidden');
-              if (fallback) fallback.classList.add('hidden');
-            };
-            img.src = src;
-          } else {
+          const src = sanitizeUrl(icons[key]);
+          if (!src) {
             img.removeAttribute('src');
             img.style.display = 'none';
             img.classList.add('hidden');
-            if (fallback) {
-              fallback.textContent = code;
-              fallback.classList.remove('hidden');
-            }
+            if (fallback) fallback.classList.remove('hidden');
+            return;
           }
+          img.onerror = () => {
+            img.removeAttribute('src');
+            img.style.display = 'none';
+            img.classList.add('hidden');
+            if (fallback) fallback.classList.remove('hidden');
+          };
+          img.onload = () => {
+            img.style.display = 'block';
+            img.classList.remove('hidden');
+            if (fallback) fallback.classList.add('hidden');
+          };
+          img.src = src;
         });
       }
 
-      window.addEventListener('irfan-icons-updated', renderSkillIcons);
+      function renderContact() {
+        const c = state.contact || DEFAULT_STATE.contact;
+        const waHref = `https://wa.me/${String(c.whatsapp || '').replace(/\D/g, '')}`;
+        const mailHref = sanitizeUrl(`mailto:${c.email || 'irfandesign.in@gmail.com'}`, true);
+
+        const setHref = (id, href) => {
+          const el = document.getElementById(id);
+          if (el && href) el.setAttribute('href', href);
         };
         const setText = (id, val) => {
           const el = document.getElementById(id);
@@ -1538,7 +1537,7 @@
                 <div class="rounded-2xl border border-white/10 bg-[#090909] p-4 sm:p-5">
                   <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
                     <h4 class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">Software Icons</h4>
-                    <button id="adm-skill-icons-reset-btn" type="button" class="rounded-full border border-white/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#A1A1AA] transition hover:border-[#CCFF00] hover:text-white">Clear All Icons</button>
+                    <button id="adm-skill-icons-reset-btn" type="button" class="rounded-full border border-white/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#A1A1AA] transition hover:border-[#CCFF00] hover:text-white">Reset All</button>
                   </div>
                   <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     ${SKILL_ICON_META.map(({ key, label, code, percent }) => {
@@ -1585,7 +1584,7 @@
               skillIconsResetBtn.addEventListener('click', () => {
                 state.skillIcons = Object.assign({}, DEFAULT_SKILL_ICONS);
                 saveToolIcons({});
-                saveState('All custom icons cleared');
+                saveState('Tool icons reset to defaults');
                 renderAdminTab();
               });
             }
@@ -1620,9 +1619,9 @@
                 sReset.addEventListener('click', () => {
                   const stored = loadToolIcons();
                   delete stored[key];
+                  saveToolIcons(stored);
                   if (!state.skillIcons) state.skillIcons = Object.assign({}, DEFAULT_SKILL_ICONS);
                   state.skillIcons[key] = '';
-                  saveToolIcons(stored);
                   if (sFile) sFile.value = '';
                   syncAdmSkillPreview('');
                   saveState(`${key.toUpperCase()} icon reset`);
