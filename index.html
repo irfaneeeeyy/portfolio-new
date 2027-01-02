@@ -1,1225 +1,452 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IRFAN.DESIGN — Graphic Designer & Video Editor</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Space Grotesk', 'Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            charcoal: '#09090B',
-            surface: '#121215',
-            lime: '#CCFF00',
-          },
-        },
+import { createFileRoute } from "@tanstack/react-router";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { useState, type FormEvent } from "react";
+import {
+  Palette,
+  PenTool,
+  Share2,
+  Instagram,
+  Mail,
+  MessageCircle,
+  ArrowUpRight,
+  ArrowDownRight,
+} from "lucide-react";
+
+import { SiteFooter } from "@/components/SiteFooter";
+import { StorageImage } from "@/components/StorageImage";
+import { FeaturedCarousel } from "@/components/FeaturedCarousel";
+import { Reveal } from "@/components/Reveal";
+import { Button } from "@/components/ui/button";
+import bwPortrait from "@/assets/irfan-bw-portrait.png";
+import aboutPortrait from "@/assets/irfan-about-portrait-2.jpg.asset.json";
+import photoshopIcon from "@/assets/toolkit/photoshop.png.asset.json";
+import illustratorIcon from "@/assets/toolkit/illustrator.png.asset.json";
+import capcutIcon from "@/assets/toolkit/capcut.png.asset.json";
+import alightMotionIcon from "@/assets/toolkit/alight-motion.png.asset.json";
+import canvaIcon from "@/assets/toolkit/canva.png.asset.json";
+import { supabase } from "@/integrations/supabase/client";
+import { DEFAULT_ABOUT_BIO, readAboutContent, readAboutPortraitPath } from "@/lib/about-content";
+import { postsQuery, profileQuery, projectsQuery, whatsappHref } from "@/lib/portfolio";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "IRFAN.DESIGN — Bold Visuals & Brand Identities" },
+      {
+        name: "description",
+        content:
+          "Irfan — graphic designer and digital content creator crafting brand identities, poster artwork and social-first visuals.",
       },
-    };
-  </script>
-  <style>
-    :root {
-      --bg: #09090B;
-      --surface: #121215;
-      --border: rgba(255, 255, 255, 0.08);
-      --accent: #CCFF00;
-      --text: #F4F4F5;
-      --muted: #A1A1AA;
-    }
+      { property: "og:title", content: "IRFAN.DESIGN — Bold Visuals & Brand Identities" },
+      {
+        property: "og:description",
+        content:
+          "Irfan — graphic designer and digital content creator crafting brand identities, poster artwork and social-first visuals.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Index,
+});
 
-    * {
-      box-sizing: border-box;
-    }
+const services = [
+  {
+    icon: Palette,
+    title: "Brand Identity Development",
+    copy: "Logos, type systems and full visual guidelines that make a brand unmistakable.",
+  },
+  {
+    icon: PenTool,
+    title: "Custom Poster & Artwork Design",
+    copy: "Bold, print-ready poster art and illustration built around a single strong idea.",
+  },
+  {
+    icon: Share2,
+    title: "Social Media Visual Assets",
+    copy: "Scroll-stopping templates, campaign sets and content kits for every channel.",
+  },
+];
 
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      background-color: #09090B;
-      color: #F4F4F5;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      overflow-x: hidden;
-    }
+const navLinks = [
+  { href: "#works", label: "Works" },
+  { href: "#services", label: "Services" },
+  { href: "#about", label: "About" },
+  { href: "#contact", label: "Contact" },
+];
 
-    /* Custom subtle cursor ring (never blocks clicks or hides system cursor) */
-    #cursor-ring {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 30px;
-      height: 30px;
-      border: 1.5px solid rgba(204, 255, 0, 0.55);
-      border-radius: 9999px;
-      pointer-events: none;
-      transform: translate(-50%, -50%);
-      transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
-      z-index: 9999;
-      opacity: 0;
-    }
+const marqueeItems = [
+  "POSTER DESIGN",
+  "BRAND IDENTITY",
+  "REEL EDITING",
+  "MOTION GRAPHICS",
+  "PHOTO MANIPULATION",
+];
 
-    @media (hover: none), (pointer: coarse) {
-      #cursor-ring {
-        display: none;
-      }
-    }
+function ToolkitIcon({ name }: { name: string }) {
+  const tool = name.toLowerCase();
+  const icon = tool.includes("photoshop")
+    ? photoshopIcon
+    : tool.includes("illustrator")
+      ? illustratorIcon
+      : tool.includes("capcut")
+        ? capcutIcon
+        : tool.includes("alight motion")
+          ? alightMotionIcon
+          : tool.includes("canva")
+            ? canvaIcon
+            : null;
 
-    /* Hero portrait seamless blend into #09090B */
-    .hero-portrait-frame {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      overflow: hidden;
-    }
+  if (icon) {
+    return <img aria-hidden="true" alt="" src={icon.url} className="h-[22px] w-[22px] shrink-0 rounded-[5px] object-cover" />;
+  }
 
-    .hero-portrait-vignette {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(to top, #09090B 0%, rgba(9, 9, 11, 0.4) 24%, transparent 55%),
-        linear-gradient(to right, #09090B 0%, transparent 18%, transparent 82%, #09090B 100%);
-    }
+  return (
+    <span aria-hidden="true" className="inline-flex size-5 shrink-0 items-center justify-center rounded-full border border-primary/50 text-[10px] font-bold text-primary">
+      {name.trim().slice(0, 1).toUpperCase()}
+    </span>
+  );
+}
 
-    /* Marquee Animation */
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
+function Index() {
+  const { data: projects = [] } = useQuery(projectsQuery);
+  const { data: posts = [] } = useQuery(postsQuery);
+  const { data: profile } = useQuery(profileQuery);
 
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marqueeScroll 28s linear infinite;
-    }
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-    .marquee-track:hover {
-      animation-play-state: paused;
-    }
+  // Show every work/post from the backend; items without an image still render a placeholder card.
+  const featured = [...projects, ...posts];
 
-    /* Interactive 3x2 Tools I Master Reveal (Hover desktop / Tap mobile) */
-    .skill-card {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
-    }
 
-    .skill-card:hover,
-    .skill-card.is-active {
-      transform: translateY(-2px);
-      border-color: rgba(204, 255, 0, 0.45);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-    }
+  const sendMessage = useMutation({
+    mutationFn: async (payload: { name: string; email: string; message: string }) => {
+      const { error: insertError } = await supabase.from("messages").insert(payload);
+      if (insertError) throw insertError;
+    },
+    onSuccess: () => {
+      setSent(true);
+      setError(null);
+    },
+    onError: () => setError("Something went wrong. Please try again or reach out on WhatsApp."),
+  });
 
-    .skill-reveal {
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      margin-top: 0;
-      transition: max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, margin-top 0.28s ease;
-    }
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    sendMessage.mutate({
+      name: String(data.get("name") ?? "").trim().slice(0, 100),
+      email: String(data.get("email") ?? "").trim().slice(0, 255),
+      message: String(data.get("message") ?? "").trim().slice(0, 2000),
+    });
+    form.reset();
+  };
 
-    .skill-card:hover .skill-reveal,
-    .skill-card.is-active .skill-reveal {
-      max-height: 3.5rem;
-      opacity: 1;
-      margin-top: 0.85rem;
-    }
+  const instagram = profile?.instagram_url ?? "https://www.instagram.com/__craftinn/";
+  const whatsapp = whatsappHref(profile?.whatsapp_number ?? "918086921358");
+  const email = profile?.contact_email ?? "irfandesign.in@gmail.com";
+  const aboutContent = readAboutContent(profile?.content);
 
-    .skill-bar-fill {
-      width: 0%;
-      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .skill-card:hover .skill-bar-fill,
-    .skill-card.is-active .skill-bar-fill {
-      width: var(--target-w, 0%);
-    }
-
-    /* Scrollbar polish */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #09090B;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #27272A;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #CCFF00;
-    }
-  </style>
-</head>
-<body class="bg-[#09090B] text-[#F4F4F5] antialiased selection:bg-[#CCFF00] selection:text-[#09090B]">
-  <div id="cursor-ring" aria-hidden="true"></div>
-
-  <!-- 1. Single-Row Sticky Header -->
-  <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#09090B]/90 backdrop-blur-md">
-    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-      <a href="#home" class="flex shrink-0 items-center gap-2.5 font-display text-sm font-bold tracking-wider text-white sm:text-base">
-        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#CCFF00] text-xs font-extrabold text-[#09090B]">PF</span>
-        <span>IRFAN<span class="text-[#CCFF00]">.DESIGN</span></span>
-      </a>
-
-      <nav class="hidden items-center gap-7 md:flex" aria-label="Primary Navigation">
-        <a href="#works" class="text-xs font-semibold uppercase tracking-[0.14em] text-[#A1A1AA] transition hover:text-[#CCFF00]">Works</a>
-        <a href="#about" class="text-xs font-semibold uppercase tracking-[0.14em] text-[#A1A1AA] transition hover:text-[#CCFF00]">About</a>
-        <a href="#services" class="text-xs font-semibold uppercase tracking-[0.14em] text-[#A1A1AA] transition hover:text-[#CCFF00]">Services</a>
-        <a href="#skills" class="text-xs font-semibold uppercase tracking-[0.14em] text-[#A1A1AA] transition hover:text-[#CCFF00]">Skills</a>
-        <a href="#contact" class="rounded-full border border-[#CCFF00]/50 bg-[#CCFF00]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#CCFF00] transition hover:bg-[#CCFF00] hover:text-[#09090B]">Contact</a>
-      </nav>
-
-      <button id="mobile-menu-btn" type="button" class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 text-white md:hidden" aria-label="Toggle Menu">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
-    </div>
-
-    <div id="mobile-menu" class="hidden border-t border-white/[0.08] bg-[#09090B] px-4 py-4 md:hidden">
-      <div class="flex flex-col gap-3">
-        <a href="#works" class="text-xs font-semibold uppercase tracking-[0.16em] text-[#A1A1AA] hover:text-[#CCFF00]">Works</a>
-        <a href="#about" class="text-xs font-semibold uppercase tracking-[0.16em] text-[#A1A1AA] hover:text-[#CCFF00]">About</a>
-        <a href="#services" class="text-xs font-semibold uppercase tracking-[0.16em] text-[#A1A1AA] hover:text-[#CCFF00]">Services</a>
-        <a href="#skills" class="text-xs font-semibold uppercase tracking-[0.16em] text-[#A1A1AA] hover:text-[#CCFF00]">Skills</a>
-        <a href="#contact" class="text-xs font-semibold uppercase tracking-[0.16em] text-[#CCFF00]">Contact</a>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- 2. Hero Section -->
-    <section id="home" class="relative overflow-hidden bg-[#09090B] pt-8 pb-6 sm:pt-12">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <!-- Top Display Heading -->
-        <div class="mb-6 flex flex-col items-start justify-between gap-3 border-b border-white/[0.08] pb-5 sm:flex-row sm:items-end">
-          <h1 class="font-display text-5xl font-bold leading-none tracking-[-0.04em] text-[#F4F4F5] sm:text-7xl lg:text-[6.2rem]">
-            PORTFOLIO
-          </h1>
-          <div class="flex flex-col items-start gap-1.5 sm:items-end">
-            <span id="hero-role" class="text-xs font-semibold uppercase tracking-[0.2em] text-[#A1A1AA]">GRAPHIC DESIGNER &amp; VIDEO EDITOR</span>
-            <span class="inline-flex items-center gap-2 rounded-full border border-[#CCFF00]/30 bg-[#CCFF00]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#CCFF00]">
-              <span class="h-1.5 w-1.5 rounded-full bg-[#CCFF00]"></span>
-              <span id="hero-status">AVAILABLE FOR FREELANCE</span>
-            </span>
-          </div>
-        </div>
-
-        <!-- 3-Column Hero Row -->
-        <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-          <!-- Left: Name, Bio, CTAs -->
-          <div class="order-2 flex flex-col gap-5 lg:order-1 lg:col-span-4">
-            <div>
-              <p class="font-mono text-xs uppercase tracking-[0.2em] text-[#CCFF00]">Hello, I'm</p>
-              <h2 id="hero-name" class="mt-2 font-display text-3xl font-bold leading-tight tracking-[-0.03em] text-white sm:text-4xl">
-                MUHAMMED<br />IRFAN
-              </h2>
-            </div>
-            <p id="hero-bio" class="max-w-md text-sm leading-relaxed text-[#A1A1AA] sm:text-[15px]">
-              Crafting bold visuals, social media posters, brand identities, and dynamic video edits built to stop the scroll.
-            </p>
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="#works" class="inline-flex items-center justify-center rounded-full bg-[#CCFF00] px-6 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[#09090B] transition hover:bg-[#d8ff33]">
-                View Works
+  return (
+    <div className="min-h-screen scroll-smooth bg-background text-foreground">
+      <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
+          <a href="#top" className="truncate font-display text-lg font-extrabold tracking-tight md:text-xl">
+            IRFAN<span className="text-primary">.</span>DESIGN
+          </a>
+          <nav className="hidden items-center gap-8 text-sm font-medium text-muted-foreground lg:flex">
+            {navLinks.map((link) => (
+              <a key={link.href} href={link.href} className="transition-colors hover:text-primary">
+                {link.label}
               </a>
-              <a href="#contact" class="inline-flex items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-6 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:border-[#CCFF00] hover:text-[#CCFF00]">
-                Let's Talk
-              </a>
-            </div>
-          </div>
+            ))}
+          </nav>
+          <a
+            href="#contact"
+            className="shrink-0 rounded-md bg-primary px-5 py-2.5 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            Get in Touch
+          </a>
+        </div>
+      </header>
 
-          <!-- Center: Portrait Cutout -->
-          <div class="order-1 flex h-[320px] items-end justify-center sm:h-[400px] lg:order-2 lg:col-span-4 lg:h-[440px]">
-            <div class="hero-portrait-frame">
-              <img
-                id="hero-portrait-img"
-                src="/images/profile.png"
-                alt="Muhammed Irfan Portrait"
-                class="h-full w-full object-cover object-top grayscale contrast-125"
-              />
-              <div class="hero-portrait-vignette" aria-hidden="true"></div>
-            </div>
-          </div>
+      <main id="top">
+        {/* HERO */}
+        <section className="hero-stage relative isolate flex min-h-[85vh] flex-col justify-center overflow-hidden border-b border-border px-5 pb-8 pt-10 md:py-10">
+          <div className="mx-auto w-full max-w-6xl">
+            <div className="grid items-center gap-3 py-6 md:min-h-[560px] md:grid-cols-[minmax(0,1.1fr)_minmax(280px,0.9fr)] md:gap-5 md:py-8">
+              <div className="relative z-10 flex flex-col items-center text-center md:items-start md:text-left">
+                <Reveal>
+                  <div className="mb-6 inline-flex max-w-full flex-wrap items-center justify-center gap-2.5 rounded-full border border-border bg-card/60 px-3.5 py-2 text-[10px] font-bold uppercase leading-relaxed tracking-wide text-muted-foreground shadow-sm backdrop-blur-md sm:text-xs md:justify-start">
+                    <span className="hero-status-dot size-2 shrink-0 rounded-full" aria-hidden="true" />
+                    <span>Available for freelance &amp; creative projects</span>
+                  </div>
 
-          <!-- Right: Callout & Stats -->
-          <div class="order-3 flex flex-col gap-6 lg:col-span-4 lg:items-end lg:text-right">
-            <p id="hero-callout" class="max-w-xs font-display text-2xl font-semibold leading-snug tracking-[-0.02em] text-[#F4F4F5] sm:text-3xl">
-              Turning visuals into <span class="text-[#CCFF00]">high-impact</span> stories.
-            </p>
-            <div id="hero-stats" class="grid w-full max-w-xs grid-cols-3 gap-3 border-t border-white/[0.08] pt-5 lg:ml-auto">
-              <div>
-                <p class="font-display text-2xl font-bold text-white">3+</p>
-                <p class="mt-0.5 text-[11px] uppercase tracking-wider text-[#A1A1AA]">Years</p>
+                  <h1 className="max-w-[13ch] font-display text-4xl font-black leading-[0.98] tracking-tight text-foreground sm:text-5xl md:text-5xl lg:text-7xl">
+                    Crafting <span className="text-primary">bold visuals.</span>
+                    <span className="mt-1 block">Brand <span className="text-primary">identities.</span></span>
+                  </h1>
+
+                  <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground sm:text-lg">
+                    Graphic design and digital content that turn ambitious ideas into distinctive brands.
+                  </p>
+                </Reveal>
+
+                <Reveal delay={0.08}>
+                  <div className="mt-7 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+                    <Button asChild size="lg" className="h-12 w-full px-6 font-bold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-glow)] sm:w-auto">
+                      <a href="#works">View Selected Works <ArrowDownRight aria-hidden="true" /></a>
+                    </Button>
+                    <Button asChild size="lg" variant="outline" className="h-12 w-full border-border bg-card/40 px-6 font-bold backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-card sm:w-auto">
+                      <a href="#contact">Get in Touch <ArrowUpRight aria-hidden="true" /></a>
+                    </Button>
+                  </div>
+                </Reveal>
               </div>
-              <div>
-                <p class="font-display text-2xl font-bold text-[#CCFF00]">40+</p>
-                <p class="mt-0.5 text-[11px] uppercase tracking-wider text-[#A1A1AA]">Projects</p>
-              </div>
-              <div>
-                <p class="font-display text-2xl font-bold text-white">20+</p>
-                <p class="mt-0.5 text-[11px] uppercase tracking-wider text-[#A1A1AA]">Clients</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- 3. Marquee Strip (Normal Flow) -->
-    <section aria-label="Capabilities Marquee" class="overflow-hidden border-y border-white/[0.08] bg-[#121215] py-3.5">
-      <div id="marquee-track" class="marquee-track flex items-center gap-8 text-xs font-bold uppercase tracking-[0.22em] text-[#F4F4F5]"></div>
-    </section>
-
-    <!-- 4. Selected Works / Poster Showcase -->
-    <section id="works" class="bg-[#09090B] py-20 sm:py-24">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mb-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <p class="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">Selected Works</p>
-            <h2 class="font-display text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">POSTER SHOWCASE</h2>
-            <div class="mt-3 h-1 w-14 rounded-full bg-[#CCFF00]"></div>
-          </div>
-          <div id="works-filters" class="flex flex-wrap gap-2"></div>
-        </div>
-
-        <div id="works-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
-      </div>
-    </section>
-
-    <!-- 5. Tools I Master (3x2 Grid with Hover/Tap Reveal) -->
-    <section id="skills" class="border-t border-white/[0.08] bg-[#09090B] py-20 sm:py-24">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p class="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">My Skills</p>
-            <h2 class="font-display text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">Tools I Master</h2>
-            <div class="mt-3 h-1 w-14 rounded-full bg-[#CCFF00]"></div>
-          </div>
-          <p class="text-xs uppercase tracking-[0.14em] text-[#A1A1AA]">Hover or tap any card to view proficiency</p>
-        </div>
-
-        <div id="skills-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
-      </div>
-    </section>
-
-    <!-- 6. About, Services, Contact -->
-    <section id="about" class="border-t border-white/[0.08] bg-[#121215]/40 py-20 sm:py-24">
-      <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-        <div class="lg:col-span-5">
-          <div class="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121215]">
-            <img id="about-photo-img" src="/images/profile.png" alt="About Muhammed Irfan" class="h-full w-full object-cover object-top" />
-          </div>
-        </div>
-        <div class="lg:col-span-7">
-          <p class="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">About Me</p>
-          <h2 class="font-display text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">Designing bold visuals with purpose.</h2>
-          <p id="about-bio" class="mt-5 max-w-2xl text-base leading-relaxed text-[#A1A1AA]">
-            I'm a Kerala-based Graphic Designer &amp; Video Editor specializing in scroll-stopping social media posters, bold brand identities, and high-energy reel edits that help creators and brands stand out.
-          </p>
-          <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
-            <div class="rounded-xl border border-white/[0.08] bg-[#09090B] p-4">
-              <p class="font-display text-xl font-bold text-[#CCFF00]">3+</p>
-              <p class="mt-1 text-xs uppercase tracking-wider text-[#A1A1AA]">Years Experience</p>
-            </div>
-            <div class="rounded-xl border border-white/[0.08] bg-[#09090B] p-4">
-              <p class="font-display text-xl font-bold text-white">40+</p>
-              <p class="mt-1 text-xs uppercase tracking-wider text-[#A1A1AA]">Projects Delivered</p>
-            </div>
-            <div class="rounded-xl border border-white/[0.08] bg-[#09090B] p-4">
-              <p class="font-display text-xl font-bold text-white">20+</p>
-              <p class="mt-1 text-xs uppercase tracking-wider text-[#A1A1AA]">Happy Clients</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="services" class="border-t border-white/[0.08] bg-[#09090B] py-20 sm:py-24">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="mb-12">
-          <p class="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">What I Do</p>
-          <h2 class="font-display text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">Services</h2>
-          <div class="mt-3 h-1 w-14 rounded-full bg-[#CCFF00]"></div>
-        </div>
-        <div id="services-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"></div>
-      </div>
-    </section>
-
-    <section id="contact" class="border-t border-white/[0.08] bg-[#121215]/50 py-20 sm:py-24">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="rounded-3xl border border-white/[0.08] bg-[#09090B] p-8 sm:p-12">
-          <div class="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-            <div>
-              <p class="mb-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">Get In Touch</p>
-              <h2 class="font-display text-3xl font-bold tracking-[-0.03em] text-white sm:text-5xl">
-                Let's build something <span class="text-[#CCFF00]">unforgettable.</span>
-              </h2>
-              <p class="mt-4 max-w-xl text-sm text-[#A1A1AA] sm:text-base">
-                Available for freelance posters, brand identity systems, and short-form video editing projects worldwide.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-3">
-              <a id="contact-email-link" href="mailto:irfandesign.in@gmail.com" class="rounded-full bg-[#CCFF00] px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#09090B] transition hover:bg-[#d8ff33]">Email Me</a>
-              <a id="contact-ig-link" href="https://instagram.com/raw.cutting" target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/15 px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:border-[#CCFF00] hover:text-[#CCFF00]">Instagram</a>
-              <a id="contact-wa-link" href="https://wa.me/918086921358" target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/15 px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:border-[#CCFF00] hover:text-[#CCFF00]">WhatsApp</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="border-t border-white/[0.08] bg-[#09090B] py-8">
-    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:px-6 lg:px-8">
-      <p id="footer-copy" class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#A1A1AA]">
-        © 2026 IRFAN.DESIGN — ALL RIGHTS RESERVED.
-      </p>
-      <p class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#52525B]">
-        Crafted in Kerala, India
-      </p>
-    </div>
-  </footer>
-
-  <!-- 7. Hidden Admin Panel (Ctrl+Shift+A or ?admin=true) -->
-  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-    <!-- Passcode Lock Screen -->
-    <div id="admin-lock-screen" class="w-full max-w-sm rounded-2xl border border-white/15 bg-[#09090B] p-6 shadow-2xl">
-      <div class="mb-5 flex items-center justify-between">
-        <div>
-          <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">Restricted Access</p>
-          <h3 class="mt-1 font-display text-lg font-bold text-white">Admin Panel Lock</h3>
-        </div>
-        <button id="admin-lock-close-btn" type="button" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-[#A1A1AA] hover:border-[#CCFF00] hover:text-white" aria-label="Close Admin">✕</button>
-      </div>
-      <form id="admin-passcode-form" class="space-y-4">
-        <div>
-          <label for="admin-passcode-input" class="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[#A1A1AA]">Enter Passcode</label>
-          <input
-            id="admin-passcode-input"
-            type="password"
-            autocomplete="current-password"
-            placeholder="••••••••"
-            class="w-full rounded-xl border border-white/15 bg-[#121215] px-4 py-2.5 text-sm text-white placeholder-[#52525B] outline-none transition focus:border-[#CCFF00]"
-          />
-          <p id="admin-passcode-error" class="mt-2 hidden text-xs font-medium text-red-400">Incorrect passcode. Please try again.</p>
-        </div>
-        <button type="submit" class="w-full rounded-full bg-[#CCFF00] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[#09090B] transition hover:bg-[#d8ff33]">Unlock Admin</button>
-      </form>
-    </div>
-
-    <!-- Unlocked Admin Panel Content -->
-    <div id="admin-panel-content" class="hidden max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#09090B] shadow-2xl">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-[#121215] px-5 py-4">
-        <div>
-          <h3 class="font-display text-base font-bold text-white">IRFAN.DESIGN — Admin Panel</h3>
-          <p class="text-[11px] text-[#A1A1AA]">Local preview overrides (saved in browser localStorage)</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="admin-copy-json-btn" type="button" class="rounded-full border border-[#CCFF00]/40 bg-[#121215] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#CCFF00] transition hover:bg-[#CCFF00] hover:text-[#09090B]">Copy JSON</button>
-          <button id="admin-copy-standalone-btn" type="button" class="rounded-full border border-[#CCFF00]/40 bg-[#121215] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#CCFF00] transition hover:bg-[#CCFF00] hover:text-[#09090B]">Copy Standalone HTML (Embedded Assets)</button>
-          <button id="admin-export-btn" type="button" class="rounded-full border border-[#CCFF00]/40 bg-[#CCFF00]/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#CCFF00] transition hover:bg-[#CCFF00] hover:text-[#09090B]">Export Config (JSON)</button>
-          <button id="admin-reset-btn" type="button" class="rounded-full border border-white/15 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA] transition hover:border-red-500 hover:text-red-400">Reset Defaults</button>
-          <button id="admin-logout-btn" type="button" class="rounded-full border border-white/15 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#F4F4F5] transition hover:border-[#CCFF00] hover:text-[#CCFF00]">Lock / Logout</button>
-          <button id="admin-close-btn" type="button" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-[#A1A1AA] hover:border-[#CCFF00] hover:text-white" aria-label="Close Admin">✕</button>
-        </div>
-      </div>
-
-      <div class="overflow-y-auto p-5 space-y-6">
-        <!-- Hero Portrait Upload -->
-        <div class="rounded-xl border border-white/[0.08] bg-[#121215] p-4">
-          <h4 class="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#CCFF00]">Hero Portrait</h4>
-          <div class="flex flex-wrap items-center gap-4">
-            <img id="admin-portrait-preview" src="/images/profile.png" alt="Hero portrait preview" class="h-16 w-16 rounded-xl border border-white/10 object-cover object-top grayscale" />
-            <div class="flex flex-col gap-2">
-              <input id="admin-portrait-input" type="file" accept="image/*" class="text-xs text-[#A1A1AA] file:mr-3 file:rounded-full file:border-0 file:bg-[#CCFF00] file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-[#09090B]" />
-              <button id="admin-portrait-reset" type="button" class="w-fit text-[11px] font-semibold text-[#A1A1AA] underline hover:text-white">Reset to /images/profile.png</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- About Section Photo Upload -->
-        <div class="rounded-xl border border-white/[0.08] bg-[#121215] p-4">
-          <h4 class="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#CCFF00]">About Section Photo</h4>
-          <div class="flex flex-wrap items-center gap-4">
-            <img id="admin-about-preview" src="/images/profile.png" alt="About section photo preview" class="h-16 w-16 rounded-xl border border-white/10 object-cover object-top" />
-            <div class="flex flex-col gap-2">
-              <input id="admin-about-input" type="file" accept="image/*" class="text-xs text-[#A1A1AA] file:mr-3 file:rounded-full file:border-0 file:bg-[#CCFF00] file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-[#09090B]" />
-              <button id="admin-about-reset" type="button" class="w-fit text-[11px] font-semibold text-[#A1A1AA] underline hover:text-white">Reset to /images/profile.png</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tool Icons Upload -->
-        <div class="rounded-xl border border-white/[0.08] bg-[#121215] p-4">
-          <div class="mb-3 flex items-center justify-between">
-            <h4 class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#CCFF00]">Software Icons (6 Tools)</h4>
-            <button id="admin-clear-icons-btn" type="button" class="text-[11px] font-semibold text-[#A1A1AA] hover:text-red-400">Clear All Icons</button>
-          </div>
-          <div id="admin-icons-list" class="grid grid-cols-1 gap-3 sm:grid-cols-2"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="pointer-events-none fixed bottom-6 right-6 z-[60] translate-y-4 rounded-full border border-[#CCFF00]/40 bg-[#121215] px-4 py-2 text-xs font-semibold text-[#CCFF00] opacity-0 shadow-lg transition-all duration-300"></div>
-
-  <!-- Work Detail Lightbox Modal -->
-  <div id="work-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
-    <div class="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111114] shadow-2xl md:flex-row">
-      <button id="lightbox-close-btn" type="button" class="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#09090B]/80 text-white backdrop-blur-sm transition hover:border-[#CCFF00] hover:text-[#CCFF00]" aria-label="Close Lightbox">✕</button>
-      <div class="relative aspect-[4/5] w-full shrink-0 bg-[#09090B] md:aspect-auto md:w-1/2">
-        <img id="lightbox-img" src="" alt="" class="h-full w-full object-cover" />
-      </div>
-      <div class="flex flex-1 flex-col justify-between overflow-y-auto p-6 sm:p-8">
-        <div>
-          <div class="flex flex-wrap items-center gap-3">
-            <span id="lightbox-category" class="rounded-full border border-[#CCFF00]/40 bg-[#CCFF00]/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#CCFF00]"></span>
-            <span id="lightbox-year" class="font-mono text-xs text-[#A1A1AA]"></span>
-          </div>
-          <h3 id="lightbox-title" class="mt-4 font-display text-2xl font-bold tracking-[-0.02em] text-white sm:text-3xl"></h3>
-          <p id="lightbox-desc" class="mt-3 text-sm leading-relaxed text-[#A1A1AA] sm:text-base"></p>
-          <div class="mt-6">
-            <p class="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#71717A]">Tools Used</p>
-            <div id="lightbox-tools" class="flex flex-wrap gap-2"></div>
-          </div>
-        </div>
-        <div class="mt-8 border-t border-white/10 pt-5">
-          <a href="#contact" id="lightbox-cta" class="inline-flex items-center justify-center rounded-full bg-[#CCFF00] px-6 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[#09090B] transition hover:bg-[#d8ff33]">Start Similar Project</a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      'use strict';
-
-      const STORAGE_KEY = 'irfan_design_portfolio_state_v1';
-      const TOOL_ICONS_KEY = 'irfan_tool_icons_v1';
-      const ADMIN_SESSION_KEY = 'irfan_admin_unlocked_v1';
-      const ADMIN_PASSCODE = 'irfan2026';
-
-      const FALLBACK_PORTRAIT_SVG =
-        'data:image/svg+xml;utf8,' +
-        encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">' +
-            '<rect width="400" height="500" fill="#121215"/>' +
-            '<circle cx="200" cy="185" r="72" fill="#27272A"/>' +
-            '<path d="M76 470c12-98 76-152 124-152s112 54 124 152" fill="#27272A"/>' +
-            '<text x="200" y="445" text-anchor="middle" fill="#CCFF00" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3">IRFAN.DESIGN</text>' +
-          '</svg>'
-        );
-
-      const FALLBACK_WORK_SVG =
-        'data:image/svg+xml;utf8,' +
-        encodeURIComponent(
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">' +
-            '<rect width="800" height="600" fill="#121215"/>' +
-            '<rect x="36" y="36" width="728" height="528" rx="20" fill="none" stroke="#CCFF00" stroke-opacity="0.28" stroke-width="2"/>' +
-            '<text x="400" y="295" text-anchor="middle" fill="#F4F4F5" font-family="Arial,sans-serif" font-size="28" font-weight="700" letter-spacing="4">POSTER PREVIEW</text>' +
-            '<text x="400" y="335" text-anchor="middle" fill="#CCFF00" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">IRFAN.DESIGN</text>' +
-          '</svg>'
-        );
-
-      const DEFAULT_TOOLS = [
-        { id: 'ps', name: 'Adobe Photoshop', badge: 'Ps', percent: 95, defaultIcon: '/icons/ps.png' },
-        { id: 'lr', name: 'Adobe Lightroom', badge: 'Lr', percent: 90, defaultIcon: '/icons/lr.png' },
-        { id: 'ae', name: 'Adobe After Effects', badge: 'Ae', percent: 85, defaultIcon: '/icons/ae.png' },
-        { id: 'pr', name: 'Adobe Premiere Pro', badge: 'Pr', percent: 95, defaultIcon: '/icons/pr.png' },
-        { id: 'capcut', name: 'CapCut', badge: 'Cc', percent: 90, defaultIcon: '/icons/capcut.png' },
-        { id: 'alight', name: 'Alight Motion', badge: 'Am', percent: 85, defaultIcon: '/icons/alight.png' },
-      ];
-
-      const DEFAULT_STATE = {
-        profile: {
-          statusText: 'AVAILABLE FOR FREELANCE',
-          heroRole: 'GRAPHIC DESIGNER & VIDEO EDITOR',
-          profilePhoto: '/images/profile.png',
-          aboutPhoto: '/images/profile.png',
-          heroBio: 'Crafting bold visuals, social media posters, brand identities, and dynamic video edits built to stop the scroll.',
-          aboutBio: "I'm a Kerala-based Graphic Designer & Video Editor specializing in scroll-stopping social media posters, bold brand identities, and high-energy reel edits that help creators and brands stand out.",
-        },
-        categories: ['All', 'Posters', 'Brand Identity', 'Video Edits'],
-        marquee: ['GRAPHIC DESIGN', 'POSTER CAMPAIGNS', 'BRAND IDENTITY', 'REEL EDITING', 'MOTION GRAPHICS', 'PHOTO MANIPULATION'],
-        services: [
-          { title: 'Poster Campaigns', desc: 'High-impact social media posters, event flyers, and promotional visuals built to stop the scroll.' },
-          { title: 'Brand Identity', desc: 'Cohesive logos, typography systems, and visual guidelines for modern creators and businesses.' },
-          { title: 'Video & Reel Editing', desc: 'Dynamic short-form edits, rhythmic cuts, sound design, and color grading for high retention.' },
-          { title: 'Motion Graphics', desc: 'Clean kinetic typography, logo reveals, and animated campaign assets tailored for digital feeds.' },
-        ],
-        works: [
-          { title: 'Neon Pulse Festival', category: 'Posters', year: '2026', image: '/works/work-1.jpg', description: 'High-contrast key visual and social media poster campaign for a live electronic music night.', tools: ['Ps', 'Lr'] },
-          { title: 'Kochi Roasters Identity', category: 'Brand Identity', year: '2026', image: '/works/work-2.jpg', description: 'Complete minimalist brand identity system, packaging direction, and launch graphics.', tools: ['Ps', 'Ae'] },
-          { title: 'Apex Streetwear Reel', category: 'Video Edits', year: '2026', image: '/works/work-3.jpg', description: 'Fast-paced 30-second launch reel featuring speed ramps, sound design, and bold title cards.', tools: ['Pr', 'Cc'] },
-          { title: 'Monochrome Editorial Series', category: 'Posters', year: '2026', image: '/works/work-4.jpg', description: 'Minimalist typographic poster series exploring contrast, grid balance, and visual rhythm.', tools: ['Ps', 'Lr'] },
-        ],
-      };
-
-      let state = loadState();
-      let activeCategory = 'All';
-
-      function escapeHtml(value) {
-        return String(value ?? '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
-          const parsed = JSON.parse(raw);
-          return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed, {
-            profile: Object.assign({}, DEFAULT_STATE.profile, parsed.profile || {}),
-          });
-        } catch (err) {
-          return JSON.parse(JSON.stringify(DEFAULT_STATE));
-        }
-      }
-
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {
-          showToast('Storage quota exceeded');
-        }
-      }
-
-      function loadToolIcons() {
-        try {
-          const raw = localStorage.getItem(TOOL_ICONS_KEY);
-          return raw ? JSON.parse(raw) : {};
-        } catch (err) {
-          return {};
-        }
-      }
-
-      function saveToolIcons(icons) {
-        try {
-          localStorage.setItem(TOOL_ICONS_KEY, JSON.stringify(icons));
-          window.dispatchEvent(new Event('irfan-icons-updated'));
-        } catch (err) {
-          showToast('Icon storage full — use smaller image');
-        }
-      }
-
-      function showToast(msg) {
-        const toast = document.getElementById('toast');
-        if (!toast) return;
-        toast.textContent = msg;
-        toast.classList.remove('opacity-0', 'translate-y-4');
-        toast.classList.add('opacity-100', 'translate-y-0');
-        clearTimeout(showToast._timer);
-        showToast._timer = setTimeout(() => {
-          toast.classList.add('opacity-0', 'translate-y-4');
-          toast.classList.remove('opacity-100', 'translate-y-0');
-        }, 2400);
-      }
-
-      function compressImageFile(file, maxSize, callback) {
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          const result = ev.target.result;
-          if (file.type === 'image/svg+xml') {
-            callback(result);
-            return;
-          }
-          const img = new Image();
-          img.onload = function () {
-            const canvas = document.createElement('canvas');
-            let width = img.width;
-            let height = img.height;
-            if (width > maxSize || height > maxSize) {
-              if (width > height) {
-                height = Math.round((height * maxSize) / width);
-                width = maxSize;
-              } else {
-                width = Math.round((width * maxSize) / height);
-                height = maxSize;
-              }
-            }
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-            callback(canvas.toDataURL('image/webp', 0.85));
-          };
-          img.onerror = function () {
-            callback(result);
-          };
-          img.src = result;
-        };
-        reader.readAsDataURL(file);
-      }
-
-      function renderPortraits() {
-        const heroImg = document.getElementById('hero-portrait-img');
-        const aboutImg = document.getElementById('about-photo-img');
-        const adminHeroPreview = document.getElementById('admin-portrait-preview');
-        const adminAboutPreview = document.getElementById('admin-about-preview');
-
-        const heroSrc = state.profile.profilePhoto || '/images/profile.png';
-        const aboutSrc = state.profile.aboutPhoto || '/images/profile.png';
-
-        [
-          [heroImg, heroSrc],
-          [aboutImg, aboutSrc],
-          [adminHeroPreview, heroSrc],
-          [adminAboutPreview, aboutSrc],
-        ].forEach(([el, src]) => {
-          if (!el) return;
-          el.onerror = function () {
-            this.onerror = null;
-            this.src = FALLBACK_PORTRAIT_SVG;
-          };
-          el.src = src;
-        });
-      }
-
-      function renderMarquee() {
-        const track = document.getElementById('marquee-track');
-        if (!track) return;
-        const items = state.marquee || [];
-        const html = items
-          .map((item) => `<span class="flex items-center gap-8">${escapeHtml(item)}<span class="h-1.5 w-1.5 rounded-full bg-[#CCFF00]"></span></span>`)
-          .join('');
-        track.innerHTML = html + html;
-      }
-
-      function openWorkLightbox(work) {
-        const modal = document.getElementById('work-lightbox');
-        if (!modal) return;
-        const imgEl = document.getElementById('lightbox-img');
-        imgEl.onerror = function () {
-          this.onerror = null;
-          this.src = FALLBACK_WORK_SVG;
-        };
-        imgEl.src = work.image || FALLBACK_WORK_SVG;
-        imgEl.alt = work.title || 'Project Preview';
-        document.getElementById('lightbox-category').textContent = work.category || '';
-        document.getElementById('lightbox-year').textContent = work.year || '';
-        document.getElementById('lightbox-title').textContent = work.title || '';
-        document.getElementById('lightbox-desc').textContent = work.description || '';
-        document.getElementById('lightbox-tools').innerHTML = (work.tools || [])
-          .map((t) => `<span class="rounded-md border border-white/10 bg-[#09090B] px-3 py-1 font-mono text-[11px] font-semibold text-[#F4F4F5]">${escapeHtml(t)}</span>`)
-          .join('');
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
-
-      function closeWorkLightbox() {
-        const modal = document.getElementById('work-lightbox');
-        if (!modal) return;
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-
-      function initLightbox() {
-        const modal = document.getElementById('work-lightbox');
-        const closeBtn = document.getElementById('lightbox-close-btn');
-        const cta = document.getElementById('lightbox-cta');
-        if (closeBtn) closeBtn.addEventListener('click', closeWorkLightbox);
-        if (cta) cta.addEventListener('click', closeWorkLightbox);
-        if (modal) {
-          modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeWorkLightbox();
-          });
-        }
-        window.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
-            closeWorkLightbox();
-          }
-        });
-      }
-
-      function renderWorks() {
-        const filtersEl = document.getElementById('works-filters');
-        const gridEl = document.getElementById('works-grid');
-        if (!filtersEl || !gridEl) return;
-
-        filtersEl.innerHTML = state.categories
-          .map((cat) => {
-            const active = cat === activeCategory;
-            return `<button type="button" data-cat="${escapeHtml(cat)}" class="rounded-full border px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition ${
-              active
-                ? 'border-[#CCFF00] bg-[#CCFF00] text-[#09090B]'
-                : 'border-white/10 bg-[#111114] text-[#A1A1AA] hover:border-[#CCFF00]/50 hover:text-white'
-            }">${escapeHtml(cat)}</button>`;
-          })
-          .join('');
-
-        filtersEl.querySelectorAll('button[data-cat]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            activeCategory = btn.getAttribute('data-cat');
-            renderWorks();
-          });
-        });
-
-        const filtered = activeCategory === 'All'
-          ? state.works
-          : state.works.filter((w) => w.category === activeCategory);
-
-        gridEl.innerHTML = filtered
-          .map(
-            (work, idx) => `
-              <article data-work-idx="${idx}" role="button" tabindex="0" class="group cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-[#111114] transition duration-300 hover:border-[#CCFF00]/45">
-                <div class="relative aspect-[4/5] w-full overflow-hidden bg-[#09090B]">
+              <Reveal delay={0.08}>
+                <div className="relative mx-auto flex h-[330px] w-full max-w-[400px] items-end justify-center sm:h-[400px] md:h-[460px] lg:h-[520px]">
                   <img
-                    src="${escapeHtml(work.image)}"
-                    alt="${escapeHtml(work.title)}"
-                    class="work-img h-full w-full object-cover transition duration-500 ease-out group-hover:scale-105"
+                    src={bwPortrait}
+                    alt="Black and white portrait of Irfan"
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
+                    className="h-full max-w-full object-contain object-bottom drop-shadow-2xl"
                   />
                 </div>
-                <div class="p-5">
-                  <div class="flex items-center justify-between gap-2">
-                    <span class="rounded-full border border-[#CCFF00]/30 bg-[#CCFF00]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#CCFF00]">
-                      ${escapeHtml(work.category)}
-                    </span>
-                    <span class="shrink-0 font-mono text-[11px] text-[#A1A1AA]">${escapeHtml(work.year)}</span>
-                  </div>
-                  <h3 class="mt-3 font-display text-lg font-bold text-white transition group-hover:text-[#CCFF00]">${escapeHtml(work.title)}</h3>
-                  <div class="mt-3 flex flex-wrap gap-1.5">
-                    ${(work.tools || [])
-                      .map((t) => `<span class="rounded-md border border-white/10 bg-[#09090B] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#F4F4F5]">${escapeHtml(t)}</span>`)
-                      .join('')}
-                  </div>
-                </div>
-              </article>
-            `
-          )
-          .join('');
+              </Reveal>
+            </div>
 
-        gridEl.querySelectorAll('img.work-img').forEach((img) => {
-          img.onerror = function () {
-            this.onerror = null;
-            this.src = FALLBACK_WORK_SVG;
-          };
-        });
+          </div>
+        </section>
 
-        gridEl.querySelectorAll('article[data-work-idx]').forEach((card) => {
-          const work = filtered[Number(card.getAttribute('data-work-idx'))];
-          if (!work) return;
-          card.addEventListener('click', () => openWorkLightbox(work));
-          card.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              openWorkLightbox(work);
-            }
-          });
-        });
-      }
-
-      function renderSkills() {
-        const grid = document.getElementById('skills-grid');
-        if (!grid) return;
-        const customIcons = loadToolIcons();
-
-        grid.innerHTML = DEFAULT_TOOLS.map((tool) => {
-          const iconSrc = customIcons[tool.id] || tool.defaultIcon;
-          return `
-            <div class="skill-card group cursor-pointer rounded-2xl border border-white/[0.08] bg-[#121215] p-6" data-skill-id="${escapeHtml(tool.id)}" role="button" tabindex="0">
-              <div class="flex flex-col items-center justify-center gap-3 text-center">
-                <div class="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-lg bg-transparent">
-                  <img
-                    src="${escapeHtml(iconSrc)}"
-                    alt="${escapeHtml(tool.name)}"
-                    class="h-9 w-9 rounded-lg bg-transparent object-contain"
-                    data-fallback-badge="${escapeHtml(tool.badge)}"
-                  />
-                  <span class="hidden h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-[#09090B] font-display text-xs font-bold text-[#CCFF00]">
-                    ${escapeHtml(tool.badge)}
+        <div className="service-marquee w-full overflow-hidden border-y border-border py-2.5" role="region" aria-label="Creative services">
+          <div className="service-marquee__track">
+            {[0, 1].map((copy) => (
+              <div key={copy} className="service-marquee__group" aria-hidden={copy === 1}>
+                {marqueeItems.map((item) => (
+                  <span key={item} className="service-marquee__item text-xs font-semibold tracking-[0.18em] text-foreground/90 md:text-sm">
+                    <span>{item}</span>
+                    <span className="service-marquee__separator" aria-hidden="true">•</span>
                   </span>
-                </div>
-                <span class="text-sm font-semibold text-[#F4F4F5]">${escapeHtml(tool.name)}</span>
+                ))}
               </div>
-              <div class="skill-reveal w-full">
-                <div class="mb-1.5 flex items-center justify-between font-mono text-[11px] font-semibold text-[#CCFF00]">
-                  <span>PROFICIENCY</span>
-                  <span class="whitespace-nowrap">${tool.percent}%</span>
+            ))}
+          </div>
+        </div>
+
+        {/* SELECTED WORKS */}
+        <section id="works" className="scroll-mt-24 py-16 md:py-24">
+          <FeaturedCarousel items={featured} />
+
+          <div className="mx-auto mt-12 max-w-6xl px-5">
+            <Reveal delay={0.1}>
+              <div className="flex justify-center">
+                <button
+                  type="button"
+                  onClick={() =>
+                    window.open(
+                      "https://www.instagram.com/__craftinn/",
+                      "_blank",
+                      "noopener,noreferrer",
+                    )
+                  }
+                  className="inline-flex items-center gap-2 rounded-md bg-primary px-8 py-3.5 text-sm font-bold uppercase tracking-wide text-primary-foreground transition-opacity hover:opacity-90"
+                >
+                  <Instagram size={18} /> More Works
+                </button>
+              </div>
+            </Reveal>
+          </div>
+        </section>
+
+
+
+
+        {/* SERVICES */}
+        <section id="services" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-16 md:py-24">
+          <Reveal>
+            <span className="accent-line" />
+            <h2 className="mt-5 text-2xl font-extrabold uppercase sm:text-4xl">Core Services</h2>
+          </Reveal>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {services.map(({ icon: Icon, title, copy }, index) => (
+              <Reveal key={title} delay={index * 0.12}>
+                <div className="h-full rounded-xl border border-border bg-card p-7 transition-colors duration-200 hover:border-primary/40">
+                  <span className="inline-flex rounded-lg bg-primary/15 p-3 text-primary">
+                    <Icon size={26} strokeWidth={1.75} />
+                  </span>
+                  <h3 className="mt-5 text-lg font-bold">{title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{copy}</p>
                 </div>
-                <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#1C1C20]">
-                  <div class="skill-bar-fill h-full rounded-full bg-[#CCFF00]" style="--target-w: ${tool.percent}%;"></div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        {/* ABOUT */}
+        <section id="about" className="scroll-mt-24 border-y border-border bg-background px-5 py-16 md:py-24">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-14">
+            <Reveal>
+              <div className="group relative mx-auto w-full max-w-md overflow-hidden rounded-xl border border-border bg-card md:max-w-none">
+                <StorageImage
+                  path={readAboutPortraitPath(profile?.content) ?? aboutPortrait.url}
+                  original
+                  alt="Portrait of Irfan"
+                  className="aspect-[4/5] w-full bg-background object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                />
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.08}>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">{aboutContent.aboutEyebrow}</p>
+              <h2 className="mt-4 text-3xl font-extrabold leading-tight text-foreground sm:text-4xl">
+                ABOUT ME
+              </h2>
+              <p className="mt-4 max-w-xl text-xl font-bold leading-snug text-foreground sm:text-2xl">
+                {aboutContent.aboutHeadline}
+              </p>
+              <p className="mt-5 leading-8 text-muted-foreground">
+                {profile?.bio || DEFAULT_ABOUT_BIO}
+              </p>
+
+              <div className="my-7 border-t border-border" />
+
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">Creative Toolkit</h3>
+                <div className="mt-4 flex flex-wrap gap-3" aria-label="Creative toolkit">
+                  {aboutContent.toolkit.map((tool) => (
+                    <button key={tool} type="button" className="toolkit-chip gap-2.5">
+                      <ToolkitIcon name={tool} />
+                      {tool}
+                    </button>
+                  ))}
                 </div>
               </div>
+
+              <div className="my-7 border-t border-border" />
+
+              <dl className="grid grid-cols-2 gap-x-6 gap-y-4 text-sm">
+                <div>
+                  <dt className="font-medium text-muted-foreground">Name</dt>
+                  <dd className="mt-1 font-bold text-foreground">{profile?.about_name ?? "Irfan"}</dd>
+                </div>
+                <div>
+                  <dt className="font-medium text-muted-foreground">From</dt>
+                  <dd className="mt-1 font-bold text-foreground">{profile?.about_location ?? "Kerala, India"}</dd>
+                </div>
+                <div className="col-span-2">
+                  <dt className="font-medium text-muted-foreground">Email</dt>
+                  <dd className="mt-1 font-bold text-foreground">{email}</dd>
+                </div>
+              </dl>
+
+              <a
+                href="#contact"
+                className="mt-9 inline-flex h-12 items-center gap-2 rounded-lg bg-primary px-7 text-sm font-bold uppercase tracking-wide text-primary-foreground shadow-[0_10px_30px_-12px_color-mix(in_oklab,var(--primary)_60%,transparent)] transition-opacity hover:opacity-90"
+              >
+                Get in Touch <ArrowUpRight size={18} />
+              </a>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* CONTACT */}
+        <section id="contact" className="mx-auto max-w-6xl scroll-mt-24 px-5 pb-16 md:pb-24">
+          <Reveal>
+          <div className="rounded-xl border border-border bg-card p-7 transition-colors duration-200 hover:border-primary/40 sm:p-12">
+            <h2 className="max-w-lg text-2xl font-extrabold uppercase sm:text-4xl">
+              Let&apos;s Build Something Bold Together
+            </h2>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <a
+                href={whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-6 text-sm font-bold uppercase leading-none tracking-wide text-primary-foreground transition-opacity hover:opacity-90"
+              >
+                <MessageCircle size={18} className="shrink-0" />
+                <span>Chat on WhatsApp</span>
+              </a>
+              <a
+                href={`mailto:${email}`}
+                className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-6 text-sm font-bold uppercase leading-none tracking-wide text-primary-foreground transition-opacity hover:opacity-90"
+              >
+                <Mail size={18} className="shrink-0" />
+                <span>Send Email</span>
+              </a>
+              <a
+                href="https://www.instagram.com/__craftinn/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-primary px-6 text-sm font-bold uppercase leading-none tracking-wide text-primary-foreground transition-opacity hover:opacity-90"
+              >
+                <Instagram size={18} className="shrink-0" />
+                <span>Follow on Instagram</span>
+              </a>
+
             </div>
-          `;
-        }).join('');
-
-        grid.querySelectorAll('img[data-fallback-badge]').forEach((img) => {
-          img.onerror = function () {
-            this.classList.add('hidden');
-            const badge = this.nextElementSibling;
-            if (badge) {
-              badge.classList.remove('hidden');
-              badge.classList.add('flex');
-            }
-          };
-        });
-
-        grid.querySelectorAll('.skill-card').forEach((card) => {
-          const toggle = () => {
-            const wasActive = card.classList.contains('is-active');
-            grid.querySelectorAll('.skill-card.is-active').forEach((el) => el.classList.remove('is-active'));
-            if (!wasActive) card.classList.add('is-active');
-          };
-          card.addEventListener('click', toggle);
-          card.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              toggle();
-            }
-          });
-        });
-      }
-
-      function renderServices() {
-        const grid = document.getElementById('services-grid');
-        if (!grid) return;
-        grid.innerHTML = state.services
-          .map(
-            (s, i) => `
-              <div class="rounded-2xl border border-white/[0.08] bg-[#121215] p-6 transition hover:border-[#CCFF00]/40">
-                <span class="font-mono text-xs font-semibold text-[#CCFF00]">0${i + 1}</span>
-                <h3 class="mt-3 font-display text-lg font-bold text-white">${escapeHtml(s.title)}</h3>
-                <p class="mt-2 text-sm leading-relaxed text-[#A1A1AA]">${escapeHtml(s.desc)}</p>
+            <form onSubmit={onSubmit} className="mt-9 grid gap-5 md:max-w-2xl">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <label className="grid gap-2 text-sm text-muted-foreground">
+                  Name
+                  <input
+                    required
+                    maxLength={100}
+                    name="name"
+                    className="rounded-md border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary"
+                    placeholder="Your name"
+                  />
+                </label>
+                <label className="grid gap-2 text-sm text-muted-foreground">
+                  Email
+                  <input
+                    required
+                    type="email"
+                    maxLength={255}
+                    name="email"
+                    className="rounded-md border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary"
+                    placeholder="you@email.com"
+                  />
+                </label>
               </div>
-            `
-          )
-          .join('');
-      }
-
-      function renderAdminIcons() {
-        const list = document.getElementById('admin-icons-list');
-        if (!list) return;
-        const customIcons = loadToolIcons();
-
-        list.innerHTML = DEFAULT_TOOLS.map((tool) => {
-          const src = customIcons[tool.id] || tool.defaultIcon;
-          return `
-            <div class="flex items-center gap-3 rounded-xl border border-white/[0.08] bg-[#09090B] p-3">
-              <div class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-[#121215]">
-                <img src="${escapeHtml(src)}" alt="${escapeHtml(tool.name)}" class="h-8 w-8 object-contain" data-admin-badge="${escapeHtml(tool.badge)}" />
-                <span class="hidden font-display text-[11px] font-bold text-[#CCFF00]">${escapeHtml(tool.badge)}</span>
+              <label className="grid gap-2 text-sm text-muted-foreground">
+                Message
+                <textarea
+                  required
+                  maxLength={2000}
+                  name="message"
+                  rows={5}
+                  className="resize-none rounded-md border border-input bg-background px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary"
+                  placeholder="Tell me about the project"
+                />
+              </label>
+              <div className="flex flex-wrap items-center gap-4">
+                <button
+                  type="submit"
+                  disabled={sendMessage.isPending}
+                  className="rounded-md bg-primary px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-60"
+                >
+                  {sendMessage.isPending ? "Sending…" : "Send Message"}
+                </button>
+                {sent && <p className="text-sm text-primary">Thanks — I&apos;ll be in touch soon.</p>}
+                {error && <p className="text-sm text-destructive">{error}</p>}
               </div>
-              <div class="min-w-0 flex-1">
-                <p class="truncate text-xs font-semibold text-white">${escapeHtml(tool.name)}</p>
-                <div class="mt-1 flex items-center gap-2">
-                  <label class="cursor-pointer rounded bg-[#CCFF00] px-2 py-0.5 text-[10px] font-bold text-[#09090B]">
-                    Upload
-                    <input type="file" accept="image/*" data-tool-upload="${escapeHtml(tool.id)}" class="hidden" />
-                  </label>
-                  <button type="button" data-tool-reset="${escapeHtml(tool.id)}" class="text-[10px] text-[#A1A1AA] hover:text-white">Reset</button>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
+            </form>
+          </div>
+          </Reveal>
+        </section>
+      </main>
 
-        list.querySelectorAll('img[data-admin-badge]').forEach((img) => {
-          img.onerror = function () {
-            this.classList.add('hidden');
-            const badge = this.nextElementSibling;
-            if (badge) badge.classList.remove('hidden');
-          };
-        });
-
-        list.querySelectorAll('input[data-tool-upload]').forEach((input) => {
-          input.addEventListener('change', (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            const id = input.getAttribute('data-tool-upload');
-            compressImageFile(file, 160, (dataUrl) => {
-              const icons = loadToolIcons();
-              icons[id] = dataUrl;
-              saveToolIcons(icons);
-              renderAdminIcons();
-              showToast(`${id.toUpperCase()} icon updated`);
-            });
-          });
-        });
-
-        list.querySelectorAll('button[data-tool-reset]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-tool-reset');
-            const icons = loadToolIcons();
-            delete icons[id];
-            saveToolIcons(icons);
-            renderAdminIcons();
-            showToast(`${id.toUpperCase()} icon reset`);
-          });
-        });
-      }
-
-      function initAdmin() {
-        const modal = document.getElementById('admin-modal');
-        const lockScreen = document.getElementById('admin-lock-screen');
-        const panelContent = document.getElementById('admin-panel-content');
-        const lockCloseBtn = document.getElementById('admin-lock-close-btn');
-        const passcodeForm = document.getElementById('admin-passcode-form');
-        const passcodeInput = document.getElementById('admin-passcode-input');
-        const passcodeError = document.getElementById('admin-passcode-error');
-        const logoutBtn = document.getElementById('admin-logout-btn');
-
-        const closeBtn = document.getElementById('admin-close-btn');
-        const copyBtn = document.getElementById('admin-copy-json-btn');
-        const copyStandaloneBtn = document.getElementById('admin-copy-standalone-btn');
-        const exportBtn = document.getElementById('admin-export-btn');
-        const resetBtn = document.getElementById('admin-reset-btn');
-        const clearIconsBtn = document.getElementById('admin-clear-icons-btn');
-        const portraitInput = document.getElementById('admin-portrait-input');
-        const portraitReset = document.getElementById('admin-portrait-reset');
-        const aboutInput = document.getElementById('admin-about-input');
-        const aboutReset = document.getElementById('admin-about-reset');
-
-        const isUnlocked = () => sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
-
-        const syncAdminView = () => {
-          if (!lockScreen || !panelContent) return;
-          if (isUnlocked()) {
-            lockScreen.classList.add('hidden');
-            panelContent.classList.remove('hidden');
-            panelContent.classList.add('flex');
-            renderPortraits();
-            renderAdminIcons();
-          } else {
-            panelContent.classList.add('hidden');
-            panelContent.classList.remove('flex');
-            lockScreen.classList.remove('hidden');
-            if (passcodeInput) {
-              passcodeInput.value = '';
-              setTimeout(() => passcodeInput.focus(), 50);
-            }
-            if (passcodeError) passcodeError.classList.add('hidden');
-          }
-        };
-
-        const openAdmin = () => {
-          if (!modal) return;
-          syncAdminView();
-          modal.classList.remove('hidden');
-          modal.classList.add('flex');
-        };
-
-        const closeAdmin = () => {
-          if (!modal) return;
-          modal.classList.add('hidden');
-          modal.classList.remove('flex');
-        };
-
-        if (passcodeForm) {
-          passcodeForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const value = passcodeInput ? passcodeInput.value : '';
-            if (value === ADMIN_PASSCODE) {
-              sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
-              if (passcodeError) passcodeError.classList.add('hidden');
-              syncAdminView();
-              showToast('Admin Panel unlocked');
-            } else {
-              if (passcodeError) passcodeError.classList.remove('hidden');
-              if (passcodeInput) passcodeInput.select();
-            }
-          });
-        }
-
-        if (logoutBtn) {
-          logoutBtn.addEventListener('click', () => {
-            sessionStorage.removeItem(ADMIN_SESSION_KEY);
-            syncAdminView();
-            showToast('Admin Panel locked');
-          });
-        }
-
-        if (lockCloseBtn) lockCloseBtn.addEventListener('click', closeAdmin);
-
-        window.addEventListener('keydown', (e) => {
-          if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
-            e.preventDefault();
-            if (modal.classList.contains('hidden')) openAdmin();
-            else closeAdmin();
-          }
-          if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-            closeAdmin();
-          }
-        });
-
-        if (new URLSearchParams(window.location.search).get('admin') === 'true') {
-          openAdmin();
-        }
-
-        if (closeBtn) closeBtn.addEventListener('click', closeAdmin);
-        if (modal) {
-          modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeAdmin();
-          });
-        }
-
-        if (portraitInput) {
-          portraitInput.addEventListener('change', (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            compressImageFile(file, 900, (dataUrl) => {
-              state.profile.profilePhoto = dataUrl;
-              saveState();
-              renderPortraits();
-              showToast('Hero portrait updated');
-            });
-          });
-        }
-
-        if (portraitReset) {
-          portraitReset.addEventListener('click', () => {
-            state.profile.profilePhoto = '/images/profile.png';
-            saveState();
-            renderPortraits();
-            showToast('Hero portrait reset');
-          });
-        }
-
-        if (aboutInput) {
-          aboutInput.addEventListener('change', (e) => {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            compressImageFile(file, 900, (dataUrl) => {
-              state.profile.aboutPhoto = dataUrl;
-              saveState();
-              renderPortraits();
-              showToast('About photo updated');
-            });
-          });
-        }
-
-        if (aboutReset) {
-          aboutReset.addEventListener('click', () => {
-            state.profile.aboutPhoto = '/images/profile.png';
-            saveState();
-            renderPortraits();
-            showToast('About photo reset');
-          });
-        }
-
-        if (clearIconsBtn) {
-          clearIconsBtn.addEventListener('click', () => {
-            saveToolIcons({});
-            renderAdminIcons();
-            showToast('All custom icons cleared');
-          });
-        }
-
-        if (copyBtn) {
-          copyBtn.addEventListener('click', () => {
-            const payload = JSON.stringify(Object.assign({}, state, { toolIcons: loadToolIcons() }), null, 2);
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(payload).then(
-                () => showToast('Config JSON copied'),
-                () => showToast('Copy failed')
-              );
-            } else {
-              showToast('Clipboard unavailable');
-            }
-          });
-        }
-
-        if (copyStandaloneBtn) {
-          copyStandaloneBtn.addEventListener('click', () => {
-            const icons = loadToolIcons();
-            const embeddedState = JSON.stringify(state);
-            const embeddedIcons = JSON.stringify(icons);
-            let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-            const injectScript = `<script>try{localStorage.setItem(${JSON.stringify(STORAGE_KEY)},${JSON.stringify(embeddedState)});localStorage.setItem(${JSON.stringify(TOOL_ICONS_KEY)},${JSON.stringify(embeddedIcons)});}catch(e){}<\/script>`;
-            html = html.replace('</body>', injectScript + '\n</body>');
-
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(html).then(
-                () => showToast('Standalone HTML copied'),
-                () => showToast('Copy failed')
-              );
-            } else {
-              showToast('Clipboard unavailable');
-            }
-          });
-        }
-
-        if (exportBtn) {
-          exportBtn.addEventListener('click', () => {
-            const payload = JSON.stringify(Object.assign({}, state, { toolIcons: loadToolIcons() }), null, 2);
-            const blob = new Blob([payload], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'irfan-portfolio-config.json';
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('Config exported');
-          });
-        }
-
-        if (resetBtn) {
-          resetBtn.addEventListener('click', () => {
-            localStorage.removeItem(STORAGE_KEY);
-            localStorage.removeItem(TOOL_ICONS_KEY);
-            state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-            renderAll();
-            renderAdminIcons();
-            showToast('Defaults restored');
-          });
-        }
-      }
-
-      function initCursorAndMenu() {
-        const ring = document.getElementById('cursor-ring');
-        if (ring && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-          window.addEventListener('mousemove', (e) => {
-            ring.style.opacity = '1';
-            ring.style.left = e.clientX + 'px';
-            ring.style.top = e.clientY + 'px';
-          });
-          document.addEventListener('mouseleave', () => {
-            ring.style.opacity = '0';
-          });
-        }
-
-        const menuBtn = document.getElementById('mobile-menu-btn');
-        const menu = document.getElementById('mobile-menu');
-        if (menuBtn && menu) {
-          menuBtn.addEventListener('click', () => menu.classList.toggle('hidden'));
-          menu.querySelectorAll('a').forEach((link) => {
-            link.addEventListener('click', () => menu.classList.add('hidden'));
-          });
-        }
-      }
-
-      function renderAll() {
-        renderPortraits();
-        renderMarquee();
-        renderWorks();
-        renderSkills();
-        renderServices();
-      }
-
-      window.addEventListener('irfan-icons-updated', renderSkills);
-
-      renderAll();
-      initLightbox();
-      initAdmin();
-      initCursorAndMenu();
-    })();
-  </script>
-</body>
-</html>
+      <SiteFooter
+        instagram={instagram}
+        whatsapp={whatsapp}
+        whatsappNumber={profile?.whatsapp_number ?? "918086921358"}
+        email={email}
+      />
+    </div>
+  );
+}
