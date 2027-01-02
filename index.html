@@ -294,7 +294,7 @@
           <div id="works-filters" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <div id="works-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-2"></div>
+        <div id="works-grid" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
       </div>
     </section>
 
@@ -436,6 +436,33 @@
   <!-- Toast Notification -->
   <div id="toast" class="pointer-events-none fixed bottom-6 right-6 z-[60] translate-y-4 rounded-full border border-[#CCFF00]/40 bg-[#121215] px-4 py-2 text-xs font-semibold text-[#CCFF00] opacity-0 shadow-lg transition-all duration-300"></div>
 
+  <!-- Work Detail Lightbox Modal -->
+  <div id="work-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="relative flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#111114] shadow-2xl md:flex-row">
+      <button id="lightbox-close-btn" type="button" class="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#09090B]/80 text-white backdrop-blur-sm transition hover:border-[#CCFF00] hover:text-[#CCFF00]" aria-label="Close Lightbox">✕</button>
+      <div class="relative aspect-[4/5] w-full shrink-0 bg-[#09090B] md:aspect-auto md:w-1/2">
+        <img id="lightbox-img" src="" alt="" class="h-full w-full object-cover" />
+      </div>
+      <div class="flex flex-1 flex-col justify-between overflow-y-auto p-6 sm:p-8">
+        <div>
+          <div class="flex flex-wrap items-center gap-3">
+            <span id="lightbox-category" class="rounded-full border border-[#CCFF00]/40 bg-[#CCFF00]/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#CCFF00]"></span>
+            <span id="lightbox-year" class="font-mono text-xs text-[#A1A1AA]"></span>
+          </div>
+          <h3 id="lightbox-title" class="mt-4 font-display text-2xl font-bold tracking-[-0.02em] text-white sm:text-3xl"></h3>
+          <p id="lightbox-desc" class="mt-3 text-sm leading-relaxed text-[#A1A1AA] sm:text-base"></p>
+          <div class="mt-6">
+            <p class="mb-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#71717A]">Tools Used</p>
+            <div id="lightbox-tools" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+        <div class="mt-8 border-t border-white/10 pt-5">
+          <a href="#contact" id="lightbox-cta" class="inline-flex items-center justify-center rounded-full bg-[#CCFF00] px-6 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[#09090B] transition hover:bg-[#d8ff33]">Start Similar Project</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       'use strict';
@@ -563,61 +590,50 @@
         }, 2400);
       }
 
-      function compressImageFile(file, maxSize, callback) {
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          const result = e.target.result;
-          if (file.type === 'image/svg+xml') {
-            callback(result);
-            return;
-          }
-          const img = new Image();
-          img.onload = function () {
-            const canvas = document.createElement('canvas');
-            let w = img.width;
-            let h = img.height;
-            if (w > maxSize || h > maxSize) {
-              const ratio = Math.min(maxSize / w, maxSize / h);
-              w = Math.round(w * ratio);
-              h = Math.round(h * ratio);
-            }
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            callback(canvas.toDataURL('image/webp', 0.85));
-          };
-          img.onerror = function () {
-            callback(result);
-          };
-          img.src = result;
+      function openWorkLightbox(work) {
+        const modal = document.getElementById('work-lightbox');
+        if (!modal) return;
+        const imgEl = document.getElementById('lightbox-img');
+        imgEl.onerror = function () {
+          this.onerror = null;
+          this.src = FALLBACK_WORK_SVG;
         };
-        reader.readAsDataURL(file);
-      }
-
-      function renderPortraits() {
-        const src = state.profile.profilePhoto || '/images/profile.png';
-        const heroImg = document.getElementById('hero-portrait-img');
-        const aboutImg = document.getElementById('about-photo-img');
-        const adminPreview = document.getElementById('admin-portrait-preview');
-
-        [heroImg, aboutImg, adminPreview].forEach((img) => {
-          if (!img) return;
-          img.onerror = function () {
-            this.onerror = null;
-            this.src = FALLBACK_PORTRAIT_SVG;
-          };
-          img.src = src;
-        });
-      }
-
-      function renderMarquee() {
-        const track = document.getElementById('marquee-track');
-        if (!track) return;
-        const items = state.marquee.concat(state.marquee);
-        track.innerHTML = items
-          .map((text) => `<span class="flex items-center gap-8 whitespace-nowrap">${escapeHtml(text)}<span class="text-[#CCFF00]">•</span></span>`)
+        imgEl.src = work.image || FALLBACK_WORK_SVG;
+        imgEl.alt = work.title || 'Project Preview';
+        document.getElementById('lightbox-category').textContent = work.category || '';
+        document.getElementById('lightbox-year').textContent = work.year || '';
+        document.getElementById('lightbox-title').textContent = work.title || '';
+        document.getElementById('lightbox-desc').textContent = work.description || '';
+        document.getElementById('lightbox-tools').innerHTML = (work.tools || [])
+          .map((t) => `<span class="rounded-md border border-white/10 bg-[#09090B] px-3 py-1 font-mono text-[11px] font-semibold text-[#F4F4F5]">${escapeHtml(t)}</span>`)
           .join('');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeWorkLightbox() {
+        const modal = document.getElementById('work-lightbox');
+        if (!modal) return;
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function initLightbox() {
+        const modal = document.getElementById('work-lightbox');
+        const closeBtn = document.getElementById('lightbox-close-btn');
+        const cta = document.getElementById('lightbox-cta');
+        if (closeBtn) closeBtn.addEventListener('click', closeWorkLightbox);
+        if (cta) cta.addEventListener('click', closeWorkLightbox);
+        if (modal) {
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeWorkLightbox();
+          });
+        }
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+            closeWorkLightbox();
+          }
+        });
       }
 
       function renderWorks() {
@@ -631,7 +647,7 @@
             return `<button type="button" data-cat="${escapeHtml(cat)}" class="rounded-full border px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition ${
               active
                 ? 'border-[#CCFF00] bg-[#CCFF00] text-[#09090B]'
-                : 'border-white/15 bg-[#121215] text-[#A1A1AA] hover:border-[#CCFF00]/50 hover:text-white'
+                : 'border-white/10 bg-[#111114] text-[#A1A1AA] hover:border-[#CCFF00]/50 hover:text-white'
             }">${escapeHtml(cat)}</button>`;
           })
           .join('');
@@ -649,27 +665,26 @@
 
         gridEl.innerHTML = filtered
           .map(
-            (work) => `
-              <article class="group overflow-hidden rounded-2xl border border-white/[0.08] bg-[#121215] transition hover:border-[#CCFF00]/40">
-                <div class="relative aspect-[16/10] w-full overflow-hidden bg-[#09090B]">
+            (work, idx) => `
+              <article data-work-idx="${idx}" role="button" tabindex="0" class="group cursor-pointer overflow-hidden rounded-2xl border border-white/10 bg-[#111114] transition duration-300 hover:border-[#CCFF00]/45">
+                <div class="relative aspect-[4/5] w-full overflow-hidden bg-[#09090B]">
                   <img
                     src="${escapeHtml(work.image)}"
                     alt="${escapeHtml(work.title)}"
-                    class="work-img h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    class="work-img h-full w-full object-cover transition duration-500 ease-out group-hover:scale-105"
                   />
-                  <span class="absolute left-4 top-4 rounded-full border border-white/15 bg-[#09090B]/80 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#CCFF00] backdrop-blur-sm">
-                    ${escapeHtml(work.category)}
-                  </span>
                 </div>
-                <div class="p-6">
-                  <div class="flex items-start justify-between gap-4">
-                    <h3 class="font-display text-xl font-bold text-white">${escapeHtml(work.title)}</h3>
-                    <span class="shrink-0 font-mono text-xs text-[#A1A1AA]">${escapeHtml(work.year)}</span>
+                <div class="p-5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="rounded-full border border-[#CCFF00]/30 bg-[#CCFF00]/10 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#CCFF00]">
+                      ${escapeHtml(work.category)}
+                    </span>
+                    <span class="shrink-0 font-mono text-[11px] text-[#A1A1AA]">${escapeHtml(work.year)}</span>
                   </div>
-                  <p class="mt-2 text-sm leading-relaxed text-[#A1A1AA]">${escapeHtml(work.description)}</p>
-                  <div class="mt-4 flex flex-wrap gap-2">
+                  <h3 class="mt-3 font-display text-lg font-bold text-white transition group-hover:text-[#CCFF00]">${escapeHtml(work.title)}</h3>
+                  <div class="mt-3 flex flex-wrap gap-1.5">
                     ${(work.tools || [])
-                      .map((t) => `<span class="rounded-md border border-white/10 bg-[#09090B] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#F4F4F5]">${escapeHtml(t)}</span>`)
+                      .map((t) => `<span class="rounded-md border border-white/10 bg-[#09090B] px-2 py-0.5 font-mono text-[10px] font-semibold text-[#F4F4F5]">${escapeHtml(t)}</span>`)
                       .join('')}
                   </div>
                 </div>
@@ -683,6 +698,18 @@
             this.onerror = null;
             this.src = FALLBACK_WORK_SVG;
           };
+        });
+
+        gridEl.querySelectorAll('article[data-work-idx]').forEach((card) => {
+          const work = filtered[Number(card.getAttribute('data-work-idx'))];
+          if (!work) return;
+          card.addEventListener('click', () => openWorkLightbox(work));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openWorkLightbox(work);
+            }
+          });
         });
       }
 
@@ -978,6 +1005,7 @@
       window.addEventListener('irfan-icons-updated', renderSkills);
 
       renderAll();
+      initLightbox();
       initAdmin();
       initCursorAndMenu();
     })();
