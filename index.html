@@ -394,7 +394,33 @@
 
   <!-- 7. Hidden Admin Panel (Ctrl+Shift+A or ?admin=true) -->
   <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-    <div class="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#09090B] shadow-2xl">
+    <!-- Passcode Lock Screen -->
+    <div id="admin-lock-screen" class="w-full max-w-sm rounded-2xl border border-white/15 bg-[#09090B] p-6 shadow-2xl">
+      <div class="mb-5 flex items-center justify-between">
+        <div>
+          <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#CCFF00]">Restricted Access</p>
+          <h3 class="mt-1 font-display text-lg font-bold text-white">Admin Panel Lock</h3>
+        </div>
+        <button id="admin-lock-close-btn" type="button" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-[#A1A1AA] hover:border-[#CCFF00] hover:text-white" aria-label="Close Admin">✕</button>
+      </div>
+      <form id="admin-passcode-form" class="space-y-4">
+        <div>
+          <label for="admin-passcode-input" class="mb-1.5 block font-mono text-[11px] uppercase tracking-wider text-[#A1A1AA]">Enter Passcode</label>
+          <input
+            id="admin-passcode-input"
+            type="password"
+            autocomplete="current-password"
+            placeholder="••••••••"
+            class="w-full rounded-xl border border-white/15 bg-[#121215] px-4 py-2.5 text-sm text-white placeholder-[#52525B] outline-none transition focus:border-[#CCFF00]"
+          />
+          <p id="admin-passcode-error" class="mt-2 hidden text-xs font-medium text-red-400">Incorrect passcode. Please try again.</p>
+        </div>
+        <button type="submit" class="w-full rounded-full bg-[#CCFF00] px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[#09090B] transition hover:bg-[#d8ff33]">Unlock Admin</button>
+      </form>
+    </div>
+
+    <!-- Unlocked Admin Panel Content -->
+    <div id="admin-panel-content" class="hidden max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#09090B] shadow-2xl">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] bg-[#121215] px-5 py-4">
         <div>
           <h3 class="font-display text-base font-bold text-white">IRFAN.DESIGN — Admin Panel</h3>
@@ -404,6 +430,7 @@
           <button id="admin-copy-json-btn" type="button" class="rounded-full border border-[#CCFF00]/40 bg-[#121215] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#CCFF00] transition hover:bg-[#CCFF00] hover:text-[#09090B]">Copy JSON</button>
           <button id="admin-export-btn" type="button" class="rounded-full border border-[#CCFF00]/40 bg-[#CCFF00]/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#CCFF00] transition hover:bg-[#CCFF00] hover:text-[#09090B]">Export Config (JSON)</button>
           <button id="admin-reset-btn" type="button" class="rounded-full border border-white/15 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#A1A1AA] transition hover:border-red-500 hover:text-red-400">Reset Defaults</button>
+          <button id="admin-logout-btn" type="button" class="rounded-full border border-white/15 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#F4F4F5] transition hover:border-[#CCFF00] hover:text-[#CCFF00]">Lock / Logout</button>
           <button id="admin-close-btn" type="button" class="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 text-[#A1A1AA] hover:border-[#CCFF00] hover:text-white" aria-label="Close Admin">✕</button>
         </div>
       </div>
@@ -411,12 +438,24 @@
       <div class="overflow-y-auto p-5 space-y-6">
         <!-- Hero Portrait Upload -->
         <div class="rounded-xl border border-white/[0.08] bg-[#121215] p-4">
-          <h4 class="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#CCFF00]">Hero &amp; About Portrait</h4>
+          <h4 class="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#CCFF00]">Hero Portrait</h4>
           <div class="flex flex-wrap items-center gap-4">
-            <img id="admin-portrait-preview" src="/images/profile.png" alt="Portrait preview" class="h-16 w-16 rounded-xl border border-white/10 object-cover object-top grayscale" />
+            <img id="admin-portrait-preview" src="/images/profile.png" alt="Hero portrait preview" class="h-16 w-16 rounded-xl border border-white/10 object-cover object-top grayscale" />
             <div class="flex flex-col gap-2">
               <input id="admin-portrait-input" type="file" accept="image/*" class="text-xs text-[#A1A1AA] file:mr-3 file:rounded-full file:border-0 file:bg-[#CCFF00] file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-[#09090B]" />
               <button id="admin-portrait-reset" type="button" class="w-fit text-[11px] font-semibold text-[#A1A1AA] underline hover:text-white">Reset to /images/profile.png</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- About Section Photo Upload -->
+        <div class="rounded-xl border border-white/[0.08] bg-[#121215] p-4">
+          <h4 class="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#CCFF00]">About Section Photo</h4>
+          <div class="flex flex-wrap items-center gap-4">
+            <img id="admin-about-preview" src="/images/profile.png" alt="About section photo preview" class="h-16 w-16 rounded-xl border border-white/10 object-cover object-top grayscale" />
+            <div class="flex flex-col gap-2">
+              <input id="admin-about-input" type="file" accept="image/*" class="text-xs text-[#A1A1AA] file:mr-3 file:rounded-full file:border-0 file:bg-[#CCFF00] file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-[#09090B]" />
+              <button id="admin-about-reset" type="button" class="w-fit text-[11px] font-semibold text-[#A1A1AA] underline hover:text-white">Reset to /images/profile.png</button>
             </div>
           </div>
         </div>
@@ -469,6 +508,8 @@
 
       const STORAGE_KEY = 'irfan_design_portfolio_state_v1';
       const TOOL_ICONS_KEY = 'irfan_tool_icons_v1';
+      const ADMIN_SESSION_KEY = 'irfan_admin_unlocked_v1';
+      const ADMIN_PASSCODE = 'irfan2026';
 
       const FALLBACK_PORTRAIT_SVG =
         'data:image/svg+xml;utf8,' +
@@ -588,6 +629,76 @@
           toast.classList.add('opacity-0', 'translate-y-4');
           toast.classList.remove('opacity-100', 'translate-y-0');
         }, 2400);
+      }
+
+      function compressImageFile(file, maxSize, callback) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const result = ev.target.result;
+          if (file.type === 'image/svg+xml') {
+            callback(result);
+            return;
+          }
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+            if (width > maxSize || height > maxSize) {
+              if (width > height) {
+                height = Math.round((height * maxSize) / width);
+                width = maxSize;
+              } else {
+                width = Math.round((width * maxSize) / height);
+                height = maxSize;
+              }
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            callback(canvas.toDataURL('image/webp', 0.85));
+          };
+          img.onerror = function () {
+            callback(result);
+          };
+          img.src = result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function renderPortraits() {
+        const heroImg = document.getElementById('hero-portrait-img');
+        const aboutImg = document.getElementById('about-photo-img');
+        const adminHeroPreview = document.getElementById('admin-portrait-preview');
+        const adminAboutPreview = document.getElementById('admin-about-preview');
+
+        const heroSrc = state.profile.profilePhoto || '/images/profile.png';
+        const aboutSrc = state.profile.aboutPhoto || '/images/profile.png';
+
+        [
+          [heroImg, heroSrc],
+          [aboutImg, aboutSrc],
+          [adminHeroPreview, heroSrc],
+          [adminAboutPreview, aboutSrc],
+        ].forEach(([el, src]) => {
+          if (!el) return;
+          el.onerror = function () {
+            this.onerror = null;
+            this.src = FALLBACK_PORTRAIT_SVG;
+          };
+          el.src = src;
+        });
+      }
+
+      function renderMarquee() {
+        const track = document.getElementById('marquee-track');
+        if (!track) return;
+        const items = state.marquee || [];
+        const html = items
+          .map((item) => `<span class="flex items-center gap-8">${escapeHtml(item)}<span class="h-1.5 w-1.5 rounded-full bg-[#CCFF00]"></span></span>`)
+          .join('');
+        track.innerHTML = html + html;
       }
 
       function openWorkLightbox(work) {
@@ -856,6 +967,14 @@
 
       function initAdmin() {
         const modal = document.getElementById('admin-modal');
+        const lockScreen = document.getElementById('admin-lock-screen');
+        const panelContent = document.getElementById('admin-panel-content');
+        const lockCloseBtn = document.getElementById('admin-lock-close-btn');
+        const passcodeForm = document.getElementById('admin-passcode-form');
+        const passcodeInput = document.getElementById('admin-passcode-input');
+        const passcodeError = document.getElementById('admin-passcode-error');
+        const logoutBtn = document.getElementById('admin-logout-btn');
+
         const closeBtn = document.getElementById('admin-close-btn');
         const copyBtn = document.getElementById('admin-copy-json-btn');
         const exportBtn = document.getElementById('admin-export-btn');
@@ -863,10 +982,34 @@
         const clearIconsBtn = document.getElementById('admin-clear-icons-btn');
         const portraitInput = document.getElementById('admin-portrait-input');
         const portraitReset = document.getElementById('admin-portrait-reset');
+        const aboutInput = document.getElementById('admin-about-input');
+        const aboutReset = document.getElementById('admin-about-reset');
+
+        const isUnlocked = () => sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true';
+
+        const syncAdminView = () => {
+          if (!lockScreen || !panelContent) return;
+          if (isUnlocked()) {
+            lockScreen.classList.add('hidden');
+            panelContent.classList.remove('hidden');
+            panelContent.classList.add('flex');
+            renderPortraits();
+            renderAdminIcons();
+          } else {
+            panelContent.classList.add('hidden');
+            panelContent.classList.remove('flex');
+            lockScreen.classList.remove('hidden');
+            if (passcodeInput) {
+              passcodeInput.value = '';
+              setTimeout(() => passcodeInput.focus(), 50);
+            }
+            if (passcodeError) passcodeError.classList.add('hidden');
+          }
+        };
 
         const openAdmin = () => {
           if (!modal) return;
-          renderAdminIcons();
+          syncAdminView();
           modal.classList.remove('hidden');
           modal.classList.add('flex');
         };
@@ -876,6 +1019,32 @@
           modal.classList.add('hidden');
           modal.classList.remove('flex');
         };
+
+        if (passcodeForm) {
+          passcodeForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const value = passcodeInput ? passcodeInput.value : '';
+            if (value === ADMIN_PASSCODE) {
+              sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+              if (passcodeError) passcodeError.classList.add('hidden');
+              syncAdminView();
+              showToast('Admin Panel unlocked');
+            } else {
+              if (passcodeError) passcodeError.classList.remove('hidden');
+              if (passcodeInput) passcodeInput.select();
+            }
+          });
+        }
+
+        if (logoutBtn) {
+          logoutBtn.addEventListener('click', () => {
+            sessionStorage.removeItem(ADMIN_SESSION_KEY);
+            syncAdminView();
+            showToast('Admin Panel locked');
+          });
+        }
+
+        if (lockCloseBtn) lockCloseBtn.addEventListener('click', closeAdmin);
 
         window.addEventListener('keydown', (e) => {
           if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
@@ -905,10 +1074,9 @@
             if (!file) return;
             compressImageFile(file, 900, (dataUrl) => {
               state.profile.profilePhoto = dataUrl;
-              state.profile.aboutPhoto = dataUrl;
               saveState();
               renderPortraits();
-              showToast('Portrait updated');
+              showToast('Hero portrait updated');
             });
           });
         }
@@ -916,10 +1084,31 @@
         if (portraitReset) {
           portraitReset.addEventListener('click', () => {
             state.profile.profilePhoto = '/images/profile.png';
+            saveState();
+            renderPortraits();
+            showToast('Hero portrait reset');
+          });
+        }
+
+        if (aboutInput) {
+          aboutInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            compressImageFile(file, 900, (dataUrl) => {
+              state.profile.aboutPhoto = dataUrl;
+              saveState();
+              renderPortraits();
+              showToast('About photo updated');
+            });
+          });
+        }
+
+        if (aboutReset) {
+          aboutReset.addEventListener('click', () => {
             state.profile.aboutPhoto = '/images/profile.png';
             saveState();
             renderPortraits();
-            showToast('Portrait reset');
+            showToast('About photo reset');
           });
         }
 
